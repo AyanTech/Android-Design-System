@@ -54,6 +54,15 @@ The sample's Debug and Release APKs use the shared `fake-signing.jks` and the
 public development defaults in `gradle.properties`. Use these APKs for local
 and non-production builds. See the [team signing policy](docs/team/Ayan-Android-Project-Policies.md#signing-configuration).
 
+## Sample app screenshots
+
+Captured from the running Debug app on a Pixel 10 Pro XL emulator.
+
+| Screen | Light | Dark |
+| --- | --- | --- |
+| Colors | <img src="docs/screenshots/colors-light.png" alt="Colors screen in Light mode, showing the Light and Dark palette columns" width="270"> | <img src="docs/screenshots/colors-dark.png" alt="Colors screen in Dark mode, showing the Light and Dark palette columns" width="270"> |
+| Typography | <img src="docs/screenshots/typography-light.png" alt="Typography screen in Light mode with font sizes and line heights" width="270"> | <img src="docs/screenshots/typography-dark.png" alt="Typography screen in Dark mode with font sizes and line heights" width="270"> |
+
 ## Use the library
 
 Add `implementation(project(":designsystem"))` to a consumer that includes the
