@@ -1,0 +1,8 @@
+<resources>
+    <string name="ayan_preview_continue">Continue</string>
+    <string name="ayan_preview_alternative">Choose another option</string>
+    <string name="ayan_preview_remove">Remove saved item</string>
+    <string name="ayan_preview_warning">Review warning</string>
+    <string name="ayan_preview_success">Confirm</string>
+    <string name="ayan_preview_long_action">Review the details and continue to the next step</string>
+</resources>
