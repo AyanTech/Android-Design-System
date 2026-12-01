@@ -1,8 +1,8 @@
 # Ayan Android Design System
 
-Shared Jetpack Compose theme for Ayan Android projects. The `:designsystem`
-module provides colors, typography, corner radii, and spacing. The `:app` module
-hosts a sample gallery and supplies its own font.
+Shared Jetpack Compose theme and components for Ayan Android projects. The
+`:designsystem` module provides colors, typography, corner radii, spacing, and
+buttons. The `:app` module hosts a sample gallery and supplies its own font.
 
 ## Build and verify
 
@@ -32,9 +32,9 @@ adb shell am start -n ir.ayantech.designsystem.sample/.MainActivity
 ```
 
 The app opens **Theme foundations**. Select **System**, **Light**, or **Dark**.
-Open **Colors** or **Typography** from the top of the gallery for a dedicated
-scrollable screen in the selected appearance. Use **Back to theme foundations**
-or the system Back action to return.
+Open **Colors**, **Typography**, or **Button demo** from the top of the gallery
+for a dedicated screen in the selected appearance.
+Use **Back to theme foundations** or the system Back action to return.
 
 - **Colors** shows Light and Dark side by side for the numbered palettes and
   named roles, with HEX values for each swatch.
@@ -42,13 +42,14 @@ or the system Back action to return.
   sizes and line heights. The sample uses Light, Regular, Medium, and Bold
   IRANSansXFaNum faces.
 - The main gallery also shows corner radii, spacing, and icon and stroke samples.
-  The **Button demo** entry opens a placeholder screen. The shared button
-  component is planned as separate work.
+  **Button demo** uses the selected appearance and demonstrates button styles,
+  tap handling, loading, disabled states, and a sample Primary brand palette.
 
 Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
-with the app's Debug variant selected for four Android Studio previews. Colors
-and Typography each have a Light and Dark preview. Use **Interactive Mode** to
-scroll in the IDE or **Run Preview** to open an individual preview on a device.
+with the app's Debug variant selected. Colors, Typography, and Buttons each have
+Light and Dark previews. The Dark Buttons preview uses Persian RTL. Use
+**Interactive Mode** to scroll in the IDE or **Run Preview** to open an individual
+preview on a device.
 
 The sample's Debug and Release APKs use the shared `fake-signing.jks` and the
 public development defaults in `gradle.properties`. Use these APKs for local
@@ -62,6 +63,7 @@ Captured from the running Debug app on a Pixel 10 Pro XL emulator.
 | --- | --- | --- |
 | Colors | <img src="docs/screenshots/colors-light.png" alt="Colors screen in Light mode, showing the Light and Dark palette columns" width="270"> | <img src="docs/screenshots/colors-dark.png" alt="Colors screen in Dark mode, showing the Light and Dark palette columns" width="270"> |
 | Typography | <img src="docs/screenshots/typography-light.png" alt="Typography screen in Light mode with font sizes and line heights" width="270"> | <img src="docs/screenshots/typography-dark.png" alt="Typography screen in Dark mode with font sizes and line heights" width="270"> |
+| Buttons | <img src="docs/screenshots/buttons-light.png" alt="Button demo in Light mode with filled, outlined, text, loading, and disabled examples" width="270"> | <img src="docs/screenshots/buttons-dark.png" alt="Button demo in Dark mode with a Primary loading spinner and a wrapped label" width="270"> |
 
 ## Use the library
 
@@ -107,5 +109,101 @@ their own colors, typography, and shapes.
   `spaceNegative4` is available for signed offsets. The sample uses
   `space2XLarge` for its screen inset. [Figma 4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
 
-For planned work and verification gaps, see the [roadmap](PLAN.md). The Button
-audit in that document records earlier prototypes and Figma findings.
+### Buttons
+
+Call the button composables inside `AyanTheme`. The presets fix the tone and
+let the caller override the style. Each preset defaults to `Medium` and `Ready`.
+
+| Composable | Tone | Default style | Use |
+| --- | --- | --- | --- |
+| `PrimaryButton` | `Primary` | `Filled` | Main action, such as Continue or Save |
+| `SecondaryButton` | `Secondary` | `Outlined` | Supporting action, such as Cancel |
+| `ErrorButton` | `Error` | `Filled` | Destructive action, such as Remove |
+
+Derive `status` from the screen state. In this example, submitting takes
+precedence over availability. The caller supplies localized labels.
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
+import ir.ayantech.designsystem.compose.component.button.PrimaryButton
+import ir.ayantech.designsystem.compose.component.button.SecondaryButton
+
+@Composable
+fun CheckoutButtons(
+    continueLabel: String,
+    cancelLabel: String,
+    canContinue: Boolean,
+    isSubmitting: Boolean,
+    onContinue: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val status = when {
+        isSubmitting -> {
+            AyanButtonStatus.Loading
+        }
+
+        !canContinue -> {
+            AyanButtonStatus.Disabled
+        }
+
+        else -> {
+            AyanButtonStatus.Ready
+        }
+    }
+
+    Column {
+        PrimaryButton(
+            label = continueLabel,
+            onClick = onContinue,
+            modifier = Modifier.fillMaxWidth(),
+            status = status,
+        )
+        SecondaryButton(label = cancelLabel, onClick = onCancel)
+    }
+}
+```
+
+Use `ErrorButton(label = removeLabel, onClick = onRemove)` for a destructive
+action. Use `AyanButton` to choose the style and tone independently. Both are
+in `ir.ayantech.designsystem.compose.component.button`.
+
+```kotlin
+AyanButton(
+    label = retryLabel,
+    onClick = onRetry,
+    style = AyanButtonStyle.Text,
+    tone = AyanButtonTone.Warning,
+    size = AyanButtonSize.Large,
+    trailingIcon = retryIcon,
+)
+```
+
+| `AyanButton` parameter | Options |
+| --- | --- |
+| `label` | Required localized button text |
+| `onClick` | Required callback for activation |
+| `modifier` | Layout constraints, such as `Modifier.fillMaxWidth()` |
+| `style` | `Filled` (default), `Outlined`, `Text` |
+| `tone` | `Primary` (default), `Secondary`, `Error`, `Warning`, `Success` |
+| `size` | `Small` (24 dp), `Medium` (32 dp, default), `Large` (40 dp), `ExtraLarge` (48 dp), `DoubleExtraLarge` (56 dp) |
+| `status` | `Ready` (default), `Disabled`, `Loading` |
+| `leadingIcon`, `trailingIcon` | Optional decorative `Painter` values at logical start and end |
+
+- `Ready` enables activation. The button manages hover, focus, and press.
+  `Disabled` and `Loading` block activation. Primary Loading replaces the
+  leading icon with a spinner, keeps the trailing icon, and exposes a localized
+  loading state. Other tones use their disabled appearance in Loading.
+- The listed sizes are minimum visual heights. Labels wrap and the button can
+  grow with system font scaling. The touch target is at least `48 × 48 dp`
+  when parent constraints allow. Use auto-mirrored painters for directional icons.
+- Set `primaryActionPalette` on the `AyanTheme` model to brand Primary buttons
+  for the selected appearance. Transparent styles use the theme background as
+  their reference for text and focus contrast.
+
+Button demo shows the public API in a running screen. The roadmap records the
+design decisions and verification status.
+[Button demo source](app/src/main/kotlin/ir/ayantech/designsystem/sample/ButtonDemo.kt) · [Button roadmap](PLAN.md#t04-complete-the-button-against-the-accepted-theme)

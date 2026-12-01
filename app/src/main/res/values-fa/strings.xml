@@ -4,6 +4,7 @@
     <string name="add_tap">افزودن یک لمس</string>
     <string name="reset_taps">بازنشانی شمارنده</string>
     <string name="loading_example">نمونهٔ در حال بارگیری</string>
+    <string name="disabled_example">دکمهٔ غیرفعال</string>
     <string name="add_small_tap">افزودن یک لمس (کوچک)</string>
     <string name="loading_fallback">بارگیری با ظاهر غیرفعال</string>
     <string name="long_action">افزودن یک لمس با برچسبی طولانی که در صفحهٔ باریک یا با اندازهٔ متن بزرگ‌تر در چند خط نمایش داده می‌شود</string>

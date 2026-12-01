@@ -4,6 +4,7 @@
     <string name="add_tap">Add a tap</string>
     <string name="reset_taps">Reset count</string>
     <string name="loading_example">Loading example</string>
+    <string name="disabled_example">Disabled action</string>
     <string name="add_small_tap">Add a tap (small)</string>
     <string name="loading_fallback">Loading with disabled styling</string>
     <string name="long_action">Add a tap using a longer label that wraps on a narrow screen or at a larger text size</string>

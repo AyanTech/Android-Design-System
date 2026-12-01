@@ -3,6 +3,18 @@ package ir.ayantech.designsystem.sample
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 
+@Preview(name = "Buttons – Light", widthDp = 390, heightDp = 700)
+@Composable
+private fun ButtonsLightPreview() {
+    ButtonDemo(darkTheme = false)
+}
+
+@Preview(name = "Buttons – Dark RTL", widthDp = 390, heightDp = 700, locale = "fa")
+@Composable
+private fun ButtonsDarkRtlPreview() {
+    ButtonDemo(darkTheme = true)
+}
+
 @Preview(name = "Colors – Light", widthDp = 390, heightDp = 860)
 @Composable
 private fun ColorsLightPreview() {
