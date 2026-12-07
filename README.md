@@ -37,18 +37,21 @@ scrollable screen in the selected appearance. Use **Back to theme foundations**
 or the system Back action to return.
 
 - **Colors** shows Light and Dark side by side for the numbered palettes and
-  named roles, with HEX values for each swatch.
+  named roles, with HEX values for each swatch. **Service colors** appears after
+  the numbered palettes and before the text roles.
 - **Typography** shows the text styles for all four weights with their font
   sizes and line heights. The sample uses Light, Regular, Medium, and Bold
-  IRANSansXFaNum faces.
+  IRANSansXFaNum TTFs at weights 300, 400, 500, and 700. The bundled files match
+  the designer's `Farsi numerals` files byte for byte.
 - The main gallery also shows corner radii, spacing, and icon and stroke samples.
   The **Button demo** entry opens a placeholder screen. The shared button
   component is planned as separate work.
 
 Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
-with the app's Debug variant selected for four Android Studio previews. Colors
-and Typography each have a Light and Dark preview. Use **Interactive Mode** to
-scroll in the IDE or **Run Preview** to open an individual preview on a device.
+with the app's Debug variant selected for Android Studio previews. Colors,
+Service colors, and Typography each have a Light and Dark preview. Use
+**Interactive Mode** to scroll in the IDE or **Run Preview** to open an
+individual preview on a device.
 
 The sample's Debug and Release APKs use the shared `fake-signing.jks` and the
 public development defaults in `gradle.properties`. Use these APKs for local
@@ -84,21 +87,32 @@ fun ThemedTitle(title: String, appFontFamily: FontFamily) {
     )
 
     AyanTheme(theme = theme) {
-        Text(text = title, style = AyanTheme.typography.text5Bold)
+        val colors = AyanTheme.colors
+        Text(
+            text = title,
+            color = colors.palette.neutral10,
+            style = AyanTheme.typography.text5Bold,
+        )
     }
 }
 ```
 
-The `compose.theme` package contains the public theme types. Within the host,
+The `compose.theme` package contains the theme host, typography, and geometry.
+The `compose.theme.color` package contains `AyanColors`, the numbered palette,
+and the semantic color role types. Within the host,
 read the active model through `AyanTheme.current` or its companion accessors.
 Nested hosts apply their own values to their content. Plain Material 3 `Text`
-inherits `text3Regular` and `neutral10`. Components can apply other tokens to
-their own colors, typography, and shapes.
+inherits `text3Regular` and `palette.neutral10`. Components can apply other
+tokens to their own colors, typography, and shapes.
 
-- `AyanTheme.colors` exposes eight numbered palette families with ten steps each
-  and 201 named roles across Text, Action, Border, Icon, Background, and Layer.
-  Roles reference the selected mode's base color where mapped. Service icon and
-  plate values are stored directly. [Design System color tables](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-45645)
+- `AyanTheme.colors` exposes 201 named roles through `text`, `action`, `border`,
+  `icon`, `background`, `layer`, and `service`. With the local `colors` shown
+  above, use `colors.text.disabled` for disabled text or
+  `colors.palette.primary01` for a numbered base color. The palette contains
+  eight families with ten steps each. Mapped roles reference the active mode's
+  palette. Use `colors.service.bill` and `colors.service.plate` for service
+  colors. The Service Colors table lists the same swatches and HEX values in
+  Light and Dark. [Service Colors](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-49260) · [Design System color tables](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-45645)
 - `AyanTheme.typography` exposes 38 styles. For example, Figma's Text 9 Medium
   is `text9Medium`. Font size and line height use `sp`. [Typography audit](PLAN.md#figma-typography-audit)
 - `AyanTheme.radius` exposes 10 corner radii and `AyanTheme.spacing` exposes
@@ -106,6 +120,81 @@ their own colors, typography, and shapes.
   `RoundedCornerShape(AyanTheme.radius.radiusMedium)` for a Compose shape.
   `spaceNegative4` is available for signed offsets. The sample uses
   `space2XLarge` for its screen inset. [Figma 4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
+
+### Read colors in a Hook
+
+Compose screens read `val colors = AyanTheme.colors` inside the nearest
+`AyanTheme` host. For a Fragment with a `ComposeView`, install the host inside
+`setContent`. A Fragment that draws native Views can create the same theme model
+from its selected appearance and convert Compose colors to Android color ints.
+
+```kotlin
+import android.content.res.Configuration
+import android.widget.TextView
+import androidx.compose.ui.graphics.toArgb
+import ir.ayantech.designsystem.compose.theme.AyanTheme
+
+fun styleHookTitle(title: TextView) {
+    val uiMode = title.resources.configuration.uiMode
+    val nightMode = uiMode and Configuration.UI_MODE_NIGHT_MASK
+    val theme = AyanTheme(darkTheme = nightMode == Configuration.UI_MODE_NIGHT_YES)
+    val colors = theme.colors
+
+    title.setTextColor(colors.palette.neutral10.toArgb())
+    title.setBackgroundColor(colors.background.default.toArgb())
+}
+```
+
+### Supply a Hook's brand colors
+
+The host app owns the brand configuration. Keep each Hook's approved colors in
+the app's resources or branding configuration and pass its action palettes to
+the theme host. In Hooki, `HookDesignSystem.colorPrimary` is a resource ID.
+In Compose, resolve it with `colorResource(id = designSystem.colorPrimary)`.
+In a Fragment, resolve it with `ContextCompat.getColor(requireContext(), id)`
+and convert the result with `Color(argb)` when building a Compose palette.
+
+`AyanActionColors` pairs an action's container and content colors. Create an
+`AyanActionPalette` with the Hook's approved `enabled`, `hovered`, `focused`,
+`pressed`, and `pressedSubtleContainer` values. Set `loading` when the design
+specifies a separate pair. It defaults to `pressed`. Group Light and Dark
+palettes by tone with `AyanActionPaletteSet`.
+
+```kotlin
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.font.FontFamily
+import ir.ayantech.designsystem.compose.theme.AyanActionPalette
+import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.AyanTheme
+import ir.ayantech.designsystem.compose.theme.AyanTypography
+
+@Composable
+fun HookTheme(
+    darkTheme: Boolean,
+    fontFamily: FontFamily,
+    primaryLight: AyanActionPalette,
+    primaryDark: AyanActionPalette,
+    content: @Composable () -> Unit,
+) {
+    val theme = AyanTheme(
+        darkTheme = darkTheme,
+        typography = AyanTypography(fontFamily),
+        actionPalettes = AyanActionPalettes(
+            primary = AyanActionPaletteSet(light = primaryLight, dark = primaryDark),
+        ),
+    )
+    AyanTheme(theme = theme, content = content)
+}
+```
+
+The host can also configure `secondary`, `error`, `warning`, or `success`.
+Omitted modes and tones use the corresponding defaults when an action
+component resolves its palette. `AyanTheme.colors` still exposes the shared
+base palette and semantic roles, including `colors.action`. A Hook that draws
+its own branded action should use the brand palette supplied by its host for
+that action. See the [sample brand palettes](app/src/main/kotlin/ir/ayantech/designsystem/sample/MainActivity.kt)
+for concrete Light and Dark state values.
 
 For planned work and verification gaps, see the [roadmap](PLAN.md). The Button
 audit in that document records earlier prototypes and Figma findings.
