@@ -33,6 +33,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.theme.AyanActionColors
+import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanPrimaryActionPalette
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
@@ -121,34 +123,27 @@ private fun ButtonDemo() {
     var useBrandPalette by rememberSaveable {
         mutableStateOf(false)
     }
-    val brandPalette = when {
-        !useBrandPalette -> {
-            null
-        }
-
-        darkTheme -> {
-            DarkSamplePalette
-        }
-
-        else -> {
-            LightSamplePalette
-        }
-    }
     val chevron = painterResource(R.drawable.sample_chevron_end)
 
-    val theme = remember(darkTheme, brandPalette) {
-        val defaults = AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
-        if (brandPalette == null) {
-            defaults
-        } else {
-            defaults.copy(primaryActionPalette = brandPalette)
-        }
+    val theme = remember(darkTheme, useBrandPalette) {
+        AyanTheme(
+            darkTheme = darkTheme,
+            typography = AyanTypography(SampleFont),
+            actionPalettes = if (useBrandPalette) {
+                AyanActionPalettes(
+                    primary = AyanActionPaletteSet(light = LightSamplePalette, dark = DarkSamplePalette),
+                )
+            } else {
+                AyanActionPalettes()
+            },
+        )
     }
     AyanTheme(theme = theme) {
+        val colors = theme.colors
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(AyanTheme.colors.neutral01)
+                .background(colors.palette.neutral01)
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(AyanTheme.spacing.space2XLarge),
@@ -156,11 +151,11 @@ private fun ButtonDemo() {
         ) {
             BasicText(
                 text = stringResource(R.string.app_name),
-                style = AyanTheme.typography.text1Bold.copy(color = AyanTheme.colors.neutral10),
+                style = AyanTheme.typography.text1Bold.copy(color = colors.palette.neutral10),
             )
             BasicText(
                 text = stringResource(R.string.tap_count, tapCount),
-                style = AyanTheme.typography.text3Regular.copy(color = AyanTheme.colors.neutral10),
+                style = AyanTheme.typography.text3Regular.copy(color = colors.palette.neutral10),
             )
         }
     }
