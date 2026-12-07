@@ -75,11 +75,12 @@ internal fun ThemeGallery(
         )
     }
     AyanTheme(theme = theme) {
+        val colors = theme.colors
         val spacing = AyanTheme.spacing
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(AyanTheme.colors.neutral01)
+                .background(colors.palette.neutral01)
                 .safeDrawingPadding(),
             contentPadding = PaddingValues(
                 start = spacing.space2XLarge,
@@ -136,7 +137,6 @@ private fun GalleryControls(
 ) {
     val spacing = AyanTheme.spacing
     val colors = AyanTheme.colors
-    val controlShape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = spacing.spaceMedium),
     ) {
@@ -145,42 +145,9 @@ private fun GalleryControls(
             modifier = Modifier.semantics {
                 heading()
             },
-            style = AyanTheme.typography.text5Bold.copy(color = colors.neutral10),
+            style = AyanTheme.typography.text5Bold.copy(color = colors.palette.neutral10),
         )
-        FlowRow(
-            modifier = Modifier.selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
-            verticalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
-        ) {
-            for (option in GalleryMode.entries) {
-                val selected = option == mode
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clip(controlShape)
-                        .selectable(selected = selected, role = Role.RadioButton) {
-                            onModeChanged.invoke(option)
-                        }
-                        .padding(horizontal = spacing.spaceLarge, vertical = spacing.spaceSmall),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    val indicator = if (selected) {
-                        Modifier.background(colors.neutral03, controlShape)
-                    } else {
-                        Modifier.border(1.dp, colors.neutral05, controlShape)
-                    }
-                    val labelPadding = Modifier.padding(
-                        horizontal = spacing.spaceMedium,
-                        vertical = spacing.spaceSmall,
-                    )
-                    BasicText(
-                        text = stringResource(option.label),
-                        modifier = indicator.then(labelPadding),
-                        style = AyanTheme.typography.text7Medium.copy(color = colors.neutral10),
-                    )
-                }
-            }
-        }
+        GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.spaceMedium)) {
             Box(
                 modifier = Modifier
@@ -213,15 +180,68 @@ private fun GalleryControls(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun GalleryAppearanceControls(
+    mode: GalleryMode,
+    onModeChanged: (GalleryMode) -> Unit,
+) {
+    val spacing = AyanTheme.spacing
+    val colors = AyanTheme.colors
+    val controlShape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        FlowRow(
+            modifier = Modifier.selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
+            verticalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
+        ) {
+            for (option in GalleryMode.entries) {
+                val selected = option == mode
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clip(controlShape)
+                        .selectable(selected = selected, role = Role.RadioButton) {
+                            onModeChanged.invoke(option)
+                        }
+                        .padding(horizontal = spacing.spaceLarge, vertical = spacing.spaceSmall),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val indicator = if (selected) {
+                        Modifier.background(colors.palette.neutral03, controlShape)
+                    } else {
+                        Modifier.border(1.dp, colors.palette.neutral05, controlShape)
+                    }
+                    val labelPadding = Modifier.padding(
+                        horizontal = spacing.spaceMedium,
+                        vertical = spacing.spaceSmall,
+                    )
+                    BasicText(
+                        text = stringResource(option.label),
+                        modifier = indicator.then(labelPadding),
+                        style = AyanTheme.typography.text7Medium.copy(color = colors.palette.neutral10),
+                    )
+                }
+            }
+        }
+        ColorSwatch(
+            label = stringResource(R.string.gallery_theme_color_sample),
+            fill = colors.palette.primary02,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
 @Composable
 internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Unit) {
+    val colors = AyanTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceMedium)) {
         BasicText(
             text = stringResource(title),
             modifier = Modifier.semantics {
                 heading()
             },
-            style = AyanTheme.typography.text3Medium.copy(color = AyanTheme.colors.neutral10),
+            style = AyanTheme.typography.text3Medium.copy(color = colors.palette.neutral10),
         )
         content.invoke()
     }
@@ -229,9 +249,10 @@ internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Un
 
 @Composable
 internal fun GalleryLabel(text: String, modifier: Modifier = Modifier) {
+    val colors = AyanTheme.colors
     BasicText(
         text = text,
         modifier = modifier,
-        style = AyanTheme.typography.text4Regular.copy(color = AyanTheme.colors.neutral10),
+        style = AyanTheme.typography.text4Regular.copy(color = colors.palette.neutral10),
     )
 }

@@ -41,11 +41,12 @@ internal fun ThemeSamplesScreen(
         AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
     }
     AyanTheme(theme = theme) {
+        val colors = theme.colors
         val spacing = theme.spacing
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(theme.colors.neutral01)
+                .background(colors.palette.neutral01)
                 .safeDrawingPadding(),
         ) {
             if (onBack != null) {

@@ -14,6 +14,7 @@
     <string name="gallery_mode_system">سیستم</string>
     <string name="gallery_mode_light">روشن</string>
     <string name="gallery_mode_dark">تیره</string>
+    <string name="gallery_theme_color_sample">نمونهٔ رنگ تم</string>
     <string name="gallery_sample_brand">استفاده از برند نمونه</string>
     <string name="gallery_sample_brand_active">برند نمونه فعال است</string>
     <string name="gallery_button_demo">نمونهٔ دکمه</string>
@@ -49,4 +50,5 @@
         <item quantity="one">%1$d ستون · عرض مرجع %2$d dp · فاصلهٔ ستون‌ها %3$d dp · حاشیه %4$d dp</item>
         <item quantity="other">%1$d ستون · عرض مرجع %2$d dp · فاصلهٔ ستون‌ها %3$d dp · حاشیه %4$d dp</item>
     </plurals>
+    <string name="gallery_service_colors">رنگ‌های سرویس</string>
 </resources>

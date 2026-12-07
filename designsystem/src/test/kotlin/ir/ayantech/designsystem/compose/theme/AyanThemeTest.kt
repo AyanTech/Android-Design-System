@@ -12,7 +12,9 @@ class AyanThemeTest {
     fun darkThemeModelUsesDarkColors() {
         val theme = AyanTheme(darkTheme = true)
 
-        assertEquals(Color(0xFFCAF3DA), theme.colors.primary08)
+        val colors = theme.colors
+
+        assertEquals(Color(0xFFCAF3DA), colors.palette.primary08)
     }
 
     @Test
@@ -21,9 +23,11 @@ class AyanThemeTest {
 
         val lightTheme = darkTheme.copy(darkTheme = false)
 
-        assertEquals(Color(0xFF2ECC6D), lightTheme.colors.primary08)
-        assertEquals(Color(0xFFFF8A05), lightTheme.colors.tertiary08)
-        assertEquals(Color(0xFFFFFFFF), lightTheme.colors.neutral01)
+        val colors = lightTheme.colors
+
+        assertEquals(Color(0xFF2ECC6D), colors.palette.primary08)
+        assertEquals(Color(0xFFFF8A05), colors.palette.tertiary08)
+        assertEquals(Color(0xFFFFFFFF), colors.palette.neutral01)
     }
 
     @Test

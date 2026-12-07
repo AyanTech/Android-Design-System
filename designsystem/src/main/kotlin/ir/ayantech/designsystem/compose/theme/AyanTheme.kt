@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
 /**
  * Filled action colors for one visual state. Use opaque colors for the container and content.
@@ -59,7 +60,7 @@ fun AyanTheme(theme: AyanTheme, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalAyanTheme provides theme,
         LocalTextStyle provides theme.typography.text3Regular,
-        LocalContentColor provides theme.colors.neutral10,
+        LocalContentColor provides theme.colors.palette.neutral10,
         content = content,
     )
 }

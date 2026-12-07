@@ -18,6 +18,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.theme.AyanActionColors
+import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanPrimaryActionPalette
 
 class MainActivity : ComponentActivity() {
