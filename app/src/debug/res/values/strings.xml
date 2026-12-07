@@ -1,0 +1,20 @@
+<resources>
+    <string name="button_gallery_title">Button gallery</string>
+    <string name="button_gallery_action">Go</string>
+    <string name="button_gallery_enabled">Enabled</string>
+    <string name="button_gallery_hovered">Hovered</string>
+    <string name="button_gallery_focused">Focused</string>
+    <string name="button_gallery_pressed">Pressed</string>
+    <string name="button_gallery_disabled">Disabled</string>
+    <string name="button_gallery_loading">Loading</string>
+    <string name="button_gallery_filled">Filled</string>
+    <string name="button_gallery_outlined">Outlined</string>
+    <string name="button_gallery_text">Text</string>
+    <string name="button_gallery_small">Small</string>
+    <string name="button_gallery_medium">Medium</string>
+    <string name="button_gallery_large">Large</string>
+    <string name="button_gallery_extra_large">X-Large</string>
+    <string name="button_gallery_double_extra_large">2X-Large</string>
+    <string name="button_gallery_english" translatable="false">English</string>
+    <string name="button_gallery_persian" translatable="false">فارسی</string>
+</resources>

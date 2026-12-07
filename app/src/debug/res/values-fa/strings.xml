@@ -1,0 +1,18 @@
+<resources>
+    <string name="button_gallery_title">گالری دکمه‌ها</string>
+    <string name="button_gallery_action">برو</string>
+    <string name="button_gallery_enabled">فعال</string>
+    <string name="button_gallery_hovered">زیر اشاره‌گر</string>
+    <string name="button_gallery_focused">دارای فوکوس</string>
+    <string name="button_gallery_pressed">فشرده</string>
+    <string name="button_gallery_disabled">غیرفعال</string>
+    <string name="button_gallery_loading">در حال بارگیری</string>
+    <string name="button_gallery_filled">توپر</string>
+    <string name="button_gallery_outlined">حاشیه‌دار</string>
+    <string name="button_gallery_text">متنی</string>
+    <string name="button_gallery_small">کوچک</string>
+    <string name="button_gallery_medium">متوسط</string>
+    <string name="button_gallery_large">بزرگ</string>
+    <string name="button_gallery_extra_large">خیلی بزرگ</string>
+    <string name="button_gallery_double_extra_large">دو برابر بزرگ</string>
+</resources>
