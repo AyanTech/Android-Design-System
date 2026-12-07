@@ -36,7 +36,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.theme.AyanPrimaryActionPalette
+import ir.ayantech.designsystem.compose.theme.AyanActionPalette
+import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 
@@ -49,8 +51,8 @@ internal enum class GalleryMode(@StringRes val label: Int) {
 @Composable
 internal fun ThemeGallery(
     fontFamily: FontFamily,
-    lightBrand: AyanPrimaryActionPalette,
-    darkBrand: AyanPrimaryActionPalette,
+    lightBrand: AyanActionPalette,
+    darkBrand: AyanActionPalette,
     mode: GalleryMode,
     darkTheme: Boolean,
     onModeChanged: (GalleryMode) -> Unit,
@@ -59,27 +61,18 @@ internal fun ThemeGallery(
     var branded by rememberSaveable {
         mutableStateOf(false)
     }
-    val palette = when {
-        !branded -> {
-            null
-        }
-
-        darkTheme -> {
-            darkBrand
-        }
-
-        else -> {
-            lightBrand
-        }
-    }
-
-    val theme = remember(darkTheme, palette, fontFamily) {
-        val defaults = AyanTheme(darkTheme = darkTheme, typography = AyanTypography(fontFamily))
-        if (palette == null) {
-            defaults
-        } else {
-            defaults.copy(primaryActionPalette = palette)
-        }
+    val theme = remember(darkTheme, branded, fontFamily, lightBrand, darkBrand) {
+        AyanTheme(
+            darkTheme = darkTheme,
+            typography = AyanTypography(fontFamily),
+            actionPalettes = if (branded) {
+                AyanActionPalettes(
+                    primary = AyanActionPaletteSet(light = lightBrand, dark = darkBrand),
+                )
+            } else {
+                AyanActionPalettes()
+            },
+        )
     }
     AyanTheme(theme = theme) {
         val spacing = AyanTheme.spacing
