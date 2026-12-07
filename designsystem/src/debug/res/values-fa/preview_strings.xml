@@ -1,0 +1,8 @@
+<resources>
+    <string name="ayan_preview_continue">ادامه</string>
+    <string name="ayan_preview_alternative">انتخاب گزینه دیگر</string>
+    <string name="ayan_preview_remove">حذف مورد ذخیره‌شده</string>
+    <string name="ayan_preview_warning">بررسی هشدار</string>
+    <string name="ayan_preview_success">تأیید</string>
+    <string name="ayan_preview_long_action">جزئیات را بررسی کنید و به مرحله بعد بروید</string>
+</resources>
