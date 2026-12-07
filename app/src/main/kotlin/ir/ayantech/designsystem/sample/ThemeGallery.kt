@@ -75,11 +75,12 @@ internal fun ThemeGallery(
         )
     }
     AyanTheme(theme = theme) {
+        val colors = theme.colors
         val spacing = AyanTheme.spacing
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(AyanTheme.colors.neutral01)
+                .background(colors.palette.neutral01)
                 .safeDrawingPadding(),
             contentPadding = PaddingValues(
                 start = spacing.space2XLarge,
@@ -145,7 +146,7 @@ private fun GalleryControls(
             modifier = Modifier.semantics {
                 heading()
             },
-            style = AyanTheme.typography.text5Bold.copy(color = colors.neutral10),
+            style = AyanTheme.typography.text5Bold.copy(color = colors.palette.neutral10),
         )
         FlowRow(
             modifier = Modifier.selectableGroup(),
@@ -165,9 +166,9 @@ private fun GalleryControls(
                     contentAlignment = Alignment.Center,
                 ) {
                     val indicator = if (selected) {
-                        Modifier.background(colors.neutral03, controlShape)
+                        Modifier.background(colors.palette.neutral03, controlShape)
                     } else {
-                        Modifier.border(1.dp, colors.neutral05, controlShape)
+                        Modifier.border(1.dp, colors.palette.neutral05, controlShape)
                     }
                     val labelPadding = Modifier.padding(
                         horizontal = spacing.spaceMedium,
@@ -176,7 +177,7 @@ private fun GalleryControls(
                     BasicText(
                         text = stringResource(option.label),
                         modifier = indicator.then(labelPadding),
-                        style = AyanTheme.typography.text7Medium.copy(color = colors.neutral10),
+                        style = AyanTheme.typography.text7Medium.copy(color = colors.palette.neutral10),
                     )
                 }
             }
@@ -215,13 +216,14 @@ private fun GalleryControls(
 
 @Composable
 internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Unit) {
+    val colors = AyanTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceMedium)) {
         BasicText(
             text = stringResource(title),
             modifier = Modifier.semantics {
                 heading()
             },
-            style = AyanTheme.typography.text3Medium.copy(color = AyanTheme.colors.neutral10),
+            style = AyanTheme.typography.text3Medium.copy(color = colors.palette.neutral10),
         )
         content.invoke()
     }
@@ -229,9 +231,10 @@ internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Un
 
 @Composable
 internal fun GalleryLabel(text: String, modifier: Modifier = Modifier) {
+    val colors = AyanTheme.colors
     BasicText(
         text = text,
         modifier = modifier,
-        style = AyanTheme.typography.text4Regular.copy(color = AyanTheme.colors.neutral10),
+        style = AyanTheme.typography.text4Regular.copy(color = colors.palette.neutral10),
     )
 }

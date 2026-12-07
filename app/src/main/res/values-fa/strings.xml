@@ -48,4 +48,5 @@
         <item quantity="one">%1$d ستون · عرض مرجع %2$d dp · فاصلهٔ ستون‌ها %3$d dp · حاشیه %4$d dp</item>
         <item quantity="other">%1$d ستون · عرض مرجع %2$d dp · فاصلهٔ ستون‌ها %3$d dp · حاشیه %4$d dp</item>
     </plurals>
+    <string name="gallery_service_colors">رنگ‌های سرویس</string>
 </resources>

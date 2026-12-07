@@ -25,8 +25,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.theme.AyanColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
+import ir.ayantech.designsystem.compose.theme.color.AyanActionColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanBackgroundColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanBorderColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanColorPalette
+import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.AyanIconColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanLayerColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanServiceColorRoles
+import ir.ayantech.designsystem.compose.theme.color.AyanTextColorRoles
 import java.util.Locale
 
 internal fun LazyListScope.galleryColors() {
@@ -41,46 +49,57 @@ internal fun LazyListScope.galleryColors() {
             }
         }
     }
+    item("service-colors") {
+        ServiceColorSwatches()
+    }
     item("text-colors") {
         GallerySection(R.string.gallery_text_colors) {
-            NamedColorSwatches(TextColorTokens)
+            NamedColorSwatches(LightColors.text, DarkColors.text, TextColorTokens)
         }
     }
     item("action-colors") {
         GallerySection(R.string.gallery_action_colors) {
-            NamedColorSwatches(ActionColorTokens)
+            NamedColorSwatches(LightColors.action, DarkColors.action, ActionColorTokens)
         }
     }
     item("border-colors") {
         GallerySection(R.string.gallery_border_colors) {
-            NamedColorSwatches(BorderColorTokens)
+            NamedColorSwatches(LightColors.border, DarkColors.border, BorderColorTokens)
         }
     }
     item("icon-colors") {
         GallerySection(R.string.gallery_icon_colors) {
-            NamedColorSwatches(IconColorTokens)
+            NamedColorSwatches(LightColors.icon, DarkColors.icon, IconColorTokens)
         }
     }
     item("background-colors") {
         GallerySection(R.string.gallery_background_colors) {
-            NamedColorSwatches(BackgroundColorTokens)
+            NamedColorSwatches(LightColors.background, DarkColors.background, BackgroundColorTokens)
         }
     }
     item("layer-colors") {
         GallerySection(R.string.gallery_layer_colors) {
-            NamedColorSwatches(LayerColorTokens)
+            NamedColorSwatches(LightColors.layer, DarkColors.layer, LayerColorTokens)
         }
+    }
+}
+
+@Composable
+internal fun ServiceColorSwatches() {
+    GallerySection(R.string.gallery_service_colors) {
+        NamedColorSwatches(LightColors.service, DarkColors.service, ServiceColorTokens)
     }
 }
 
 @Composable
 private fun ColorFamilySwatches(family: ColorFamily) {
     val theme = AyanTheme.current
+    val colors = theme.colors
     val spacing = theme.spacing
-    val light = family.swatches.invoke(LightColors)
-    val dark = family.swatches.invoke(DarkColors)
+    val light = family.swatches.invoke(LightColors.palette)
+    val dark = family.swatches.invoke(DarkColors.palette)
     val columnSpacing = Arrangement.spacedBy(spacing.spaceMedium)
-    val headingStyle = theme.typography.text7Medium.copy(color = theme.colors.neutral10)
+    val headingStyle = theme.typography.text7Medium.copy(color = colors.palette.neutral10)
 
     Column(verticalArrangement = Arrangement.spacedBy(spacing.spaceSmall)) {
         BasicText(
@@ -102,12 +121,13 @@ private fun ColorFamilySwatches(family: ColorFamily) {
 }
 
 @Composable
-private fun NamedColorSwatches(tokens: List<Pair<String, (AyanColors) -> Color>>) {
+private fun <T> NamedColorSwatches(light: T, dark: T, tokens: List<Pair<String, (T) -> Color>>) {
     val theme = AyanTheme.current
+    val colors = theme.colors
     val spacing = theme.spacing
     val columnSpacing = Arrangement.spacedBy(spacing.spaceMedium)
     val labelStyle = theme.typography.text7Medium.copy(
-        color = theme.colors.neutral10,
+        color = colors.palette.neutral10,
         textDirection = TextDirection.Ltr,
     )
 
@@ -117,8 +137,8 @@ private fun NamedColorSwatches(tokens: List<Pair<String, (AyanColors) -> Color>>
             Column {
                 BasicText(text = label, style = labelStyle)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = columnSpacing) {
-                    ColorSwatch(null, color.invoke(LightColors), Modifier.weight(1f))
-                    ColorSwatch(null, color.invoke(DarkColors), Modifier.weight(1f))
+                    ColorSwatch(null, color.invoke(light), Modifier.weight(1f))
+                    ColorSwatch(null, color.invoke(dark), Modifier.weight(1f))
                 }
             }
         }
@@ -128,8 +148,9 @@ private fun NamedColorSwatches(tokens: List<Pair<String, (AyanColors) -> Color>>
 @Composable
 private fun ColorModeHeaders() {
     val theme = AyanTheme.current
+    val colors = theme.colors
     val columnSpacing = Arrangement.spacedBy(theme.spacing.spaceMedium)
-    val headingStyle = theme.typography.text7Medium.copy(color = theme.colors.neutral10)
+    val headingStyle = theme.typography.text7Medium.copy(color = colors.palette.neutral10)
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = columnSpacing) {
         BasicText(
             text = stringResource(R.string.gallery_mode_light),
@@ -147,6 +168,7 @@ private fun ColorModeHeaders() {
 @Composable
 private fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
     val theme = AyanTheme.current
+    val colors = theme.colors
     val shape = RoundedCornerShape(theme.radius.radiusMedium)
     val hexLabel = String.format(Locale.ROOT, "#%06X", fill.toArgb() and 0xFFFFFF)
     val ink = if (fill.luminance() >= 0.179f) {
@@ -168,7 +190,7 @@ private fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
                 .fillMaxWidth()
                 .heightIn(min = 40.dp)
                 .background(fill, shape)
-                .border(1.dp, theme.colors.neutral05, shape)
+                .border(1.dp, colors.palette.neutral05, shape)
                 .padding(theme.spacing.spaceSmall),
             contentAlignment = Alignment.Center,
         ) {
@@ -176,13 +198,13 @@ private fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
                 BasicText(text = label, style = labelStyle.copy(color = ink))
             }
         }
-        BasicText(text = hexLabel, style = labelStyle.copy(color = theme.colors.neutral10))
+        BasicText(text = hexLabel, style = labelStyle.copy(color = colors.palette.neutral10))
     }
 }
 
 private class ColorFamily(
     @StringRes val label: Int,
-    val swatches: (AyanColors) -> List<Color>,
+    val swatches: (AyanColorPalette) -> List<Color>,
 )
 
 private val LightColors = AyanColors(darkTheme = false)
@@ -190,279 +212,282 @@ private val LightColors = AyanColors(darkTheme = false)
 private val DarkColors = AyanColors(darkTheme = true)
 
 private val ColorFamilies = listOf(
-    ColorFamily(R.string.gallery_primary) { colors ->
+    ColorFamily(R.string.gallery_primary) { palette ->
         listOf(
-            colors.primary01, colors.primary02, colors.primary03, colors.primary04,
-            colors.primary05, colors.primary06, colors.primary07, colors.primary08,
-            colors.primary09, colors.primary10,
+            palette.primary01, palette.primary02, palette.primary03, palette.primary04,
+            palette.primary05, palette.primary06, palette.primary07, palette.primary08,
+            palette.primary09, palette.primary10,
         )
     },
-    ColorFamily(R.string.gallery_secondary) { colors ->
+    ColorFamily(R.string.gallery_secondary) { palette ->
         listOf(
-            colors.secondary01, colors.secondary02, colors.secondary03, colors.secondary04,
-            colors.secondary05, colors.secondary06, colors.secondary07, colors.secondary08,
-            colors.secondary09, colors.secondary10,
+            palette.secondary01, palette.secondary02, palette.secondary03, palette.secondary04,
+            palette.secondary05, palette.secondary06, palette.secondary07, palette.secondary08,
+            palette.secondary09, palette.secondary10,
         )
     },
-    ColorFamily(R.string.gallery_tertiary) { colors ->
+    ColorFamily(R.string.gallery_tertiary) { palette ->
         listOf(
-            colors.tertiary01, colors.tertiary02, colors.tertiary03, colors.tertiary04,
-            colors.tertiary05, colors.tertiary06, colors.tertiary07, colors.tertiary08,
-            colors.tertiary09, colors.tertiary10,
+            palette.tertiary01, palette.tertiary02, palette.tertiary03, palette.tertiary04,
+            palette.tertiary05, palette.tertiary06, palette.tertiary07, palette.tertiary08,
+            palette.tertiary09, palette.tertiary10,
         )
     },
-    ColorFamily(R.string.gallery_info) { colors ->
+    ColorFamily(R.string.gallery_info) { palette ->
         listOf(
-            colors.info01, colors.info02, colors.info03, colors.info04,
-            colors.info05, colors.info06, colors.info07, colors.info08,
-            colors.info09, colors.info10,
+            palette.info01, palette.info02, palette.info03, palette.info04,
+            palette.info05, palette.info06, palette.info07, palette.info08,
+            palette.info09, palette.info10,
         )
     },
-    ColorFamily(R.string.gallery_warning) { colors ->
+    ColorFamily(R.string.gallery_warning) { palette ->
         listOf(
-            colors.warning01, colors.warning02, colors.warning03, colors.warning04,
-            colors.warning05, colors.warning06, colors.warning07, colors.warning08,
-            colors.warning09, colors.warning10,
+            palette.warning01, palette.warning02, palette.warning03, palette.warning04,
+            palette.warning05, palette.warning06, palette.warning07, palette.warning08,
+            palette.warning09, palette.warning10,
         )
     },
-    ColorFamily(R.string.gallery_error) { colors ->
+    ColorFamily(R.string.gallery_error) { palette ->
         listOf(
-            colors.error01, colors.error02, colors.error03, colors.error04,
-            colors.error05, colors.error06, colors.error07, colors.error08,
-            colors.error09, colors.error10,
+            palette.error01, palette.error02, palette.error03, palette.error04,
+            palette.error05, palette.error06, palette.error07, palette.error08,
+            palette.error09, palette.error10,
         )
     },
-    ColorFamily(R.string.gallery_success) { colors ->
+    ColorFamily(R.string.gallery_success) { palette ->
         listOf(
-            colors.success01, colors.success02, colors.success03, colors.success04,
-            colors.success05, colors.success06, colors.success07, colors.success08,
-            colors.success09, colors.success10,
+            palette.success01, palette.success02, palette.success03, palette.success04,
+            palette.success05, palette.success06, palette.success07, palette.success08,
+            palette.success09, palette.success10,
         )
     },
-    ColorFamily(R.string.gallery_neutral) { colors ->
+    ColorFamily(R.string.gallery_neutral) { palette ->
         listOf(
-            colors.neutral01, colors.neutral02, colors.neutral03, colors.neutral04,
-            colors.neutral05, colors.neutral06, colors.neutral07, colors.neutral08,
-            colors.neutral09, colors.neutral10,
+            palette.neutral01, palette.neutral02, palette.neutral03, palette.neutral04,
+            palette.neutral05, palette.neutral06, palette.neutral07, palette.neutral08,
+            palette.neutral09, palette.neutral10,
         )
     },
 )
 
 private val TextColorTokens = listOf(
-    "\$text-gray 1" to AyanColors::textGray1,
-    "\$text-gray 2" to AyanColors::textGray2,
-    "\$text-gray 3" to AyanColors::textGray3,
-    "\$text-helpertext" to AyanColors::textHelperText,
-    "\$text-white" to AyanColors::textWhite,
-    "\$text-disabled" to AyanColors::textDisabled,
-    "\$text-on-disabled" to AyanColors::textOnDisabled,
-    "\$text-on-primary" to AyanColors::textOnPrimary,
-    "\$text-primary" to AyanColors::textPrimary,
-    "\$text-primary-hover" to AyanColors::textPrimaryHover,
-    "\$text-primary-active" to AyanColors::textPrimaryActive,
-    "\$text-primary-focused" to AyanColors::textPrimaryFocused,
-    "\$text-secondary" to AyanColors::textSecondary,
-    "\$text-secondary-hover" to AyanColors::textSecondaryHover,
-    "\$text-secondary-active" to AyanColors::textSecondaryActive,
-    "\$text-secondary-focused" to AyanColors::textSecondaryFocused,
-    "\$text-error" to AyanColors::textError,
-    "\$text-error-hover" to AyanColors::textErrorHover,
-    "\$text-error-focused" to AyanColors::textErrorFocused,
-    "\$text-error-disabled" to AyanColors::textErrorDisabled,
-    "\$text-warning" to AyanColors::textWarning,
-    "\$text-warning-hover" to AyanColors::textWarningHover,
-    "\$text-warning-focused" to AyanColors::textWarningFocused,
-    "\$text-warning-disabled" to AyanColors::textWarningDisabled,
-    "\$text-success" to AyanColors::textSuccess,
-    "\$text-success-hover" to AyanColors::textSuccessHover,
-    "\$text-success-focused" to AyanColors::textSuccessFocused,
-    "\$text-success-disabled" to AyanColors::textSuccessDisabled,
-    "\$text-info" to AyanColors::textInfo,
-    "\$text-info-hover" to AyanColors::textInfoHover,
-    "\$text-info-disabled" to AyanColors::textInfoDisabled,
-    "\$text-info-focused" to AyanColors::textInfoFocused,
+    "\$text-gray 1" to AyanTextColorRoles::gray1,
+    "\$text-gray 2" to AyanTextColorRoles::gray2,
+    "\$text-gray 3" to AyanTextColorRoles::gray3,
+    "\$text-helpertext" to AyanTextColorRoles::helperText,
+    "\$text-white" to AyanTextColorRoles::white,
+    "\$text-disabled" to AyanTextColorRoles::disabled,
+    "\$text-on-disabled" to AyanTextColorRoles::onDisabled,
+    "\$text-on-primary" to AyanTextColorRoles::onPrimary,
+    "\$text-primary" to AyanTextColorRoles::primary,
+    "\$text-primary-hover" to AyanTextColorRoles::primaryHover,
+    "\$text-primary-active" to AyanTextColorRoles::primaryActive,
+    "\$text-primary-focused" to AyanTextColorRoles::primaryFocused,
+    "\$text-secondary" to AyanTextColorRoles::secondary,
+    "\$text-secondary-hover" to AyanTextColorRoles::secondaryHover,
+    "\$text-secondary-active" to AyanTextColorRoles::secondaryActive,
+    "\$text-secondary-focused" to AyanTextColorRoles::secondaryFocused,
+    "\$text-error" to AyanTextColorRoles::error,
+    "\$text-error-hover" to AyanTextColorRoles::errorHover,
+    "\$text-error-focused" to AyanTextColorRoles::errorFocused,
+    "\$text-error-disabled" to AyanTextColorRoles::errorDisabled,
+    "\$text-warning" to AyanTextColorRoles::warning,
+    "\$text-warning-hover" to AyanTextColorRoles::warningHover,
+    "\$text-warning-focused" to AyanTextColorRoles::warningFocused,
+    "\$text-warning-disabled" to AyanTextColorRoles::warningDisabled,
+    "\$text-success" to AyanTextColorRoles::success,
+    "\$text-success-hover" to AyanTextColorRoles::successHover,
+    "\$text-success-focused" to AyanTextColorRoles::successFocused,
+    "\$text-success-disabled" to AyanTextColorRoles::successDisabled,
+    "\$text-info" to AyanTextColorRoles::info,
+    "\$text-info-hover" to AyanTextColorRoles::infoHover,
+    "\$text-info-disabled" to AyanTextColorRoles::infoDisabled,
+    "\$text-info-focused" to AyanTextColorRoles::infoFocused,
 )
 
 private val ActionColorTokens = listOf(
-    "\$action-primary" to AyanColors::actionPrimary,
-    "\$action-primary-hover" to AyanColors::actionPrimaryHover,
-    "\$action-primary-active" to AyanColors::actionPrimaryActive,
-    "\$action-primary-focused" to AyanColors::actionPrimaryFocused,
-    "\$action-Primary-pressed" to AyanColors::actionPrimaryPressed,
-    "\$action-Primary-colorless" to AyanColors::actionPrimaryColorless,
-    "\$action-secondary" to AyanColors::actionSecondary,
-    "\$action-secondary-hover" to AyanColors::actionSecondaryHover,
-    "\$action-secondary-focused" to AyanColors::actionSecondaryFocused,
-    "\$action-secondary-pressed" to AyanColors::actionSecondaryPressed,
-    "\$action-tertiay" to AyanColors::actionTertiary,
-    "\$action-gray 1" to AyanColors::actionGray1,
-    "\$action-gray 2" to AyanColors::actionGray2,
-    "\$action-gray 3" to AyanColors::actionGray3,
-    "\$action-gray 4" to AyanColors::actionGray4,
-    "\$action-disabled" to AyanColors::actionDisabled,
-    "\$action-error" to AyanColors::actionError,
-    "\$action-error-hover" to AyanColors::actionErrorHover,
-    "\$action-error-disabled" to AyanColors::actionErrorDisabled,
-    "\$action-error-focused" to AyanColors::actionErrorFocused,
-    "\$action-error-pressed" to AyanColors::actionErrorPressed,
-    "\$action-error-colorless" to AyanColors::actionErrorColorless,
-    "\$action-warning" to AyanColors::actionWarning,
-    "\$action-warning-hover" to AyanColors::actionWarningHover,
-    "\$action-warning-disabled" to AyanColors::actionWarningDisabled,
-    "\$action-warning-focused" to AyanColors::actionWarningFocused,
-    "\$action-warning-pressed" to AyanColors::actionWarningPressed,
-    "\$action-warning-colorless" to AyanColors::actionWarningColorless,
-    "\$action-success" to AyanColors::actionSuccess,
-    "\$action-success-hover" to AyanColors::actionSuccessHover,
-    "\$action-success-disabled" to AyanColors::actionSuccessDisabled,
-    "\$action-success-focused" to AyanColors::actionSuccessFocused,
-    "\$action-success-pressed" to AyanColors::actionSuccessPressed,
-    "\$action-success-colorless" to AyanColors::actionSuccessColorless,
-    "\$action-info" to AyanColors::actionInfo,
-    "\$action-info-hover" to AyanColors::actionInfoHover,
-    "\$action-info-disabled" to AyanColors::actionInfoDisabled,
-    "\$action-info-focused" to AyanColors::actionInfoFocused,
-    "\$action-info-pressed" to AyanColors::actionInfoPressed,
-    "\$action-info-colorless" to AyanColors::actionInfoColorless,
+    "\$action-primary" to AyanActionColorRoles::primary,
+    "\$action-primary-hover" to AyanActionColorRoles::primaryHover,
+    "\$action-primary-active" to AyanActionColorRoles::primaryActive,
+    "\$action-primary-focused" to AyanActionColorRoles::primaryFocused,
+    "\$action-Primary-pressed" to AyanActionColorRoles::primaryPressed,
+    "\$action-Primary-colorless" to AyanActionColorRoles::primaryColorless,
+    "\$action-secondary" to AyanActionColorRoles::secondary,
+    "\$action-secondary-hover" to AyanActionColorRoles::secondaryHover,
+    "\$action-secondary-focused" to AyanActionColorRoles::secondaryFocused,
+    "\$action-secondary-pressed" to AyanActionColorRoles::secondaryPressed,
+    "\$action-tertiay" to AyanActionColorRoles::tertiary,
+    "\$action-gray 1" to AyanActionColorRoles::gray1,
+    "\$action-gray 2" to AyanActionColorRoles::gray2,
+    "\$action-gray 3" to AyanActionColorRoles::gray3,
+    "\$action-gray 4" to AyanActionColorRoles::gray4,
+    "\$action-disabled" to AyanActionColorRoles::disabled,
+    "\$action-error" to AyanActionColorRoles::error,
+    "\$action-error-hover" to AyanActionColorRoles::errorHover,
+    "\$action-error-disabled" to AyanActionColorRoles::errorDisabled,
+    "\$action-error-focused" to AyanActionColorRoles::errorFocused,
+    "\$action-error-pressed" to AyanActionColorRoles::errorPressed,
+    "\$action-error-colorless" to AyanActionColorRoles::errorColorless,
+    "\$action-warning" to AyanActionColorRoles::warning,
+    "\$action-warning-hover" to AyanActionColorRoles::warningHover,
+    "\$action-warning-disabled" to AyanActionColorRoles::warningDisabled,
+    "\$action-warning-focused" to AyanActionColorRoles::warningFocused,
+    "\$action-warning-pressed" to AyanActionColorRoles::warningPressed,
+    "\$action-warning-colorless" to AyanActionColorRoles::warningColorless,
+    "\$action-success" to AyanActionColorRoles::success,
+    "\$action-success-hover" to AyanActionColorRoles::successHover,
+    "\$action-success-disabled" to AyanActionColorRoles::successDisabled,
+    "\$action-success-focused" to AyanActionColorRoles::successFocused,
+    "\$action-success-pressed" to AyanActionColorRoles::successPressed,
+    "\$action-success-colorless" to AyanActionColorRoles::successColorless,
+    "\$action-info" to AyanActionColorRoles::info,
+    "\$action-info-hover" to AyanActionColorRoles::infoHover,
+    "\$action-info-disabled" to AyanActionColorRoles::infoDisabled,
+    "\$action-info-focused" to AyanActionColorRoles::infoFocused,
+    "\$action-info-pressed" to AyanActionColorRoles::infoPressed,
+    "\$action-info-colorless" to AyanActionColorRoles::infoColorless,
 )
 
 private val BorderColorTokens = listOf(
-    "\$border-primary" to AyanColors::borderPrimary,
-    "\$border-primary-hover" to AyanColors::borderPrimaryHover,
-    "\$border-primary-focused" to AyanColors::borderPrimaryFocused,
-    "\$border-secondary" to AyanColors::borderSecondary,
-    "\$border-secondary-hover" to AyanColors::borderSecondaryHover,
-    "\$border-secondary-focused" to AyanColors::borderSecondaryFocused,
-    "\$border-white" to AyanColors::borderWhite,
-    "\$border-black" to AyanColors::borderBlack,
-    "\$border-gray 1" to AyanColors::borderGray1,
-    "\$border-gray 2" to AyanColors::borderGray2,
-    "\$border-gray 3" to AyanColors::borderGray3,
-    "\$border-disabled" to AyanColors::borderDisabled,
-    "\$border-on-disabled" to AyanColors::borderOnDisabled,
-    "\$border-divider" to AyanColors::borderDivider,
-    "\$border-error" to AyanColors::borderError,
-    "\$border-error-hover" to AyanColors::borderErrorHover,
-    "\$border-error-disabled" to AyanColors::borderErrorDisabled,
-    "\$border-error-focused" to AyanColors::borderErrorFocused,
-    "\$border-warning" to AyanColors::borderWarning,
-    "\$border-warning-hover" to AyanColors::borderWarningHover,
-    "\$border-warning-disabled" to AyanColors::borderWarningDisabled,
-    "\$border-warning-focused" to AyanColors::borderWarningFocused,
-    "\$border-success" to AyanColors::borderSuccess,
-    "\$border-success-hover" to AyanColors::borderSuccessHover,
-    "\$border-success-disabled" to AyanColors::borderSuccessDisabled,
-    "\$border-success-focused" to AyanColors::borderSuccessFocused,
-    "\$border-info" to AyanColors::borderInfo,
-    "\$border-info-hover" to AyanColors::borderInfoHover,
-    "\$border-info-disabled" to AyanColors::borderInfoDisabled,
-    "\$border-info-focused" to AyanColors::borderInfoFocused,
+    "\$border-primary" to AyanBorderColorRoles::primary,
+    "\$border-primary-hover" to AyanBorderColorRoles::primaryHover,
+    "\$border-primary-focused" to AyanBorderColorRoles::primaryFocused,
+    "\$border-secondary" to AyanBorderColorRoles::secondary,
+    "\$border-secondary-hover" to AyanBorderColorRoles::secondaryHover,
+    "\$border-secondary-focused" to AyanBorderColorRoles::secondaryFocused,
+    "\$border-white" to AyanBorderColorRoles::white,
+    "\$border-black" to AyanBorderColorRoles::black,
+    "\$border-gray 1" to AyanBorderColorRoles::gray1,
+    "\$border-gray 2" to AyanBorderColorRoles::gray2,
+    "\$border-gray 3" to AyanBorderColorRoles::gray3,
+    "\$border-disabled" to AyanBorderColorRoles::disabled,
+    "\$border-on-disabled" to AyanBorderColorRoles::onDisabled,
+    "\$border-divider" to AyanBorderColorRoles::divider,
+    "\$border-error" to AyanBorderColorRoles::error,
+    "\$border-error-hover" to AyanBorderColorRoles::errorHover,
+    "\$border-error-disabled" to AyanBorderColorRoles::errorDisabled,
+    "\$border-error-focused" to AyanBorderColorRoles::errorFocused,
+    "\$border-warning" to AyanBorderColorRoles::warning,
+    "\$border-warning-hover" to AyanBorderColorRoles::warningHover,
+    "\$border-warning-disabled" to AyanBorderColorRoles::warningDisabled,
+    "\$border-warning-focused" to AyanBorderColorRoles::warningFocused,
+    "\$border-success" to AyanBorderColorRoles::success,
+    "\$border-success-hover" to AyanBorderColorRoles::successHover,
+    "\$border-success-disabled" to AyanBorderColorRoles::successDisabled,
+    "\$border-success-focused" to AyanBorderColorRoles::successFocused,
+    "\$border-info" to AyanBorderColorRoles::info,
+    "\$border-info-hover" to AyanBorderColorRoles::infoHover,
+    "\$border-info-disabled" to AyanBorderColorRoles::infoDisabled,
+    "\$border-info-focused" to AyanBorderColorRoles::infoFocused,
 )
 
 private val IconColorTokens = listOf(
-    "\$icon-primary" to AyanColors::iconPrimary,
-    "\$icon-primary-hover" to AyanColors::iconPrimaryHover,
-    "\$icon-primary-active" to AyanColors::iconPrimaryActive,
-    "\$icon-primary-focused" to AyanColors::iconPrimaryFocused,
-    "\$icon-secondary" to AyanColors::iconSecondary,
-    "\$icon-secondary-hover" to AyanColors::iconSecondaryHover,
-    "\$icon-secondary-focused" to AyanColors::iconSecondaryFocused,
-    "\$icon-white" to AyanColors::iconWhite,
-    "\$icon-Black" to AyanColors::iconBlack,
-    "\$icon-gray 1" to AyanColors::iconGray1,
-    "\$icon-gray 2" to AyanColors::iconGray2,
-    "\$icon-gray 3" to AyanColors::iconGray3,
-    "\$icon-gray 4" to AyanColors::iconGray4,
-    "\$icon-disabled" to AyanColors::iconDisabled,
-    "\$icon-on-disabled" to AyanColors::iconOnDisabled,
-    "\$icon-error" to AyanColors::iconError,
-    "\$icon-error-hover" to AyanColors::iconErrorHover,
-    "\$icon-error-disabled" to AyanColors::iconErrorDisabled,
-    "\$icon-error-focused" to AyanColors::iconErrorFocused,
-    "\$icon-warning" to AyanColors::iconWarning,
-    "\$icon-warning-hover" to AyanColors::iconWarningHover,
-    "\$icon-warning-disabled" to AyanColors::iconWarningDisabled,
-    "\$icon-warning-focused" to AyanColors::iconWarningFocused,
-    "\$icon-success" to AyanColors::iconSuccess,
-    "\$icon-success-hover" to AyanColors::iconSuccessHover,
-    "\$icon-success-disabled" to AyanColors::iconSuccessDisabled,
-    "\$icon-success-focused" to AyanColors::iconSuccessFocused,
-    "\$icon-info" to AyanColors::iconInfo,
-    "\$icon-info-hover" to AyanColors::iconInfoHover,
-    "\$icon-info-disabled" to AyanColors::iconInfoDisabled,
-    "\$icon-info-focused" to AyanColors::iconInfoFocused,
-    "\$icon-bill" to AyanColors::iconBill,
-    "\$icon-bill-colorless" to AyanColors::iconBillColorless,
-    "\$icon-vehicle" to AyanColors::iconVehicle,
-    "\$icon-vehicle-colorless" to AyanColors::iconVehicleColorless,
-    "\$icon-bank" to AyanColors::iconBank,
-    "\$icon-bank-colorless" to AyanColors::iconBankColorless,
-    "\$icon-travel" to AyanColors::iconTravel,
-    "\$icon-travel-colorless" to AyanColors::iconTravelColorless,
-    "\$icon-irancel" to AyanColors::iconIrancel,
-    "\$icon-hamrahaval" to AyanColors::iconHamrahaval,
-    "\$icon-hamrahaval 2" to AyanColors::iconHamrahaval2,
-    "\$icon-rightel" to AyanColors::iconRightel,
+    "\$icon-primary" to AyanIconColorRoles::primary,
+    "\$icon-primary-hover" to AyanIconColorRoles::primaryHover,
+    "\$icon-primary-active" to AyanIconColorRoles::primaryActive,
+    "\$icon-primary-focused" to AyanIconColorRoles::primaryFocused,
+    "\$icon-secondary" to AyanIconColorRoles::secondary,
+    "\$icon-secondary-hover" to AyanIconColorRoles::secondaryHover,
+    "\$icon-secondary-focused" to AyanIconColorRoles::secondaryFocused,
+    "\$icon-white" to AyanIconColorRoles::white,
+    "\$icon-Black" to AyanIconColorRoles::black,
+    "\$icon-gray 1" to AyanIconColorRoles::gray1,
+    "\$icon-gray 2" to AyanIconColorRoles::gray2,
+    "\$icon-gray 3" to AyanIconColorRoles::gray3,
+    "\$icon-gray 4" to AyanIconColorRoles::gray4,
+    "\$icon-disabled" to AyanIconColorRoles::disabled,
+    "\$icon-on-disabled" to AyanIconColorRoles::onDisabled,
+    "\$icon-error" to AyanIconColorRoles::error,
+    "\$icon-error-hover" to AyanIconColorRoles::errorHover,
+    "\$icon-error-disabled" to AyanIconColorRoles::errorDisabled,
+    "\$icon-error-focused" to AyanIconColorRoles::errorFocused,
+    "\$icon-warning" to AyanIconColorRoles::warning,
+    "\$icon-warning-hover" to AyanIconColorRoles::warningHover,
+    "\$icon-warning-disabled" to AyanIconColorRoles::warningDisabled,
+    "\$icon-warning-focused" to AyanIconColorRoles::warningFocused,
+    "\$icon-success" to AyanIconColorRoles::success,
+    "\$icon-success-hover" to AyanIconColorRoles::successHover,
+    "\$icon-success-disabled" to AyanIconColorRoles::successDisabled,
+    "\$icon-success-focused" to AyanIconColorRoles::successFocused,
+    "\$icon-info" to AyanIconColorRoles::info,
+    "\$icon-info-hover" to AyanIconColorRoles::infoHover,
+    "\$icon-info-disabled" to AyanIconColorRoles::infoDisabled,
+    "\$icon-info-focused" to AyanIconColorRoles::infoFocused,
 )
 
 private val BackgroundColorTokens = listOf(
-    "\$background" to AyanColors::background,
-    "\$background-alt" to AyanColors::backgroundAlt,
-    "\$background-hover" to AyanColors::backgroundHover,
-    "\$background-disabled" to AyanColors::backgroundDisabled,
-    "\$background-inverse" to AyanColors::backgroundInverse,
-    "\$background-inverse-hover" to AyanColors::backgroundInverseHover,
-    "\$background-brand" to AyanColors::backgroundBrand,
-    "\$background-error" to AyanColors::backgroundError,
+    "\$background" to AyanBackgroundColorRoles::default,
+    "\$background-alt" to AyanBackgroundColorRoles::alt,
+    "\$background-hover" to AyanBackgroundColorRoles::hover,
+    "\$background-disabled" to AyanBackgroundColorRoles::disabled,
+    "\$background-inverse" to AyanBackgroundColorRoles::inverse,
+    "\$background-inverse-hover" to AyanBackgroundColorRoles::inverseHover,
+    "\$background-brand" to AyanBackgroundColorRoles::brand,
+    "\$background-error" to AyanBackgroundColorRoles::error,
 )
 
 private val LayerColorTokens = listOf(
-    "\$layer 1" to AyanColors::layer1,
-    "\$layer 2" to AyanColors::layer2,
-    "\$layer 3" to AyanColors::layer3,
-    "\$layer 4" to AyanColors::layer4,
-    "\$layer 5" to AyanColors::layer5,
-    "\$layer 1-hover" to AyanColors::layer1Hover,
-    "\$layer 2-hover" to AyanColors::layer2Hover,
-    "\$layer 3-hover" to AyanColors::layer3Hover,
-    "\$layer 4-hover" to AyanColors::layer4Hover,
-    "\$layer 5-hover" to AyanColors::layer5Hover,
-    "\$layer 1-active" to AyanColors::layer1Active,
-    "\$layer 2-active" to AyanColors::layer2Active,
-    "\$layer 3-active" to AyanColors::layer3Active,
-    "\$layer 4-active" to AyanColors::layer4Active,
-    "\$layer 5-active" to AyanColors::layer5Active,
-    "\$layer 1-selected" to AyanColors::layer1Selected,
-    "\$layer 2-selected" to AyanColors::layer2Selected,
-    "\$layer 3-selected" to AyanColors::layer3Selected,
-    "\$layer 4-selected" to AyanColors::layer4Selected,
-    "\$layer 5-selected" to AyanColors::layer5Selected,
-    "\$layer 1-selected-hover" to AyanColors::layer1SelectedHover,
-    "\$layer 2-selected-hover" to AyanColors::layer2SelectedHover,
-    "\$layer 3-selected-hover" to AyanColors::layer3SelectedHover,
-    "\$layer 4-selected-hover" to AyanColors::layer4SelectedHover,
-    "\$layer 5-selected-hover" to AyanColors::layer5SelectedHover,
-    "\$layer-disabled" to AyanColors::layerDisabled,
-    "\$layer-selected-invers" to AyanColors::layerSelectedInverse,
-    "\$layer-error" to AyanColors::layerError,
-    "\$layer-error-hover" to AyanColors::layerErrorHover,
-    "\$layer-error-focused" to AyanColors::layerErrorFocused,
-    "\$layer-error-colorless" to AyanColors::layerErrorColorless,
-    "\$layer-error-pigmented" to AyanColors::layerErrorPigmented,
-    "\$layer-warning" to AyanColors::layerWarning,
-    "\$layer-warning-hover" to AyanColors::layerWarningHover,
-    "\$layer-warning-focused" to AyanColors::layerWarningFocused,
-    "\$layer-warning-colorless" to AyanColors::layerWarningColorless,
-    "\$layer-warning-pigmented" to AyanColors::layerWarningPigmented,
-    "\$layer-info" to AyanColors::layerInfo,
-    "\$layer-info-hover" to AyanColors::layerInfoHover,
-    "\$layer-info-focused" to AyanColors::layerInfoFocused,
-    "\$layer-info-colorless" to AyanColors::layerInfoColorless,
-    "\$layer-info-pigmented" to AyanColors::layerInfoPigmented,
-    "\$layer-success" to AyanColors::layerSuccess,
-    "\$layer-success-hover" to AyanColors::layerSuccessHover,
-    "\$layer-success-focused" to AyanColors::layerSuccessFocused,
-    "\$layer-success-colorless" to AyanColors::layerSuccessColorless,
-    "\$layer-success-pigmented" to AyanColors::layerSuccessPigmented,
-    "\$layer-plate" to AyanColors::layerPlate,
+    "\$layer 1" to AyanLayerColorRoles::level1,
+    "\$layer 2" to AyanLayerColorRoles::level2,
+    "\$layer 3" to AyanLayerColorRoles::level3,
+    "\$layer 4" to AyanLayerColorRoles::level4,
+    "\$layer 5" to AyanLayerColorRoles::level5,
+    "\$layer 1-hover" to AyanLayerColorRoles::level1Hover,
+    "\$layer 2-hover" to AyanLayerColorRoles::level2Hover,
+    "\$layer 3-hover" to AyanLayerColorRoles::level3Hover,
+    "\$layer 4-hover" to AyanLayerColorRoles::level4Hover,
+    "\$layer 5-hover" to AyanLayerColorRoles::level5Hover,
+    "\$layer 1-active" to AyanLayerColorRoles::level1Active,
+    "\$layer 2-active" to AyanLayerColorRoles::level2Active,
+    "\$layer 3-active" to AyanLayerColorRoles::level3Active,
+    "\$layer 4-active" to AyanLayerColorRoles::level4Active,
+    "\$layer 5-active" to AyanLayerColorRoles::level5Active,
+    "\$layer 1-selected" to AyanLayerColorRoles::level1Selected,
+    "\$layer 2-selected" to AyanLayerColorRoles::level2Selected,
+    "\$layer 3-selected" to AyanLayerColorRoles::level3Selected,
+    "\$layer 4-selected" to AyanLayerColorRoles::level4Selected,
+    "\$layer 5-selected" to AyanLayerColorRoles::level5Selected,
+    "\$layer 1-selected-hover" to AyanLayerColorRoles::level1SelectedHover,
+    "\$layer 2-selected-hover" to AyanLayerColorRoles::level2SelectedHover,
+    "\$layer 3-selected-hover" to AyanLayerColorRoles::level3SelectedHover,
+    "\$layer 4-selected-hover" to AyanLayerColorRoles::level4SelectedHover,
+    "\$layer 5-selected-hover" to AyanLayerColorRoles::level5SelectedHover,
+    "\$layer-disabled" to AyanLayerColorRoles::disabled,
+    "\$layer-selected-invers" to AyanLayerColorRoles::selectedInverse,
+    "\$layer-error" to AyanLayerColorRoles::error,
+    "\$layer-error-hover" to AyanLayerColorRoles::errorHover,
+    "\$layer-error-focused" to AyanLayerColorRoles::errorFocused,
+    "\$layer-error-colorless" to AyanLayerColorRoles::errorColorless,
+    "\$layer-error-pigmented" to AyanLayerColorRoles::errorPigmented,
+    "\$layer-warning" to AyanLayerColorRoles::warning,
+    "\$layer-warning-hover" to AyanLayerColorRoles::warningHover,
+    "\$layer-warning-focused" to AyanLayerColorRoles::warningFocused,
+    "\$layer-warning-colorless" to AyanLayerColorRoles::warningColorless,
+    "\$layer-warning-pigmented" to AyanLayerColorRoles::warningPigmented,
+    "\$layer-info" to AyanLayerColorRoles::info,
+    "\$layer-info-hover" to AyanLayerColorRoles::infoHover,
+    "\$layer-info-focused" to AyanLayerColorRoles::infoFocused,
+    "\$layer-info-colorless" to AyanLayerColorRoles::infoColorless,
+    "\$layer-info-pigmented" to AyanLayerColorRoles::infoPigmented,
+    "\$layer-success" to AyanLayerColorRoles::success,
+    "\$layer-success-hover" to AyanLayerColorRoles::successHover,
+    "\$layer-success-focused" to AyanLayerColorRoles::successFocused,
+    "\$layer-success-colorless" to AyanLayerColorRoles::successColorless,
+    "\$layer-success-pigmented" to AyanLayerColorRoles::successPigmented,
+)
+
+private val ServiceColorTokens = listOf(
+    "\$Service-bill" to AyanServiceColorRoles::bill,
+    "\$Service-bill-colorless" to AyanServiceColorRoles::billColorless,
+    "\$Service-vehicle" to AyanServiceColorRoles::vehicle,
+    "\$Service-vehicle-colorless" to AyanServiceColorRoles::vehicleColorless,
+    "\$Service-bank" to AyanServiceColorRoles::bank,
+    "\$Service-bank-colorless" to AyanServiceColorRoles::bankColorless,
+    "\$Service-travel" to AyanServiceColorRoles::travel,
+    "\$Service-travel-colorless" to AyanServiceColorRoles::travelColorless,
+    "\$Service-irancel" to AyanServiceColorRoles::irancel,
+    "\$Service-rightel" to AyanServiceColorRoles::rightel,
+    "\$Service-hamrahaval-01" to AyanServiceColorRoles::hamrahaval,
+    "\$Service-hamrahaval-02" to AyanServiceColorRoles::hamrahaval2,
+    "\$Service-plate" to AyanServiceColorRoles::plate,
 )

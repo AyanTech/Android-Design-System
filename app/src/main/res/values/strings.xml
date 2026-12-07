@@ -48,4 +48,5 @@
         <item quantity="one">%1$d column · %2$d dp reference · %3$d dp gutter · %4$d dp margin</item>
         <item quantity="other">%1$d columns · %2$d dp reference · %3$d dp gutter · %4$d dp margin</item>
     </plurals>
+    <string name="gallery_service_colors">Service colors</string>
 </resources>
