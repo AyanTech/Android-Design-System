@@ -32,6 +32,8 @@ adb shell am start -n ir.ayantech.designsystem.sample/.MainActivity
 ```
 
 The app opens **Theme foundations**. Select **System**, **Light**, or **Dark**.
+The **Theme color sample** directly below the selector shows the active
+`palette.primary02` color and its HEX value.
 Open **Colors** or **Typography** from the top of the gallery for a dedicated
 scrollable screen in the selected appearance. Use **Back to theme foundations**
 or the system Back action to return.
@@ -58,8 +60,10 @@ and non-production builds. See the [team signing policy](docs/team/Ayan-Android-
 2. Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
    and select **Split** or **Design** in the editor. The panel shows Light and
    Dark previews for **Colors**, **Service colors**, and **Typography**.
-3. Use **Interactive Mode** to scroll through the samples in the IDE. Use
-   **Run Preview** to launch a single sample on a connected device or emulator.
+3. Start **Interactive Mode** on **Theme color sample – Interactive** and
+   select **Light** or **Dark** to see the swatch and its HEX value update.
+   Interactive Mode also lets you scroll through the other samples.
+4. Use **Run Preview** to launch a single sample on a connected device or emulator.
    When using **Run Preview**, the device supplies the configuration for
    settings such as the preview's night mode. See the
    [Compose Preview guide](https://developer.android.com/develop/ui/compose/tooling/previews).

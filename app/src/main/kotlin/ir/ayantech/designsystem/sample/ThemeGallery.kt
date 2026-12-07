@@ -137,7 +137,6 @@ private fun GalleryControls(
 ) {
     val spacing = AyanTheme.spacing
     val colors = AyanTheme.colors
-    val controlShape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = spacing.spaceMedium),
     ) {
@@ -148,6 +147,49 @@ private fun GalleryControls(
             },
             style = AyanTheme.typography.text5Bold.copy(color = colors.palette.neutral10),
         )
+        GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.spaceMedium)) {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .toggleable(value = branded, role = Role.Switch, onValueChange = onBrandChanged)
+                    .padding(horizontal = spacing.spaceSmall),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                val label = if (branded) {
+                    R.string.gallery_sample_brand_active
+                } else {
+                    R.string.gallery_sample_brand
+                }
+                GalleryLabel(stringResource(label))
+            }
+            for (destination in SampleScreen.destinations) {
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) {
+                            onOpenScreen.invoke(destination)
+                        }
+                        .padding(horizontal = spacing.spaceSmall),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    GalleryLabel(stringResource(destination.label))
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun GalleryAppearanceControls(
+    mode: GalleryMode,
+    onModeChanged: (GalleryMode) -> Unit,
+) {
+    val spacing = AyanTheme.spacing
+    val colors = AyanTheme.colors
+    val controlShape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
+    Column(modifier = Modifier.fillMaxWidth()) {
         FlowRow(
             modifier = Modifier.selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
@@ -182,35 +224,11 @@ private fun GalleryControls(
                 }
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.spaceMedium)) {
-            Box(
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .toggleable(value = branded, role = Role.Switch, onValueChange = onBrandChanged)
-                    .padding(horizontal = spacing.spaceSmall),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                val label = if (branded) {
-                    R.string.gallery_sample_brand_active
-                } else {
-                    R.string.gallery_sample_brand
-                }
-                GalleryLabel(stringResource(label))
-            }
-            for (destination in SampleScreen.destinations) {
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button) {
-                            onOpenScreen.invoke(destination)
-                        }
-                        .padding(horizontal = spacing.spaceSmall),
-                    contentAlignment = Alignment.CenterStart,
-                ) {
-                    GalleryLabel(stringResource(destination.label))
-                }
-            }
-        }
+        ColorSwatch(
+            label = stringResource(R.string.gallery_theme_color_sample),
+            fill = colors.palette.primary02,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 

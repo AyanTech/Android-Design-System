@@ -166,7 +166,7 @@ private fun ColorModeHeaders() {
 }
 
 @Composable
-private fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
+internal fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
     val theme = AyanTheme.current
     val colors = theme.colors
     val shape = RoundedCornerShape(theme.radius.radiusMedium)

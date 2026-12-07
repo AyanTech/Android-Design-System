@@ -13,6 +13,7 @@
     <string name="gallery_mode_system">System</string>
     <string name="gallery_mode_light">Light</string>
     <string name="gallery_mode_dark">Dark</string>
+    <string name="gallery_theme_color_sample">Theme color sample</string>
     <string name="gallery_sample_brand">Use sample brand</string>
     <string name="gallery_sample_brand_active">Sample brand on</string>
     <string name="gallery_button_demo">Button demo</string>
