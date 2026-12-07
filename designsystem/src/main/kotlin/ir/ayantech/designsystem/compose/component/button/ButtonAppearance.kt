@@ -2,7 +2,6 @@ package ir.ayantech.designsystem.compose.component.button
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.compose.theme.AyanColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
@@ -18,7 +17,9 @@ internal enum class ButtonState {
 
 internal class ButtonAppearance(
     val container: Color,
-    val content: Color,
+    val label: Color,
+    val icon: Color,
+    val spinner: Color,
     val border: BorderStroke? = null,
 )
 
@@ -62,7 +63,6 @@ internal fun resolveButtonAppearance(
     tone: AyanButtonTone,
     size: AyanButtonSize,
     state: ButtonState,
-    focused: Boolean,
 ): ButtonAppearance {
     val colors = theme.colors
     if (state == ButtonState.Disabled) {
@@ -70,10 +70,27 @@ internal fun resolveButtonAppearance(
     }
 
     val palette = buttonPalette(colors, tone)
-    val brand = theme.primaryActionPalette.takeIf {
-        tone == AyanButtonTone.Primary
+    val brand = when (tone) {
+        AyanButtonTone.Primary -> {
+            theme.resolvedPrimaryActionPalette
+        }
+
+        AyanButtonTone.Secondary -> {
+            theme.resolvedSecondaryActionPalette
+        }
+
+        AyanButtonTone.Error -> {
+            theme.resolvedErrorActionPalette
+        }
+
+        AyanButtonTone.Warning -> {
+            theme.resolvedWarningActionPalette
+        }
+
+        AyanButtonTone.Success -> {
+            theme.resolvedSuccessActionPalette
+        }
     }
-    val focusedColor = brand?.focused?.container ?: palette.focused
     val filled = style == AyanButtonStyle.Filled
     val pressed = state == ButtonState.Pressed
     val loading = state == ButtonState.Loading
@@ -103,7 +120,7 @@ internal fun resolveButtonAppearance(
             brand?.enabled
         }
     }
-    val defaultAction = when (state) {
+    val stateColors = when (state) {
         ButtonState.Hovered -> {
             palette.hovered
         }
@@ -116,62 +133,31 @@ internal fun resolveButtonAppearance(
             palette.enabled
         }
     }
-    val actionColor = if (!filled && (pressed || loading)) {
-        brand?.enabled?.container ?: defaultAction
+    val brandForeground = if (pressed || loading) {
+        brand?.enabled?.container
     } else {
-        brandAction?.container ?: defaultAction
+        brandAction?.container
     }
-    val container = when {
-        filled -> {
-            actionColor
-        }
-
-        pressed -> {
-            brand?.pressedSubtleContainer ?: palette.pressedSubtle
-        }
-
-        else -> {
-            Color.Transparent
-        }
-    }
-    val backdrop = if (filled || pressed) {
-        container
-    } else {
-        colors.background
-    }
-    val preferredContent = if (filled) {
-        brandAction?.content ?: colors.textOnPrimary
-    } else {
-        actionColor
-    }
-    val fallbackContent = if (filled) {
-        colors.neutral10
-    } else {
-        focusedColor
-    }
-    val content = contrastColor(preferredContent, fallbackContent, backdrop, minimumContrast = 4.5f)
     val border = when {
-        focused && !loading -> {
-            val preferredFocus = if (filled && !pressed) {
-                colors.borderWhite
-            } else {
-                focusedColor
-            }
-            val focus = contrastColor(preferredFocus, colors.neutral10, backdrop, minimumContrast = 3f)
-            BorderStroke(2.dp, focus)
-        }
-
         filled && (pressed || loading) -> {
             BorderStroke(thickBorder, colors.borderWhite)
         }
 
         style == AyanButtonStyle.Outlined -> {
-            val width = if (pressed || loading) {
-                thickBorder
-            } else {
-                1.dp
+            val width = when {
+                state == ButtonState.Focused -> {
+                    2.dp
+                }
+
+                pressed || loading -> {
+                    thickBorder
+                }
+
+                else -> {
+                    1.dp
+                }
             }
-            BorderStroke(width, actionColor)
+            BorderStroke(width, brandForeground ?: stateColors.border)
         }
 
         else -> {
@@ -179,7 +165,28 @@ internal fun resolveButtonAppearance(
         }
     }
 
-    return ButtonAppearance(container, content, border)
+    if (filled) {
+        return ButtonAppearance(
+            container = brandAction?.container ?: stateColors.action,
+            label = brandAction?.content ?: colors.textOnPrimary,
+            icon = brandAction?.content ?: colors.iconWhite,
+            spinner = brandAction?.content ?: colors.iconWhite,
+            border = border,
+        )
+    }
+
+    val container = if (pressed) {
+        brand?.pressedSubtleContainer ?: palette.pressedSubtle
+    } else {
+        Color.Transparent
+    }
+    return ButtonAppearance(
+        container = container,
+        label = brandForeground ?: stateColors.text,
+        icon = brandForeground ?: stateColors.icon,
+        spinner = brandForeground ?: palette.enabled.icon,
+        border = border,
+    )
 }
 
 private fun disabledAppearance(colors: AyanColors, style: AyanButtonStyle): ButtonAppearance {
@@ -187,7 +194,9 @@ private fun disabledAppearance(colors: AyanColors, style: AyanButtonStyle): Butt
         AyanButtonStyle.Filled -> {
             ButtonAppearance(
                 container = colors.actionDisabled,
-                content = colors.textOnDisabled,
+                label = colors.textOnDisabled,
+                icon = colors.iconOnDisabled,
+                spinner = Color.Transparent,
                 border = BorderStroke(1.dp, colors.borderGray2),
             )
         }
@@ -195,65 +204,158 @@ private fun disabledAppearance(colors: AyanColors, style: AyanButtonStyle): Butt
         AyanButtonStyle.Outlined -> {
             ButtonAppearance(
                 container = Color.Transparent,
-                content = colors.textDisabled,
+                label = colors.textDisabled,
+                icon = colors.iconDisabled,
+                spinner = Color.Transparent,
                 border = BorderStroke(1.dp, colors.borderDisabled),
             )
         }
 
         AyanButtonStyle.Text -> {
-            ButtonAppearance(Color.Transparent, colors.textDisabled)
+            ButtonAppearance(
+                container = Color.Transparent,
+                label = colors.textDisabled,
+                icon = colors.iconDisabled,
+                spinner = Color.Transparent,
+            )
         }
     }
 }
 
+private class ButtonStateColors(
+    val action: Color,
+    val text: Color,
+    val icon: Color,
+    val border: Color,
+)
+
 private class ButtonPalette(
-    val enabled: Color,
-    val hovered: Color,
-    val focused: Color,
+    val enabled: ButtonStateColors,
+    val hovered: ButtonStateColors,
+    val focused: ButtonStateColors,
     val pressedSubtle: Color,
 )
 
 private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalette {
     return when (tone) {
         AyanButtonTone.Primary -> {
-            ButtonPalette(colors.actionPrimary, colors.actionPrimaryHover, colors.actionPrimaryFocused, colors.actionPrimaryPressed)
+            ButtonPalette(
+                enabled = ButtonStateColors(
+                    action = colors.actionPrimary,
+                    text = colors.textPrimary,
+                    icon = colors.iconPrimary,
+                    border = colors.borderPrimary,
+                ),
+                hovered = ButtonStateColors(
+                    action = colors.actionPrimaryHover,
+                    text = colors.textPrimaryHover,
+                    icon = colors.iconPrimaryHover,
+                    border = colors.borderPrimaryHover,
+                ),
+                focused = ButtonStateColors(
+                    action = colors.actionPrimaryFocused,
+                    text = colors.textPrimaryFocused,
+                    icon = colors.iconPrimaryFocused,
+                    border = colors.borderPrimaryFocused,
+                ),
+                pressedSubtle = colors.actionPrimaryPressed,
+            )
         }
 
         AyanButtonTone.Secondary -> {
-            ButtonPalette(colors.actionSecondary, colors.actionSecondaryHover, colors.actionSecondaryFocused, colors.actionSecondaryPressed)
+            ButtonPalette(
+                enabled = ButtonStateColors(
+                    action = colors.actionSecondary,
+                    text = colors.textSecondary,
+                    icon = colors.iconSecondary,
+                    border = colors.borderSecondary,
+                ),
+                hovered = ButtonStateColors(
+                    action = colors.actionSecondaryHover,
+                    text = colors.textSecondaryHover,
+                    icon = colors.iconSecondaryHover,
+                    border = colors.borderSecondaryHover,
+                ),
+                focused = ButtonStateColors(
+                    action = colors.actionSecondaryFocused,
+                    text = colors.textSecondaryFocused,
+                    icon = colors.iconSecondaryFocused,
+                    border = colors.borderSecondaryFocused,
+                ),
+                pressedSubtle = colors.actionSecondaryPressed,
+            )
         }
 
         AyanButtonTone.Error -> {
-            ButtonPalette(colors.actionError, colors.actionErrorHover, colors.actionErrorFocused, colors.actionErrorPressed)
+            ButtonPalette(
+                enabled = ButtonStateColors(
+                    action = colors.actionError,
+                    text = colors.textError,
+                    icon = colors.iconError,
+                    border = colors.borderError,
+                ),
+                hovered = ButtonStateColors(
+                    action = colors.actionErrorHover,
+                    text = colors.textErrorHover,
+                    icon = colors.iconErrorHover,
+                    border = colors.borderErrorHover,
+                ),
+                focused = ButtonStateColors(
+                    action = colors.actionErrorFocused,
+                    text = colors.textErrorFocused,
+                    icon = colors.iconErrorFocused,
+                    border = colors.borderErrorFocused,
+                ),
+                pressedSubtle = colors.actionErrorPressed,
+            )
         }
 
         AyanButtonTone.Warning -> {
-            ButtonPalette(colors.actionWarning, colors.actionWarningHover, colors.actionWarningFocused, colors.actionWarningPressed)
+            ButtonPalette(
+                enabled = ButtonStateColors(
+                    action = colors.actionWarning,
+                    text = colors.textWarning,
+                    icon = colors.iconWarning,
+                    border = colors.borderWarning,
+                ),
+                hovered = ButtonStateColors(
+                    action = colors.actionWarningHover,
+                    text = colors.textWarningHover,
+                    icon = colors.iconWarningHover,
+                    border = colors.borderWarningHover,
+                ),
+                focused = ButtonStateColors(
+                    action = colors.actionWarningFocused,
+                    text = colors.textWarningFocused,
+                    icon = colors.iconWarningFocused,
+                    border = colors.borderWarningFocused,
+                ),
+                pressedSubtle = colors.actionWarningPressed,
+            )
         }
 
         AyanButtonTone.Success -> {
-            ButtonPalette(colors.actionSuccess, colors.actionSuccessHover, colors.actionSuccessFocused, colors.actionSuccessPressed)
+            ButtonPalette(
+                enabled = ButtonStateColors(
+                    action = colors.actionSuccess,
+                    text = colors.textSuccess,
+                    icon = colors.iconSuccess,
+                    border = colors.borderSuccess,
+                ),
+                hovered = ButtonStateColors(
+                    action = colors.actionSuccessHover,
+                    text = colors.textSuccessHover,
+                    icon = colors.iconSuccessHover,
+                    border = colors.borderSuccessHover,
+                ),
+                focused = ButtonStateColors(
+                    action = colors.actionSuccessFocused,
+                    text = colors.textSuccessFocused,
+                    icon = colors.iconSuccessFocused,
+                    border = colors.borderSuccessFocused,
+                ),
+                pressedSubtle = colors.actionSuccessPressed,
+            )
         }
     }
-}
-
-private fun contrastColor(preferred: Color, fallback: Color, backdrop: Color, minimumContrast: Float): Color {
-    val backdropLuminance = backdrop.luminance()
-    if (contrastRatio(preferred.luminance(), backdropLuminance) >= minimumContrast) {
-        return preferred
-    }
-    if (contrastRatio(fallback.luminance(), backdropLuminance) >= minimumContrast) {
-        return fallback
-    }
-    return if (contrastRatio(0f, backdropLuminance) >= minimumContrast) {
-        Color.Black
-    } else {
-        Color.White
-    }
-}
-
-private fun contrastRatio(firstLuminance: Float, secondLuminance: Float): Float {
-    val lighter = maxOf(firstLuminance, secondLuminance)
-    val darker = minOf(firstLuminance, secondLuminance)
-    return (lighter + 0.05f) / (darker + 0.05f)
 }

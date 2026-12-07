@@ -79,8 +79,8 @@ enum class AyanButtonStatus {
  * runs only when [status] is Ready.
  *
  * Apply layout constraints, such as width, with [modifier]. The touch target is at least
- * 48 by 48 dp when parent constraints allow. Transparent styles use the theme background
- * as their reference for text and focus contrast.
+ * 48 by 48 dp when parent constraints allow. The button uses theme colors directly for
+ * its content and focus border.
  */
 @Composable
 fun AyanButton(
@@ -94,7 +94,6 @@ fun AyanButton(
     leadingIcon: Painter? = null,
     trailingIcon: Painter? = null,
 ) {
-    val theme = AyanTheme.current
     val interactionSource = remember {
         MutableInteractionSource()
     }
@@ -102,8 +101,38 @@ fun AyanButton(
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val state = resolveButtonState(status, tone, pressed, focused, hovered)
-    val appearance = remember(theme, style, tone, size, state, focused) {
-        resolveButtonAppearance(theme, style, tone, size, state, focused)
+    AyanButtonContent(
+        label = label,
+        onClick = onClick,
+        modifier = modifier,
+        style = style,
+        tone = tone,
+        size = size,
+        status = status,
+        state = state,
+        interactionSource = interactionSource,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+    )
+}
+
+@Composable
+internal fun AyanButtonContent(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    style: AyanButtonStyle,
+    tone: AyanButtonTone,
+    size: AyanButtonSize,
+    status: AyanButtonStatus,
+    state: ButtonState,
+    interactionSource: MutableInteractionSource,
+    leadingIcon: Painter?,
+    trailingIcon: Painter?,
+) {
+    val theme = AyanTheme.current
+    val appearance = remember(theme, style, tone, size, state) {
+        resolveButtonAppearance(theme, style, tone, size, state)
     }
     val metrics = remember(theme, size) {
         buttonMetrics(theme, size)
@@ -149,7 +178,7 @@ fun AyanButton(
             Box(modifier = Modifier.size(metrics.iconSize), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(metrics.spinnerSize).clearAndSetSemantics {},
-                    color = appearance.content,
+                    color = appearance.spinner,
                     strokeWidth = metrics.spinnerStroke,
                     trackColor = Color.Transparent,
                 )
@@ -159,25 +188,26 @@ fun AyanButton(
                 painter = leadingIcon,
                 contentDescription = null,
                 modifier = Modifier.size(metrics.iconSize),
-                tint = appearance.content,
+                tint = appearance.icon,
             )
         }
         BasicText(
             text = label,
             modifier = Modifier.weight(1f, fill = false).padding(horizontal = metrics.labelPadding),
-            style = metrics.labelStyle.copy(color = appearance.content, textAlign = TextAlign.Center),
+            style = metrics.labelStyle.copy(color = appearance.label, textAlign = TextAlign.Center),
         )
         if (trailingIcon != null) {
             Icon(
                 painter = trailingIcon,
                 contentDescription = null,
                 modifier = Modifier.size(metrics.iconSize),
-                tint = appearance.content,
+                tint = appearance.icon,
             )
         }
     }
 }
 
+// Reserves a 48 dp touch target around the centered visual surface when parent constraints allow.
 private fun Modifier.minimumButtonTarget(): Modifier {
     return layout { measurable, constraints ->
         val surface = measurable.measure(constraints)

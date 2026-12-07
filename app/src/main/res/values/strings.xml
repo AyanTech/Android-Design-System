@@ -8,7 +8,7 @@
     <string name="add_small_tap">Add a tap (small)</string>
     <string name="loading_fallback">Loading with disabled styling</string>
     <string name="long_action">Add a tap using a longer label that wraps on a narrow screen or at a larger text size</string>
-    <string name="use_brand_colors">Use sample brand colors</string>
+    <string name="use_gas_secondary_colors">Use Gas Secondary colors</string>
     <string name="use_default_colors">Use default colors</string>
     <string name="gallery_title">Theme foundations</string>
     <string name="gallery_mode_system">System</string>
