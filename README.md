@@ -47,15 +47,40 @@ or the system Back action to return.
   The **Button demo** entry opens a placeholder screen. The shared button
   component is planned as separate work.
 
-Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
-with the app's Debug variant selected for Android Studio previews. Colors,
-Service colors, and Typography each have a Light and Dark preview. Use
-**Interactive Mode** to scroll in the IDE or **Run Preview** to open an
-individual preview on a device.
-
 The sample's Debug and Release APKs use the shared `fake-signing.jks` and the
 public development defaults in `gradle.properties`. Use these APKs for local
 and non-production builds. See the [team signing policy](docs/team/Ayan-Android-Project-Policies.md#signing-configuration).
+
+## View Compose previews in Android Studio
+
+1. Sync the Gradle project and select the `debug` variant for `:app` in
+   **Build Variants**. The preview file lives in the `app/src/debug` source set.
+2. Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
+   and select **Split** or **Design** in the editor. The panel shows Light and
+   Dark previews for **Colors**, **Service colors**, and **Typography**.
+3. Use **Interactive Mode** to scroll through the samples in the IDE. Use
+   **Run Preview** to launch a single sample on a connected device or emulator.
+   When using **Run Preview**, the device supplies the configuration for
+   settings such as the preview's night mode. See the
+   [Compose Preview guide](https://developer.android.com/develop/ui/compose/tooling/previews).
+
+Run the sample app to navigate the full **Theme foundations** gallery and use
+its appearance controls.
+
+## Sample app source guide
+
+`:app` consumes `:designsystem` and supplies the sample font, brand palettes,
+navigation, and gallery. Shared theme APIs and token definitions live in
+`:designsystem`.
+
+| File | Responsibility |
+| --- | --- |
+| [MainActivity.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/MainActivity.kt) | `MainActivity` launches the gallery, remembers the selected screen and appearance, and handles Back navigation and system bar appearance. The file also defines `SampleFont`, the sample Light and Dark brand palettes, and the Button demo placeholder. |
+| [ThemeGallery.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/ThemeGallery.kt) | `ThemeGallery` builds the **Theme foundations** screen, applies the sample theme, and shows the appearance, brand, and navigation controls. `GalleryMode` represents System, Light, and Dark. |
+| [ThemeSamplesScreen.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesScreen.kt) | `SampleScreen` lists the gallery destinations. `ThemeSamplesScreen` provides the scrollable Colors and Typography screens used by both the app and IDE previews. In the app, it also shows the Back control. |
+| [GalleryColors.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/GalleryColors.kt) | `galleryColors()` renders the numbered palettes and named roles with side-by-side Light and Dark swatches and HEX values. `ServiceColorSwatches()` is shared by the Colors screen and the standalone Service colors previews. |
+| [ThemeGallerySamples.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/ThemeGallerySamples.kt) | Contains the composables that render typography, corner radius, spacing, icon, and stroke samples using the active theme. |
+| [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt) | Defines the debug-only `@Preview` entry points and reuses the gallery's Colors, Typography, and Service colors content. |
 
 ## Sample app screenshots
 
