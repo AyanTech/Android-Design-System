@@ -16,10 +16,10 @@ import androidx.compose.ui.graphics.Color
 data class AyanActionColors(val container: Color, val content: Color)
 
 /**
- * Primary action colors for one theme mode.
+ * Action colors for one tone in one theme mode.
  *
  * [enabled], [hovered], and [focused] also supply the preferred ink for outlined and text
- * actions. Filled buttons use [pressed] and [loading] for those states. Outlined and text
+ * actions. Filled buttons use [pressed] and, for Primary buttons, [loading]. Outlined and text
  * buttons use [pressedSubtleContainer] when pressed. Choose a container that contrasts
  * with the pressed button's foreground.
  */
@@ -29,8 +29,28 @@ data class AyanPrimaryActionPalette(
     val hovered: AyanActionColors,
     val focused: AyanActionColors,
     val pressed: AyanActionColors,
-    val loading: AyanActionColors,
+    val loading: AyanActionColors = pressed,
     val pressedSubtleContainer: Color,
+)
+
+/** App-provided action colors for any supported button tone. */
+typealias AyanActionPalette = AyanPrimaryActionPalette
+
+/** Optional Light and Dark action palettes for one tone. */
+@Immutable
+data class AyanActionPaletteSet(
+    val light: AyanActionPalette? = null,
+    val dark: AyanActionPalette? = null,
+)
+
+/** App-provided action palettes indexed by tone. */
+@Immutable
+data class AyanActionPalettes(
+    val primary: AyanActionPaletteSet? = null,
+    val secondary: AyanActionPaletteSet? = null,
+    val error: AyanActionPaletteSet? = null,
+    val warning: AyanActionPaletteSet? = null,
+    val success: AyanActionPaletteSet? = null,
 )
 
 /** Supplies Ayan tokens and default text styling to [content]. Nested hosts override the parent. */
@@ -44,13 +64,17 @@ fun AyanTheme(theme: AyanTheme, content: @Composable () -> Unit) {
     )
 }
 
-/** Immutable design tokens for one theme mode. Construct a model for each mode you support. */
+/**
+ * Immutable design tokens for the appearance selected by [darkTheme].
+ *
+ * [actionPalettes] supplies overrides for that appearance. Missing palettes use the
+ * built-in colors for the selected appearance.
+ */
 @Immutable
 data class AyanTheme(
     val darkTheme: Boolean = false,
     val typography: AyanTypography = AyanTypography(),
-    /** Optional app-provided colors for Primary actions in this mode. */
-    val primaryActionPalette: AyanPrimaryActionPalette? = null,
+    val actionPalettes: AyanActionPalettes = AyanActionPalettes(),
 ) {
     val colors: AyanColors = AyanColors(darkTheme)
 
@@ -58,6 +82,23 @@ data class AyanTheme(
 
     val spacing: AyanSpacing = AyanSpacing
 
+    internal val resolvedPrimaryActionPalette = resolvePalette(actionPalettes.primary)
+
+    internal val resolvedSecondaryActionPalette = resolvePalette(actionPalettes.secondary)
+
+    internal val resolvedErrorActionPalette = resolvePalette(actionPalettes.error)
+
+    internal val resolvedWarningActionPalette = resolvePalette(actionPalettes.warning)
+
+    internal val resolvedSuccessActionPalette = resolvePalette(actionPalettes.success)
+
+    private fun resolvePalette(paletteSet: AyanActionPaletteSet?): AyanActionPalette? {
+        return if (darkTheme) {
+            paletteSet?.dark
+        } else {
+            paletteSet?.light
+        }
+    }
 
     companion object {
 
