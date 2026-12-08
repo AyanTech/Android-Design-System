@@ -50,4 +50,20 @@
         <item quantity="other">%1$d columns · %2$d dp reference · %3$d dp gutter · %4$d dp margin</item>
     </plurals>
     <string name="gallery_service_colors">Service colors</string>
+    <string name="gallery_text_fields">Text fields</string>
+    <string name="text_field_name">Display name</string>
+    <string name="text_field_name_helper">Type a name to preview the field.</string>
+    <string name="text_field_quantity">Quantity</string>
+    <string name="text_field_quantity_unit">items</string>
+    <string name="text_field_read_only">Account type</string>
+    <string name="text_field_read_only_value">Personal</string>
+    <string name="text_field_disabled">Unavailable field</string>
+    <string name="text_field_email">Email address</string>
+    <string name="text_field_email_error">Enter a complete email address.</string>
+    <string name="text_field_reference">Reference number</string>
+    <string name="text_field_reference_success">Reference number accepted.</string>
+    <string name="text_field_category">Category</string>
+    <string name="text_field_clear">Clear name and category</string>
+    <string name="sample_language_english">English</string>
+    <string name="sample_language_persian">فارسی</string>
 </resources>

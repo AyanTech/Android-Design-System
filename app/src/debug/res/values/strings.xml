@@ -1,0 +1,5 @@
+<resources>
+    <string name="text_field_specimen_title">Title</string>
+    <string name="text_field_specimen_value">Value</string>
+    <string name="text_field_specimen_helper">Helper Text Goes Here</string>
+</resources>

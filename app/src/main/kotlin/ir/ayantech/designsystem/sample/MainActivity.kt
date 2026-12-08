@@ -1,6 +1,9 @@
 package ir.ayantech.designsystem.sample
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -40,6 +43,21 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        val language = newBase.getSharedPreferences("sample_settings", Context.MODE_PRIVATE)
+            .getString("language", null)
+        val localizedContext = if (language == null) {
+            newBase
+        } else {
+            val locale = Locale.forLanguageTag(language)
+            val configuration = Configuration(newBase.resources.configuration)
+            configuration.setLocale(locale)
+            configuration.setLayoutDirection(locale)
+            newBase.createConfigurationContext(configuration)
+        }
+        super.attachBaseContext(localizedContext)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -90,11 +108,20 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    SampleScreen.Colors, SampleScreen.Typography -> {
+                    SampleScreen.Colors, SampleScreen.Typography, SampleScreen.TextFields -> {
                         ThemeSamplesScreen(
                             screen = screen,
                             darkTheme = galleryDark,
                             onBack = navigateBack,
+                            mode = galleryMode,
+                            onModeChanged = { selectedMode ->
+                                galleryMode = selectedMode
+                            },
+                            onLanguageChanged = { language ->
+                                getSharedPreferences("sample_settings", Context.MODE_PRIVATE)
+                                    .edit().putString("language", language).apply()
+                                recreate()
+                            },
                         )
                     }
 

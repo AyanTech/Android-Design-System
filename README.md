@@ -1,8 +1,8 @@
 # Ayan Android Design System
 
 Shared Jetpack Compose theme for Ayan Android projects. The `:designsystem`
-module provides colors, typography, corner radii, and spacing. The `:app` module
-hosts a sample gallery and supplies its own font.
+module provides colors, typography, corner radii, spacing, and Compose input
+fields. The `:app` module hosts a sample gallery and supplies its own font.
 
 ## Build and verify
 
@@ -34,8 +34,8 @@ adb shell am start -n ir.ayantech.designsystem.sample/.MainActivity
 The app opens **Theme foundations**. Select **System**, **Light**, or **Dark**.
 The **Theme color sample** directly below the selector shows the active
 `palette.primary02` color and its HEX value.
-Open **Colors** or **Typography** from the top of the gallery for a dedicated
-scrollable screen in the selected appearance. Use **Back to theme foundations**
+Open **Colors**, **Typography**, or **Text fields** from the top of the gallery
+for a dedicated screen in the selected appearance. Use **Back to theme foundations**
 or the system Back action to return.
 
 - **Colors** shows Light and Dark side by side for the numbered palettes and
@@ -45,6 +45,10 @@ or the system Back action to return.
   sizes and line heights. The sample uses Light, Regular, Medium, and Bold
   IRANSansXFaNum TTFs at weights 300, 400, 500, and 700. The bundled files match
   the designer's `Farsi numerals` files byte for byte.
+- **Text fields** provides System/Light/Dark and English/فارسی controls at runtime.
+  The language selection persists across launches and updates RTL/LTR direction.
+  It includes editable text, adjacent inputs, and a quantity stepper.
+  The examples also show disabled, read-only, error, and success states.
 - The main gallery also shows corner radii, spacing, and icon and stroke samples.
   The **Button demo** entry opens a placeholder screen. The shared button
   component is planned as separate work.
@@ -68,8 +72,26 @@ and non-production builds. See the [team signing policy](docs/team/Ayan-Android-
    settings such as the preview's night mode. See the
    [Compose Preview guide](https://developer.android.com/develop/ui/compose/tooling/previews).
 
-Run the sample app to navigate the full **Theme foundations** gallery and use
-its appearance controls.
+[AyanTextField.kt](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/component/textfield/AyanTextField.kt)
+includes component previews for Light LTR, Dark RTL, and RTL at 180% font scale.
+They cover both styles, all three sizes, disabled/read-only fields, and error/success
+supporting text. Use Interactive Mode to edit fields and scroll the preview.
+[AyanNumberField.kt](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/component/textfield/AyanNumberField.kt)
+also includes Light LTR, Dark RTL, and 180% font previews for every size and style,
+with working increment/decrement controls in Interactive Mode.
+These previews use the library default font; the sample previews below use the app font.
+See the [refactor verification](docs/textfield-refactor-verification.md) for runtime
+comparisons and interaction checks.
+
+[TextFieldPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/TextFieldPreview.kt)
+shows the text and number samples in English Light, Persian Dark, and Persian
+with enlarged text. Run the sample app to navigate the full **Theme foundations**
+gallery and use its appearance controls.
+
+[TextFieldMatrixPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/TextFieldMatrixPreview.kt)
+shows all 48 Text combinations per language in Figma order and all six Number
+size/style combinations. It also includes a Dark Persian Text matrix. Use
+**Run Preview** on a matrix to open a scrollable version on an Android device.
 
 ## Sample app source guide
 
@@ -126,6 +148,12 @@ fun ThemedTitle(title: String, appFontFamily: FontFamily) {
 }
 ```
 
+The `compose.component.textfield` package separates the public `AyanTextField` entry point
+from its API types (`AyanTextFieldTypes.kt`), shared input renderer (`TextFieldInput.kt`),
+surface, label, and icon decoration (`TextFieldDecoration.kt`),
+baseline layout (`TextFieldValueLayout.kt`), and supporting text (`TextFieldSupport.kt`).
+The number field and debug specimens reuse the shared renderer and supporting text.
+
 The `compose.theme` package contains the theme host, typography, and geometry.
 The `compose.theme.color` package contains `AyanColors`, the numbered palette,
 and the semantic color role types. Within the host,
@@ -149,6 +177,46 @@ tokens to their own colors, typography, and shapes.
   `RoundedCornerShape(AyanTheme.radius.radiusMedium)` for a Compose shape.
   `spaceNegative4` is available for signed offsets. The sample uses
   `space2XLarge` for its screen inset. [Figma 4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
+
+### Add a text or number field
+
+Use the `compose.component.textfield` package inside an `AyanTheme` host.
+Keep a `TextFieldState` for each input and supply localized labels and supporting
+messages from the application.
+
+```kotlin
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.runtime.Composable
+import ir.ayantech.designsystem.compose.component.textfield.AyanTextField
+import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldValidation
+
+@Composable
+fun ProfileName(label: String, validationMessage: String?) {
+    val name = rememberTextFieldState()
+    val validation = if (validationMessage == null) {
+        AyanTextFieldValidation.None
+    } else {
+        AyanTextFieldValidation.Error
+    }
+    AyanTextField(
+        state = name,
+        label = label,
+        validation = validation,
+        supportingText = validationMessage,
+    )
+}
+```
+
+- `AyanTextField` supports Filled and Outlined in Small (40 dp), Medium (48 dp),
+  and Large (56 dp). It handles focus, hover, and the floating label. Use
+  `AyanTextFieldMode` for editable, read-only, and disabled inputs.
+- Supply optional leading and trailing icons with `AyanTextFieldIcon`. Compose
+  independent fields and `AyanTextFieldAction` in a `Row` for adjacent inputs.
+  Use localized descriptions for actions.
+- `AyanNumberField` accepts whole-number digits, including Persian and Latin.
+  The caller supplies the optional unit, step callbacks, and bounds. A null
+  callback disables that step control. The original digit script is retained
+  when entering text. Normalize digits at the application boundary as needed.
 
 ### Read colors in a Hook
 

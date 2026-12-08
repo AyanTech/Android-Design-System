@@ -1,0 +1,5 @@
+<resources>
+    <string name="text_field_specimen_title">عنوان</string>
+    <string name="text_field_specimen_value">مقدار</string>
+    <string name="text_field_specimen_helper">متن مرتبط با تکست فیلد در این قسمت نمایش داده می‌شود.</string>
+</resources>

@@ -1,3 +1,7 @@
 <resources>
     <string name="ayan_button_loading">در حال بارگذاری</string>
+    <string name="ayan_text_field_error">ورودی نامعتبر</string>
+    <string name="ayan_text_field_success">ورودی معتبر</string>
+    <string name="ayan_text_field_increment">افزایش %1$s</string>
+    <string name="ayan_text_field_decrement">کاهش %1$s</string>
 </resources>

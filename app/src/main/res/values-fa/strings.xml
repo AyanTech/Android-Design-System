@@ -50,4 +50,20 @@
         <item quantity="other">%1$d ستون · عرض مرجع %2$d dp · فاصلهٔ ستون‌ها %3$d dp · حاشیه %4$d dp</item>
     </plurals>
     <string name="gallery_service_colors">رنگ‌های سرویس</string>
+    <string name="gallery_text_fields">فیلدهای ورودی</string>
+    <string name="text_field_name">نام نمایشی</string>
+    <string name="text_field_name_helper">برای دیدن حالت ورودی یک نام بنویسید.</string>
+    <string name="text_field_quantity">تعداد</string>
+    <string name="text_field_quantity_unit">عدد</string>
+    <string name="text_field_read_only">نوع حساب</string>
+    <string name="text_field_read_only_value">شخصی</string>
+    <string name="text_field_disabled">فیلد غیرفعال</string>
+    <string name="text_field_email">نشانی ایمیل</string>
+    <string name="text_field_email_error">نشانی ایمیل را کامل وارد کنید.</string>
+    <string name="text_field_reference">شماره مرجع</string>
+    <string name="text_field_reference_success">شماره مرجع تأیید شد.</string>
+    <string name="text_field_category">دسته</string>
+    <string name="text_field_clear">پاک کردن نام و دسته</string>
+    <string name="sample_language_english">English</string>
+    <string name="sample_language_persian">فارسی</string>
 </resources>

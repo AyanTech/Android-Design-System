@@ -25,6 +25,61 @@ After the theme is accepted, complete the text-labeled `AyanButton` as the first
 | 4 | T04 | Complete the existing button against the accepted theme | T03 acceptance and the Button variant audit |
 | 5 | T05 | Accept the button and document the next component | T04 |
 
+### Text fields through Conditions
+
+This component task starts at the theme branch. It covers the Text and Number
+fields described in Usage and the eight appearances in Conditions. The sample
+uses the shared Compose renderer for both input types. [Text Fields](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3240-32607)
+
+| Condition | Border role | Field behavior |
+| --- | --- | --- |
+| Default | Gray 2 | The empty label is centered vertically. A populated label stays above its value. |
+| Focused (Empty) | Primary | The label floats and editing can start. |
+| Focused (Populated) | Primary | The label stays above the editable value. |
+| Hovered | Gray 1 | Hover applies while an editable field is unfocused and has no validation status. |
+| Disabled | Disabled | Editing, selection, and field actions are unavailable. |
+| ReadOnly | Disabled | The field remains focusable and selectable. |
+| Error | Error | The validation message is available to accessibility services. |
+| Success | Success | The success message is available to accessibility services. |
+
+- The Figma exports contain 48 Text specimens per layout direction
+  (three sizes, two styles, eight conditions), plus six Number specimens
+  per direction (three sizes, two styles). Number exposes editing and
+  validation through the same Compose input. Its Figma component has only
+  Size and Type variants. [Text Fields](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3240-32607)
+- Filled uses Layer 2 and Outlined has a transparent surface. The two styles
+  have 40, 48, or 56 dp minimum heights, 8 dp corners, and a 1 dp border. Compose
+  adds a 2 dp focus stroke when focus leaves the border color unchanged. That
+  focus treatment is an Android accessibility affordance.
+- The title and value use 12 sp Medium, and helper text uses 10 sp Medium.
+  The exported floating title/value baselines are 13/31, 13/39, and 17/43 dp
+  from the top of the three surfaces. The field positions text from measured
+  Compose baselines and can grow with the configured font scale. The app
+  continues to supply the bundled static IRANSansXFaNum faces. Figma names
+  IRANSansXVF as its source family.
+- LTR Disabled and ReadOnly use Gray 3 text. RTL uses Disabled text for
+  Disabled and On Disabled text for ReadOnly. Both directions use the Disabled
+  border and inline icon roles. The subdued helper icon is specific to the
+  40 dp Filled Disabled and ReadOnly variants. Their RTL helper text also uses
+  Disabled. The other disabled/read-only helpers keep their regular roles.
+- Number uses Gray 1 borders on the ready step controls and a 4 dp horizontal
+  gap. Its helper starts 4 dp below the field in English and 8 dp below it in
+  Persian. The caller owns text, validation, step callbacks, and limits.
+  Number edits preserve digit script, including Persian digits.
+- Search, Visibility, Add a photo, Helper, Add, and Minus were exported from
+  Figma and converted to Android vector drawables with the same paths,
+  viewports, and fills. Inline and action icons are 24 dp. The helper is 16 dp.
+- Five matrix previews run via Compose PreviewActivity. The four Light
+  matrices were compared to the SVG exports for positions and colors of
+  324 surfaces, 420 rendered icon slots, and 360 text slots near their
+  reference baselines. The Dark matrix uses the corresponding theme roles.
+  Raster antialiasing and the bundled font differ from Figma, whose exported
+  specimens use Light palette values.
+- Debug assembly and lint passed for both modules with zero lint errors,
+  and all 18 library tests passed. Pixel 6a interaction checks covered
+  editing, clearing, both step controls, non-digit rejection, read-only and
+  disabled behavior, and Persian RTL at 320 dp and 180% font scale.
+
 ### T00 Define the theme audit scope
 
 - [ ] Identify the canonical Figma file, referenced libraries, approved version or review date, and the pages, collections, styles, and modes that define the theme. Record the available permissions and which data needs a Variables export or a design handoff.

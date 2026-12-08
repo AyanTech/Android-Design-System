@@ -1,3 +1,7 @@
 <resources>
     <string name="ayan_button_loading">Loading</string>
+    <string name="ayan_text_field_error">Invalid input</string>
+    <string name="ayan_text_field_success">Valid input</string>
+    <string name="ayan_text_field_increment">Increase %1$s</string>
+    <string name="ayan_text_field_decrement">Decrease %1$s</string>
 </resources>
