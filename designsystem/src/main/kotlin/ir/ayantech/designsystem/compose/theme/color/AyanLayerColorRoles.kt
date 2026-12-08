@@ -2,7 +2,6 @@ package ir.ayantech.designsystem.compose.theme.color
 
 import androidx.compose.runtime.Immutable
 
-/** Semantic color roles for stacked surfaces and their states in the active theme. */
 @Immutable
 class AyanLayerColorRoles internal constructor(palette: AyanColorPalette) {
     val level1 = palette.neutral02

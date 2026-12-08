@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 
-/** A Primary [AyanButton] for the main action, using Filled when [style] is omitted. */
 @Composable
 fun PrimaryButton(
     label: String,
@@ -29,7 +28,6 @@ fun PrimaryButton(
     )
 }
 
-/** A Secondary [AyanButton] for a supporting action, using Outlined when [style] is omitted. */
 @Composable
 fun SecondaryButton(
     label: String,
@@ -54,7 +52,6 @@ fun SecondaryButton(
     )
 }
 
-/** An Error [AyanButton] for a destructive action, using Filled when [style] is omitted. */
 @Composable
 fun ErrorButton(
     label: String,

@@ -37,14 +37,12 @@ import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
-/** The button's visual treatment, independent of its semantic tone. */
 enum class AyanButtonStyle {
     Filled,
     Outlined,
     Text,
 }
 
-/** The button's semantic action palette. */
 enum class AyanButtonTone {
     Primary,
     Secondary,
@@ -53,7 +51,6 @@ enum class AyanButtonTone {
     Success,
 }
 
-/** Visual size from Small (24 dp) through DoubleExtraLarge (56 dp) at default font scaling. */
 enum class AyanButtonSize {
     Small,
     Medium,
@@ -62,7 +59,6 @@ enum class AyanButtonSize {
     DoubleExtraLarge,
 }
 
-/** Caller-owned availability. Loading blocks activation and shows progress for Primary actions. */
 enum class AyanButtonStatus {
     Ready,
     Disabled,

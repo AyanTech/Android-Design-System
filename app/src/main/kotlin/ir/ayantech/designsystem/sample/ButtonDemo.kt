@@ -146,7 +146,6 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
     }
 }
 
-// Gas Action Color table, Value Light.
 private val GasLightSecondaryPalette = AyanActionPalette(
     enabled = AyanActionColors(Color(0xFFFFAA33), Color(0xFF0D0D0D)),
     hovered = AyanActionColors(Color(0xFFA46000), Color.White),
@@ -155,7 +154,6 @@ private val GasLightSecondaryPalette = AyanActionPalette(
     pressedSubtleContainer = Color(0xFFFFFAF2),
 )
 
-// Dark swatches for the same Secondary steps used in the Gas Light action table.
 private val GasDarkSecondaryPalette = AyanActionPalette(
     enabled = AyanActionColors(Color(0xFFFFEACC), Color(0xFF0D0D0D)),
     hovered = AyanActionColors(Color(0xFFFFF3E2), Color(0xFF0D0D0D)),

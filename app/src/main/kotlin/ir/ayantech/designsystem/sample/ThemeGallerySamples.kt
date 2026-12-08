@@ -7,7 +7,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -60,7 +59,6 @@ internal fun GalleryTypography() {
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TypeGroup(@StringRes label: Int, styles: List<TextStyle>) {
     val spacing = AyanTheme.spacing
@@ -97,7 +95,6 @@ private fun TypeGroup(@StringRes label: Int, styles: List<TextStyle>) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GalleryCorners() {
     val colors = AyanTheme.colors
@@ -135,7 +132,6 @@ internal fun GalleryCorners() {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GallerySpacing() {
     val colors = AyanTheme.colors
@@ -166,7 +162,6 @@ internal fun GallerySpacing() {
 }
 
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GalleryIconAndStrokes() {
     val colors = AyanTheme.colors

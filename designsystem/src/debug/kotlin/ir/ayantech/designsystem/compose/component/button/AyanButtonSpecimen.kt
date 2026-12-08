@@ -6,7 +6,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 
-/** Interaction or caller status shown by a debug button specimen. */
 enum class AyanButtonSpecimenState(
     internal val status: AyanButtonStatus,
     internal val appearance: ButtonState?,
@@ -19,7 +18,6 @@ enum class AyanButtonSpecimenState(
     Loading(AyanButtonStatus.Loading, null),
 }
 
-/** Displays a stable interaction snapshot for visual comparison in Debug builds. */
 @Composable
 fun AyanButtonSpecimen(
     label: String,
