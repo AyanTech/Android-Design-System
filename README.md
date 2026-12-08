@@ -56,6 +56,11 @@ and non-production builds. See the [team signing policy](docs/team/Ayan-Android-
 
 ## View Compose previews in Android Studio
 
+Open `AyanButton.kt` in Split or Design mode for local Light and Dark previews
+of Filled, Outlined, Text, Loading, and Disabled buttons. The public button enums
+live alongside it in `AyanButtonTypes.kt`. The sample previews below provide
+the full button matrix and usage examples.
+
 1. Sync the Gradle project and select the `debug` variant for `:app` in
    **Build Variants**. The preview file lives in the `app/src/debug` source set.
 2. Open [ThemeSamplesPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ThemeSamplesPreview.kt)
