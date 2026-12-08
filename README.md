@@ -85,7 +85,8 @@ adb shell am start -n ir.ayantech.designsystem.sample/.ButtonGalleryActivity
 ```
 
 Select Light or Dark, English or Persian, a tone, and a state to see all five sizes in Filled,
-Outlined, and Text together. **Enabled** responds to real touch, keyboard,
+Outlined, and Text groups. Each group stacks its five sizes vertically.
+**Enabled** responds to real touch, keyboard,
 and pointer input. **Hovered**, **Focused**, and **Pressed** hold their
 respective appearances for comparison. Each specimen has a chevron at both
 logical ends. Primary Loading replaces the leading chevron with the spinner
@@ -98,7 +99,8 @@ a scrollable matrix for the selected theme and language on a device.
 
 Open [ButtonUsagePreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonUsagePreview.kt)
 for public API examples with text-only content, a leading icon, a trailing icon,
-both icons, and a full-width wrapping label. The previews include Light,
+both icons, and a full-width single-line label with ellipsis when needed.
+The previews include Light,
 Dark Persian RTL, and a 320 dp Persian layout at 180% font scale. Interactive
 Mode exercises the counter and reset action, with Loading and Disabled examples
 kept inactive.
@@ -120,7 +122,7 @@ navigation, and gallery. Shared theme APIs and token definitions live in
 | [ButtonDemo.kt](app/src/main/kotlin/ir/ayantech/designsystem/sample/ButtonDemo.kt) | Demonstrates the public button API, tap counter, loading and disabled states, and Gas Secondary palette overrides. |
 | [ButtonGalleryActivity.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonGalleryActivity.kt) | Hosts the debug-only button matrix with appearance, language, tone, and state controls. |
 | [ButtonMatrixPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonMatrixPreview.kt) | Provides button matrices across tones, states, Light/Dark, and English/Persian. |
-| [ButtonUsagePreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonUsagePreview.kt) | Shows public API examples, icon combinations, wrapping labels, and enlarged text. |
+| [ButtonUsagePreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonUsagePreview.kt) | Shows public API examples, icon combinations, single-line labels, and enlarged text. |
 
 ## Sample app screenshots
 
@@ -290,8 +292,11 @@ AyanButton(
   `Disabled` and `Loading` block activation. Primary Loading replaces the
   leading icon with a spinner, keeps the trailing icon, and exposes a localized
   loading state. Other tones use their disabled appearance in Loading.
-- The listed sizes are minimum visual heights. Labels wrap and the button can
-  grow with system font scaling. The touch target is at least `48 × 48 dp`
+- Labels stay on one line and use ellipsis when the available width is too small.
+  Width wraps content unless constrained by the caller. A narrow width does not
+  add text lines or increase the button height. The listed sizes are minimum
+  visual heights so system font scaling can still increase the height without
+  clipping text. The touch target is at least `48 × 48 dp`
   when parent constraints allow. Use auto-mirrored painters for directional icons.
   Create vector painters at each button call site when mixing icon sizes.
 - Supply `AyanActionPalettes` on `AyanTheme` and use an `AyanActionPaletteSet`

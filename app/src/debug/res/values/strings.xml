@@ -1,6 +1,6 @@
 <resources>
     <string name="button_gallery_title">Button gallery</string>
-    <string name="button_gallery_action">Go</string>
+    <string name="button_gallery_action">Button Text</string>
     <string name="button_gallery_enabled">Enabled</string>
     <string name="button_gallery_hovered">Hovered</string>
     <string name="button_gallery_focused">Focused</string>

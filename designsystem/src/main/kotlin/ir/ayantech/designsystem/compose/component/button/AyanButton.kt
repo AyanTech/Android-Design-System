@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
@@ -42,8 +43,8 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /**
  * Displays a text-labeled action inside an [AyanTheme].
  *
- * [label] is localized by the caller and can wrap. [leadingIcon] and [trailingIcon] are
- * decorative and placed at logical start and end. Use an auto-mirrored painter for directional
+ * [label] is localized by the caller and stays on one line, with ellipsis when width is limited.
+ * [leadingIcon] and [trailingIcon] are decorative and placed at logical start and end. Use an auto-mirrored painter for directional
  * artwork. With [AyanButtonStatus.Loading], Primary shows a spinner in place of the leading
  * icon and retains the trailing icon. Other tones use their disabled appearance. [onClick]
  * runs only when [status] is Ready.
@@ -163,6 +164,9 @@ internal fun AyanButtonContent(
         }
         BasicText(
             text = label,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false).padding(horizontal = metrics.labelPadding),
             style = metrics.labelStyle.copy(color = appearance.label, textAlign = TextAlign.Center),
         )

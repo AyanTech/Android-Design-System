@@ -2,16 +2,12 @@ package ir.ayantech.designsystem.sample
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -31,43 +27,26 @@ internal fun ButtonMatrix(
     state: AyanButtonSpecimenState,
     onClick: () -> Unit,
 ) {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val columnsFit = maxWidth >= 348.dp && LocalDensity.current.fontScale <= 1f
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (columnsFit) {
-                Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    for (style in AyanButtonStyle.entries) {
-                        ButtonMatrixHeading(style.galleryLabel(), Modifier.weight(1f))
-                    }
-                }
-            }
-            for (size in AyanButtonSize.entries) {
-                ButtonMatrixHeading(size.galleryLabel())
-                if (columnsFit) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        for (style in AyanButtonStyle.entries) {
-                            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                ButtonMatrixSpecimen(
-                                    onClick = onClick,
-                                    tone = tone,
-                                    state = state,
-                                    size = size,
-                                    style = style,
-                                )
-                            }
-                        }
-                    }
-                } else {
-                    for (style in AyanButtonStyle.entries) {
-                        ButtonMatrixHeading(style.galleryLabel())
-                        ButtonMatrixSpecimen(
-                            onClick = onClick,
-                            tone = tone,
-                            state = state,
-                            size = size,
-                            style = style,
-                        )
-                    }
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        for (style in AyanButtonStyle.entries) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                ButtonMatrixHeading(style.galleryLabel())
+                for (size in AyanButtonSize.entries) {
+                    ButtonMatrixHeading(size.galleryLabel())
+                    ButtonMatrixSpecimen(
+                        onClick = onClick,
+                        tone = tone,
+                        state = state,
+                        size = size,
+                        style = style,
+                    )
                 }
             }
         }
