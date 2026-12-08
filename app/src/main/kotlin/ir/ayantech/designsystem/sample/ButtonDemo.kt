@@ -80,7 +80,7 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
                 )
             }
             GallerySection(R.string.gallery_button_demo) {
-                GalleryLabel(stringResource(R.string.tap_count, tapCount))
+                GalleryLabel(text = stringResource(R.string.tap_count, tapCount))
             }
             PrimaryButton(
                 label = stringResource(R.string.add_small_tap),

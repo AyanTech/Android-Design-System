@@ -55,9 +55,9 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  */
 @Composable
 fun AyanButton(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     style: AyanButtonStyle = AyanButtonStyle.Filled,
     tone: AyanButtonTone = AyanButtonTone.Primary,
     size: AyanButtonSize = AyanButtonSize.Medium,
@@ -89,9 +89,9 @@ fun AyanButton(
 
 @Composable
 internal fun AyanButtonContent(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier,
     style: AyanButtonStyle,
     tone: AyanButtonTone,
     size: AyanButtonSize,

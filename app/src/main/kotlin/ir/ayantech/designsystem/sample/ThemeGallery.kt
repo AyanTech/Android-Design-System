@@ -159,7 +159,7 @@ private fun GalleryControls(
                 } else {
                     R.string.gallery_sample_brand
                 }
-                GalleryLabel(stringResource(label))
+                GalleryLabel(text = stringResource(label))
             }
             for (destination in SampleScreen.destinations) {
                 Box(
@@ -171,7 +171,7 @@ private fun GalleryControls(
                         .padding(horizontal = spacing.spaceSmall),
                     contentAlignment = Alignment.CenterStart,
                 ) {
-                    GalleryLabel(stringResource(destination.label))
+                    GalleryLabel(text = stringResource(destination.label))
                 }
             }
         }
@@ -245,7 +245,7 @@ internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Un
 }
 
 @Composable
-internal fun GalleryLabel(text: String, modifier: Modifier = Modifier) {
+internal fun GalleryLabel(modifier: Modifier = Modifier, text: String) {
     val colors = AyanTheme.colors
     BasicText(
         text = text,

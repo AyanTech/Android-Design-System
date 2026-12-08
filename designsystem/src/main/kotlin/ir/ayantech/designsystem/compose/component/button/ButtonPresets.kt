@@ -6,9 +6,9 @@ import androidx.compose.ui.graphics.painter.Painter
 
 @Composable
 fun PrimaryButton(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     style: AyanButtonStyle = AyanButtonStyle.Filled,
     size: AyanButtonSize = AyanButtonSize.Medium,
     status: AyanButtonStatus = AyanButtonStatus.Ready,
@@ -30,9 +30,9 @@ fun PrimaryButton(
 
 @Composable
 fun SecondaryButton(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     style: AyanButtonStyle = AyanButtonStyle.Outlined,
     size: AyanButtonSize = AyanButtonSize.Medium,
     status: AyanButtonStatus = AyanButtonStatus.Ready,
@@ -54,9 +54,9 @@ fun SecondaryButton(
 
 @Composable
 fun ErrorButton(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     style: AyanButtonStyle = AyanButtonStyle.Filled,
     size: AyanButtonSize = AyanButtonSize.Medium,
     status: AyanButtonStatus = AyanButtonStatus.Ready,

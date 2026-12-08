@@ -37,9 +37,9 @@ internal fun ButtonMatrix(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                ButtonMatrixHeading(style.galleryLabel())
+                ButtonMatrixHeading(label = style.galleryLabel())
                 for (size in AyanButtonSize.entries) {
-                    ButtonMatrixHeading(size.galleryLabel())
+                    ButtonMatrixHeading(label = size.galleryLabel())
                     ButtonMatrixSpecimen(
                         onClick = onClick,
                         tone = tone,
@@ -74,7 +74,7 @@ private fun ButtonMatrixSpecimen(
 }
 
 @Composable
-internal fun ButtonMatrixHeading(@StringRes label: Int, modifier: Modifier = Modifier) {
+internal fun ButtonMatrixHeading(modifier: Modifier = Modifier, @StringRes label: Int) {
     val theme = AyanTheme.current
     BasicText(
         text = stringResource(label),

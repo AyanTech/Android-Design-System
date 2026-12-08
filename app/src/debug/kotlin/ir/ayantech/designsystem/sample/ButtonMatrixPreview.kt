@@ -81,7 +81,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
                 modifier = Modifier.fillMaxWidth().background(theme.colors.background.default).padding(6.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                ButtonMatrixHeading(tone.galleryLabel())
+                ButtonMatrixHeading(label = tone.galleryLabel())
                 for (state in AyanButtonSpecimenState.entries) {
                     ButtonPreviewSection(tone, state)
                 }
@@ -96,7 +96,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     item {
-                        ButtonMatrixHeading(tone.galleryLabel())
+                        ButtonMatrixHeading(label = tone.galleryLabel())
                     }
                     items(AyanButtonSpecimenState.entries, key = { state ->
                         state.name
@@ -112,7 +112,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
 @Composable
 private fun ButtonPreviewSection(tone: AyanButtonTone, state: AyanButtonSpecimenState) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        ButtonMatrixHeading(state.galleryLabel())
+        ButtonMatrixHeading(label = state.galleryLabel())
         ButtonMatrix(tone = tone, state = state, onClick = {})
     }
 }

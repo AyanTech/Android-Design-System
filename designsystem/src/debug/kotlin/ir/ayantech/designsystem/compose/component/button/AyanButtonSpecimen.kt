@@ -20,13 +20,13 @@ enum class AyanButtonSpecimenState(
 
 @Composable
 fun AyanButtonSpecimen(
+    modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
     style: AyanButtonStyle,
     tone: AyanButtonTone,
     size: AyanButtonSize,
     state: AyanButtonSpecimenState,
-    modifier: Modifier = Modifier,
     leadingIcon: Painter? = null,
     trailingIcon: Painter? = null,
 ) {

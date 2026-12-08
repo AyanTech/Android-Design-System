@@ -70,7 +70,7 @@ private fun TypeGroup(@StringRes label: Int, styles: List<TextStyle>) {
             .padding(spacing.spaceLarge),
         verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
     ) {
-        GalleryLabel(stringResource(label))
+        GalleryLabel(text = stringResource(label))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(spacing.spaceLarge),
             verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
@@ -126,7 +126,7 @@ internal fun GalleryCorners() {
                         .background(colors.palette.neutral03, shape)
                         .border(1.dp, stroke, shape),
                 )
-                GalleryLabel(stringResource(R.string.gallery_dp, radius.value.toInt()))
+                GalleryLabel(text = stringResource(R.string.gallery_dp, radius.value.toInt()))
             }
         }
     }
@@ -149,7 +149,7 @@ internal fun GallerySpacing() {
     ) {
         for (step in steps) {
             Column(modifier = Modifier.widthIn(min = spacing.space6XLarge)) {
-                GalleryLabel(stringResource(R.string.gallery_dp, step.value.toInt()))
+                GalleryLabel(text = stringResource(R.string.gallery_dp, step.value.toInt()))
                 Box(
                     Modifier
                         .width(step.coerceAtLeast(0.dp))
@@ -180,14 +180,14 @@ internal fun GalleryIconAndStrokes() {
                     colorFilter = ColorFilter.tint(colors.palette.neutral10),
                 )
             }
-            GalleryLabel(stringResource(R.string.gallery_dp, 24))
+            GalleryLabel(text = stringResource(R.string.gallery_dp, 24))
         }
         for (width in listOf(1, 2)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
                     Modifier.size(56.dp).border(width.dp, stroke, RoundedCornerShape(AyanTheme.radius.radiusMedium)),
                 )
-                GalleryLabel(stringResource(R.string.gallery_dp, width))
+                GalleryLabel(text = stringResource(R.string.gallery_dp, width))
             }
         }
     }

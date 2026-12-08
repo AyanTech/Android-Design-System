@@ -40,9 +40,9 @@ internal fun IconButtonMatrix(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                ButtonMatrixHeading(style.galleryLabel())
+                ButtonMatrixHeading(label = style.galleryLabel())
                 for (size in AyanButtonSize.entries) {
-                    ButtonMatrixHeading(size.galleryLabel())
+                    ButtonMatrixHeading(label = size.galleryLabel())
                     AyanIconButtonSpecimen(
                         icon = painterResource(R.drawable.sample_icon_button_chevron),
                         contentDescription = stringResource(R.string.icon_button_gallery_action),
@@ -81,9 +81,9 @@ private fun IconButtonMatrixPreview() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             for (tone in AyanButtonTone.entries) {
-                ButtonMatrixHeading(tone.galleryLabel())
+                ButtonMatrixHeading(label = tone.galleryLabel())
                 for (state in AyanButtonSpecimenState.entries) {
-                    ButtonMatrixHeading(state.galleryLabel())
+                    ButtonMatrixHeading(label = state.galleryLabel())
                     IconButtonMatrix(tone = tone, state = state, onClick = {})
                 }
             }
