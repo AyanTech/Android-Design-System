@@ -3,6 +3,8 @@ package ir.ayantech.designsystem.compose.component.button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import ir.ayantech.designsystem.compose.theme.AyanActionColors
+import ir.ayantech.designsystem.compose.theme.AyanActionPalette
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
@@ -70,7 +72,30 @@ internal fun resolveButtonAppearance(
     }
 
     val palette = buttonPalette(colors, tone)
-    val brand = when (tone) {
+    val brand = resolveActionPalette(theme, tone)
+    val brandAction = resolveActionColors(brand, state)
+    val stateColors = resolveStateColors(palette, state)
+    val brandForeground = if (state == ButtonState.Pressed || state == ButtonState.Loading) {
+        brand?.enabled?.container
+    } else {
+        brandAction?.container
+    }
+    val border = resolveButtonBorder(
+        style = style,
+        size = size,
+        state = state,
+        filledBorderColor = colors.border.white,
+        outlinedBorderColor = brandForeground ?: stateColors.border,
+    )
+    return if (style == AyanButtonStyle.Filled) {
+        filledAppearance(colors, stateColors, brandAction, border)
+    } else {
+        unfilledAppearance(palette, stateColors, brand, brandForeground, state, border)
+    }
+}
+
+private fun resolveActionPalette(theme: AyanTheme, tone: AyanButtonTone): AyanActionPalette? {
+    return when (tone) {
         AyanButtonTone.Primary -> {
             theme.resolvedPrimaryActionPalette
         }
@@ -91,36 +116,34 @@ internal fun resolveButtonAppearance(
             theme.resolvedSuccessActionPalette
         }
     }
-    val filled = style == AyanButtonStyle.Filled
-    val pressed = state == ButtonState.Pressed
-    val loading = state == ButtonState.Loading
-    val thickBorder = if (size == AyanButtonSize.Small) {
-        1.dp
-    } else {
-        2.dp
-    }
-    val brandAction = when (state) {
+}
+
+private fun resolveActionColors(palette: AyanActionPalette?, state: ButtonState): AyanActionColors? {
+    return when (state) {
         ButtonState.Hovered -> {
-            brand?.hovered
+            palette?.hovered
         }
 
         ButtonState.Focused -> {
-            brand?.focused
+            palette?.focused
         }
 
         ButtonState.Pressed -> {
-            brand?.pressed
+            palette?.pressed
         }
 
         ButtonState.Loading -> {
-            brand?.loading
+            palette?.loading
         }
 
         else -> {
-            brand?.enabled
+            palette?.enabled
         }
     }
-    val stateColors = when (state) {
+}
+
+private fun resolveStateColors(palette: ButtonPalette, state: ButtonState): ButtonStateColors {
+    return when (state) {
         ButtonState.Hovered -> {
             palette.hovered
         }
@@ -133,49 +156,71 @@ internal fun resolveButtonAppearance(
             palette.enabled
         }
     }
-    val brandForeground = if (pressed || loading) {
-        brand?.enabled?.container
-    } else {
-        brandAction?.container
-    }
-    val border = when {
-        filled && (pressed || loading) -> {
-            BorderStroke(thickBorder, colors.border.white)
-        }
+}
 
-        style == AyanButtonStyle.Outlined -> {
+private fun resolveButtonBorder(
+    style: AyanButtonStyle,
+    size: AyanButtonSize,
+    state: ButtonState,
+    filledBorderColor: Color,
+    outlinedBorderColor: Color,
+): BorderStroke? {
+    val pressedOrLoading = state == ButtonState.Pressed || state == ButtonState.Loading
+    val thickBorderWidth = if (size == AyanButtonSize.Small) {
+        1.dp
+    } else {
+        2.dp
+    }
+    return when (style) {
+        AyanButtonStyle.Filled if pressedOrLoading -> {
+            BorderStroke(thickBorderWidth, filledBorderColor)
+        }
+        AyanButtonStyle.Outlined -> {
             val width = when {
                 state == ButtonState.Focused -> {
                     2.dp
                 }
 
-                pressed || loading -> {
-                    thickBorder
+                pressedOrLoading -> {
+                    thickBorderWidth
                 }
 
                 else -> {
                     1.dp
                 }
             }
-            BorderStroke(width, brandForeground ?: stateColors.border)
+            BorderStroke(width, outlinedBorderColor)
         }
-
         else -> {
             null
         }
     }
+}
 
-    if (filled) {
-        return ButtonAppearance(
-            container = brandAction?.container ?: stateColors.action,
-            label = brandAction?.content ?: colors.text.onPrimary,
-            icon = brandAction?.content ?: colors.icon.white,
-            spinner = brandAction?.content ?: colors.icon.white,
-            border = border,
-        )
-    }
+private fun filledAppearance(
+    colors: AyanColors,
+    stateColors: ButtonStateColors,
+    brandAction: AyanActionColors?,
+    border: BorderStroke?,
+): ButtonAppearance {
+    return ButtonAppearance(
+        container = brandAction?.container ?: stateColors.action,
+        label = brandAction?.content ?: colors.text.onPrimary,
+        icon = brandAction?.content ?: colors.icon.white,
+        spinner = brandAction?.content ?: colors.icon.white,
+        border = border,
+    )
+}
 
-    val container = if (pressed) {
+private fun unfilledAppearance(
+    palette: ButtonPalette,
+    stateColors: ButtonStateColors,
+    brand: AyanActionPalette?,
+    brandForeground: Color?,
+    state: ButtonState,
+    border: BorderStroke?,
+): ButtonAppearance {
+    val container = if (state == ButtonState.Pressed) {
         brand?.pressedSubtleContainer ?: palette.pressedSubtle
     } else {
         Color.Transparent

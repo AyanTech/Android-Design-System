@@ -236,6 +236,71 @@ class ButtonAppearanceTest {
         assertEquals(BorderStroke(1.dp, Color.White), appearance.border)
     }
 
+    @Test
+    fun pressedBrandedOutlineUsesEnabledInkAndSubtleContainer() {
+        val enabled = AyanActionColors(Color(0xFF3250B0), Color.White)
+        val pressed = AyanActionColors(Color(0xFF20357D), Color.Black)
+        val theme = AyanTheme(
+            actionPalettes = AyanActionPalettes(
+                primary = AyanActionPaletteSet(
+                    light = AyanActionPalette(
+                        enabled = enabled,
+                        hovered = enabled,
+                        focused = enabled,
+                        pressed = pressed,
+                        pressedSubtleContainer = Color(0xFFE9EDFD),
+                    ),
+                ),
+            ),
+        )
+
+        val appearance = resolveButtonAppearance(
+            theme, AyanButtonStyle.Outlined, AyanButtonTone.Primary, AyanButtonSize.Small,
+            ButtonState.Pressed,
+        )
+
+        assertEquals(Color(0xFFE9EDFD), appearance.container)
+        assertEquals(Color(0xFF3250B0), appearance.label)
+        assertEquals(Color(0xFF3250B0), appearance.icon)
+        assertEquals(Color(0xFF3250B0), appearance.spinner)
+        assertEquals(BorderStroke(1.dp, Color(0xFF3250B0)), appearance.border)
+    }
+
+    @Test
+    fun loadingTextKeepsTransparentContainerAndEnabledInk() {
+        val theme = AyanTheme()
+
+        val appearance = resolveButtonAppearance(
+            theme, AyanButtonStyle.Text, AyanButtonTone.Primary, AyanButtonSize.Medium,
+            ButtonState.Loading,
+        )
+
+        assertEquals(Color.Transparent, appearance.container)
+        assertEquals(Color(0xFF2ECC6D), appearance.label)
+        assertEquals(Color(0xFF2ECC6D), appearance.icon)
+        assertEquals(Color(0xFF2ECC6D), appearance.spinner)
+        assertNull(appearance.border)
+    }
+
+    @Test
+    fun disabledFilledIgnoresBrandPalette() {
+        val theme = AyanTheme(
+            actionPalettes = AyanActionPalettes(
+                primary = AyanActionPaletteSet(light = actionPalette(Color.Magenta)),
+            ),
+        )
+
+        val appearance = resolveButtonAppearance(
+            theme, AyanButtonStyle.Filled, AyanButtonTone.Primary, AyanButtonSize.Medium,
+            ButtonState.Disabled,
+        )
+
+        assertEquals(Color(0xFFE7E7E7), appearance.container)
+        assertEquals(Color(0xFF9E9E9E), appearance.label)
+        assertEquals(Color.Transparent, appearance.spinner)
+        assertEquals(BorderStroke(1.dp, Color(0xFFB6B6B6)), appearance.border)
+    }
+
     private fun actionPalette(container: Color): AyanActionPalette {
         val colors = AyanActionColors(container, Color.Black)
         return AyanActionPalette(
