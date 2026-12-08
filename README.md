@@ -463,3 +463,50 @@ for additional examples.
 
 For planned work and verification gaps, see the [roadmap](PLAN.md). The Button
 audit in that document records design findings and remaining verification gaps.
+
+## Icon buttons
+
+`AyanIconButton` lives in `compose.component.iconbutton`. It reuses `AyanButtonStyle`,
+`AyanButtonTone`, `AyanButtonSize`, and `AyanButtonStatus` so the action vocabulary
+and app-provided action palettes stay consistent with text buttons.
+
+```kotlin
+AyanIconButton(
+    icon = painterResource(R.drawable.ic_continue),
+    contentDescription = stringResource(R.string.continue_action),
+    onClick = onContinue,
+    style = AyanButtonStyle.Outlined,
+    tone = AyanButtonTone.Primary,
+    size = AyanButtonSize.DoubleExtraLarge,
+)
+```
+
+- Filled, Outlined, and Text support Primary, Secondary, Error, Warning, and Success.
+  The five square visual sizes are 24, 32, 40, 48, and 56 dp. Small uses a 16 dp
+  icon and 8 dp radius; the other sizes use a 24 dp icon and 12 dp radius.
+- Width and height describe the visual surface. The layout reserves at least
+  48 by 48 dp for touch interaction when host constraints allow.
+- Ready responds to real hover, focus, and press. Press takes precedence over
+  focus and hover. A focused press also retains an outer focus outline.
+- Disabled and Loading block activation. Primary Loading replaces the icon with
+  a spinner; other tones use the disabled fallback. Brand palettes and missing-mode
+  fallbacks follow the same rules as text buttons.
+- Supply a localized, nonempty action description. The button exposes that
+  description once, plus its localized loading state when applicable. The icon
+  and spinner do not create separate accessibility announcements. Supply an
+  auto-mirrored painter when the artwork should follow RTL.
+
+Open `AyanIconButton.kt` for local Light and Dark previews. In the Debug app's
+**Button gallery**, select **Icon buttons** to use the existing theme, language,
+tone, and six-state controls. Each style groups its five sizes vertically.
+`IconButtonMatrix.kt` also provides Light and Dark Persian RTL previews of the
+complete tone/state matrix. The forced interaction specimens remain in the
+library's Debug source set and are absent from Release.
+
+### Shared icons
+
+`ir.ayantech.designsystem.R.drawable.ds_chevron_start` and
+`ir.ayantech.designsystem.R.drawable.ds_chevron_end` are shared 24 dp vector
+resources available in both Debug and Release. Both automatically mirror in RTL.
+Consumers can load it with `painterResource` and supply the appropriate localized
+action description to `AyanIconButton`.

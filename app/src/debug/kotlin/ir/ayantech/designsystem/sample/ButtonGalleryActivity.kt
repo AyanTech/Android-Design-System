@@ -115,6 +115,9 @@ private fun ButtonGallery(
     var state by rememberSaveable {
         mutableStateOf(AyanButtonSpecimenState.Enabled)
     }
+    var iconButtons by rememberSaveable {
+        mutableStateOf(false)
+    }
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)
     }
@@ -161,6 +164,21 @@ private fun ButtonGallery(
                 onSelected = onLanguageChanged,
             )
             ButtonGalleryOptions(
+                options = listOf(false, true),
+                selected = iconButtons,
+                label = { option ->
+                    val label = if (option) {
+                        R.string.button_gallery_icon_buttons
+                    } else {
+                        R.string.button_gallery_text_buttons
+                    }
+                    stringResource(label)
+                },
+                onSelected = { selected ->
+                    iconButtons = selected
+                },
+            )
+            ButtonGalleryOptions(
                 options = AyanButtonTone.entries,
                 selected = tone,
                 label = { option ->
@@ -180,9 +198,15 @@ private fun ButtonGallery(
                     state = selected
                 },
             )
-            ButtonMatrix(tone = tone, state = state, onClick = {
-                tapCount += 1
-            })
+            if (iconButtons) {
+                IconButtonMatrix(tone = tone, state = state, onClick = {
+                    tapCount += 1
+                })
+            } else {
+                ButtonMatrix(tone = tone, state = state, onClick = {
+                    tapCount += 1
+                })
+            }
         }
     }
 }

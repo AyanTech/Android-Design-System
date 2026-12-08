@@ -379,3 +379,77 @@ Debug assembly and lint passed in both modules, with existing lint warnings. All
 unit tests passed. The sample uses the 48/72 sp style for its title. On the emulator, the
 English title wrapped across two lines and the Persian title rendered right-to-left on
 one line, with both titles fully visible.
+
+## Icon Button implementation · 2026-12-08
+
+This separately authorized component follows the existing Compose structure and does not
+include FAB. The baseline was the existing text button, shared semantic colors,
+caller-provided action palettes, Debug specimen mechanism, and sample gallery.
+
+### Figma evidence and mapping
+
+Inspected the signed-in Chrome file's [Icon Button board](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-19360).
+The [component set](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-19435) contains the masters. Locate them by `State, Style, Size, Kind`. The board uses Filled/Outline/Text,
+five sizes, and Primary/Secondary/Error/Warning/Success. Primary has Loading
+masters; other tones retain the existing disabled-loading fallback.
+
+| Size | Visual surface | Icon slot | Radius | Inspected padding |
+| --- | --- | --- | --- | --- |
+| Small | 24 by 24 dp | 16 dp | Medium / 8 dp | Horizontal Small / 4 dp, vertical None |
+| Medium | 32 by 32 dp | 24 dp | Large / 12 dp | Small / 4 dp |
+| Large | 40 by 40 dp | 24 dp | Large / 12 dp | Medium / 8 dp |
+| X-Large | 48 by 48 dp | 24 dp | Large / 12 dp | Large / 12 dp |
+| 2X-Large | 56 by 56 dp | 24 dp | Large / 12 dp | X-large / 16 dp |
+
+The inspected Primary 2X-Large Fill uses Action Primary `#2ECC6D`.
+Focused Fill uses `#15421F` without a border. Pressed and Loading Fill use
+Action Primary with a 2 dp white border. Loading Outline uses a 2 dp Primary
+border. Disabled Fill uses `#E7E7E7`, a 1 dp `#B6B6B6` border, and
+`#9E9E9E` icon ink. These match the existing appearance resolver, which is
+reused unchanged. The inspected loading glyph is 20 by 20 px in a 24 px slot;
+Small's slot is 16 px. Direct reads of [Small Loading Fill](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-20086) and [Small Loading Outline](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-20091) confirm a 13.33 px glyph and 1 px strokes. [Small Pressed Text](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-20101) confirms the `#F2FCF6` subtle background. Android keeps the current button spinner sizing and motion.
+The sample arrow uses a 7.4 by 12 viewport path in a 24 by 24 slot.
+
+### Implementation and acceptance
+
+- Keep `AyanIconButton` and its metrics in `component/iconbutton`; reuse the
+  existing public button enums and internal appearance/state resolution without
+  changing text button rendering or introducing new dependencies.
+- Require a caller-localized action description. Merge the description, role,
+  availability, and loading state at the button node; keep child artwork silent.
+- Reserve a 48 dp target using Material's standard modifier. Keep logical painter
+  mirroring at the caller boundary and show an outer focus outline for a focused
+  press as an Android accessibility treatment.
+- Cover all five sizes, three styles, five tones, and six visual states in the
+  Debug gallery. Verify real activation and disabled/loading suppression, Light
+  and Dark, English/Persian RTL, geometry, and semantic descriptions.
+- Run size regression tests, existing button/theme tests, Debug assemblies, lint,
+  and `git diff --check`. Dark colors inherit the existing theme assignments;
+  this inspection does not independently approve all Dark Figma bindings or
+  every individual master. Exact Android spinner motion is a platform treatment.
+
+### Verification results · 2026-12-08
+
+- Debug assembly and lint passed for both modules. All 29 library unit tests passed,
+  including five new geometry scenarios. `git diff --check` passed. Changed Kotlin
+  ranges were manually reviewed; no automated formatter was available.
+- Installed the Debug APK on the Pixel 10 Pro XL API 36 emulator at 480 dpi.
+  Opaque pixel bounds matched the five nominal square surface sizes within one
+  pixel of antialiasing. The Small accessibility target was 144 by 144 pixels,
+  corresponding to 48 by 48 dp.
+- Captured and inspected the five tones across all six states in Light and Dark.
+  Checked Primary Outlined and Text through the same six states. Forced states
+  were selected through the gallery's checked controls before capture.
+- Real clicks changed the counter from 0 to 1 in Enabled. Disabled and Primary
+  Loading retained 1. Non-primary Loading exposed a disabled action container.
+  Checked the merged action's role, localized description, availability, and
+  touch bounds; decorative spinner semantics do not become a separate action.
+  The component explicitly merges its accessibility content following the
+  [Compose semantics guidance](https://developer.android.com/develop/ui/compose/accessibility/merging-clearing).
+- Persian RTL mirrored the arrow and exposed the localized action description.
+  Persian Light/Dark Ready and Loading screens were inspected. Tab reached the
+  icon action, Enter activated it once, and a held Enter showed the pressed
+  surface while retaining the outer focus outline.
+- Existing text button rendering, action/state resolution, theme tokens, dependency
+  versions, and production sample navigation were unchanged. Sample changes are
+  confined to Debug gallery controls, specimens, previews, and a sample arrow.

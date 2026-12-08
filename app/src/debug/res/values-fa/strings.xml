@@ -15,4 +15,7 @@
     <string name="button_gallery_large">بزرگ</string>
     <string name="button_gallery_extra_large">خیلی بزرگ</string>
     <string name="button_gallery_double_extra_large">دو برابر بزرگ</string>
+    <string name="button_gallery_text_buttons">دکمه‌های متنی</string>
+    <string name="button_gallery_icon_buttons">دکمه‌های آیکنی</string>
+    <string name="icon_button_gallery_action">ادامه</string>
 </resources>

@@ -143,7 +143,7 @@ internal fun AyanButtonSpecimenState.galleryLabel(): Int {
 }
 
 @StringRes
-private fun AyanButtonStyle.galleryLabel(): Int {
+internal fun AyanButtonStyle.galleryLabel(): Int {
     return when (this) {
         AyanButtonStyle.Filled -> {
             R.string.button_gallery_filled
@@ -160,7 +160,7 @@ private fun AyanButtonStyle.galleryLabel(): Int {
 }
 
 @StringRes
-private fun AyanButtonSize.galleryLabel(): Int {
+internal fun AyanButtonSize.galleryLabel(): Int {
     return when (this) {
         AyanButtonSize.Small -> {
             R.string.button_gallery_small

@@ -17,4 +17,7 @@
     <string name="button_gallery_double_extra_large">2X-Large</string>
     <string name="button_gallery_english" translatable="false">English</string>
     <string name="button_gallery_persian" translatable="false">فارسی</string>
+    <string name="button_gallery_text_buttons">Text buttons</string>
+    <string name="button_gallery_icon_buttons">Icon buttons</string>
+    <string name="icon_button_gallery_action">Continue</string>
 </resources>
