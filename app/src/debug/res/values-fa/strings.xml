@@ -18,4 +18,6 @@
     <string name="button_gallery_text_buttons">دکمه‌های متنی</string>
     <string name="button_gallery_icon_buttons">دکمه‌های آیکنی</string>
     <string name="icon_button_gallery_action">ادامه</string>
+    <string name="button_gallery_fab">FAB</string>
+    <string name="fab_gallery_label">متن دکمه</string>
 </resources>

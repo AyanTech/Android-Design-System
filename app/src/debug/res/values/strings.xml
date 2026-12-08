@@ -20,4 +20,6 @@
     <string name="button_gallery_text_buttons">Text buttons</string>
     <string name="button_gallery_icon_buttons">Icon buttons</string>
     <string name="icon_button_gallery_action">Continue</string>
+    <string name="button_gallery_fab">FAB</string>
+    <string name="fab_gallery_label">Button text</string>
 </resources>

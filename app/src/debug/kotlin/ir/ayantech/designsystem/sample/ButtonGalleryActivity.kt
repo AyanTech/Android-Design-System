@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
 import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 import java.util.Locale
@@ -102,6 +103,12 @@ internal fun ButtonGalleryLocale(persian: Boolean, content: @Composable () -> Un
     )
 }
 
+private enum class ButtonGalleryComponent(val label: Int) {
+    Text(R.string.button_gallery_text_buttons),
+    Icon(R.string.button_gallery_icon_buttons),
+    Fab(R.string.button_gallery_fab),
+}
+
 @Composable
 private fun ButtonGallery(
     dark: Boolean,
@@ -115,8 +122,14 @@ private fun ButtonGallery(
     var state by rememberSaveable {
         mutableStateOf(AyanButtonSpecimenState.Enabled)
     }
-    var iconButtons by rememberSaveable {
-        mutableStateOf(false)
+    var component by rememberSaveable {
+        mutableStateOf(ButtonGalleryComponent.Text)
+    }
+    var fabTone by rememberSaveable {
+        mutableStateOf(AyanFabTone.Primary)
+    }
+    var fabState by rememberSaveable {
+        mutableStateOf(AyanButtonSpecimenState.Enabled)
     }
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)
@@ -164,48 +177,66 @@ private fun ButtonGallery(
                 onSelected = onLanguageChanged,
             )
             ButtonGalleryOptions(
-                options = listOf(false, true),
-                selected = iconButtons,
+                options = ButtonGalleryComponent.entries,
+                selected = component,
                 label = { option ->
-                    val label = if (option) {
-                        R.string.button_gallery_icon_buttons
-                    } else {
-                        R.string.button_gallery_text_buttons
-                    }
-                    stringResource(label)
+                    stringResource(option.label)
                 },
                 onSelected = { selected ->
-                    iconButtons = selected
+                    component = selected
                 },
             )
-            ButtonGalleryOptions(
-                options = AyanButtonTone.entries,
-                selected = tone,
-                label = { option ->
-                    stringResource(option.galleryLabel())
-                },
-                onSelected = { selected ->
-                    tone = selected
-                },
-            )
-            ButtonGalleryOptions(
-                options = AyanButtonSpecimenState.entries,
-                selected = state,
-                label = { option ->
-                    stringResource(option.galleryLabel())
-                },
-                onSelected = { selected ->
-                    state = selected
-                },
-            )
-            if (iconButtons) {
-                IconButtonMatrix(tone = tone, state = state, onClick = {
-                    tapCount += 1
-                })
+            val onClick = {
+                tapCount += 1
+            }
+            if (component == ButtonGalleryComponent.Fab) {
+                ButtonGalleryOptions(
+                    options = AyanFabTone.entries,
+                    selected = fabTone,
+                    label = { option ->
+                        stringResource(option.galleryLabel())
+                    },
+                    onSelected = { selected ->
+                        fabTone = selected
+                    },
+                )
+                ButtonGalleryOptions(
+                    options = fabGalleryStates,
+                    selected = fabState,
+                    label = { option ->
+                        stringResource(option.galleryLabel())
+                    },
+                    onSelected = { selected ->
+                        fabState = selected
+                    },
+                )
+                FabMatrix(tone = fabTone, state = fabState, onClick = onClick)
             } else {
-                ButtonMatrix(tone = tone, state = state, onClick = {
-                    tapCount += 1
-                })
+                ButtonGalleryOptions(
+                    options = AyanButtonTone.entries,
+                    selected = tone,
+                    label = { option ->
+                        stringResource(option.galleryLabel())
+                    },
+                    onSelected = { selected ->
+                        tone = selected
+                    },
+                )
+                ButtonGalleryOptions(
+                    options = AyanButtonSpecimenState.entries,
+                    selected = state,
+                    label = { option ->
+                        stringResource(option.galleryLabel())
+                    },
+                    onSelected = { selected ->
+                        state = selected
+                    },
+                )
+                if (component == ButtonGalleryComponent.Icon) {
+                    IconButtonMatrix(tone = tone, state = state, onClick = onClick)
+                } else {
+                    ButtonMatrix(tone = tone, state = state, onClick = onClick)
+                }
             }
         }
     }
