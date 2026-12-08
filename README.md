@@ -95,13 +95,16 @@ or run:
 adb shell am start -n ir.ayantech.designsystem.sample/.ButtonGalleryActivity
 ```
 
-Select Light or Dark, English or Persian, a tone, and a state to see all five sizes in Filled,
-Outlined, and Text groups. Each group stacks its five sizes vertically.
+Select **Text buttons**, **Icon buttons**, or **FAB**, then choose Light or Dark,
+English or Persian, a tone, and a state. Text and Icon Button matrices show five
+sizes in Filled, Outlined, and Text groups, stacked vertically. FAB shows icon-only
+and Extended forms in three sizes with Primary and Secondary tones.
 **Enabled** responds to real touch, keyboard,
 and pointer input. **Hovered**, **Focused**, and **Pressed** hold their
-respective appearances for comparison. Each specimen has a chevron at both
+respective appearances for comparison. Each text button specimen has a chevron at both
 logical ends. Primary Loading replaces the leading chevron with the spinner
-in the same slot. Other tones show the disabled fallback.
+in the same slot. Icon Button replaces its icon instead. Other tones show the
+disabled fallback. FAB has four interaction states and no Disabled or Loading status.
 
 Open [ButtonMatrixPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/ButtonMatrixPreview.kt)
 for the same matrix in Android Studio. Each tone has a Light and Dark preview
@@ -154,6 +157,23 @@ chevron stay in place.
 | --- | --- | --- |
 | English (LTR) | <img src="docs/screenshots/buttons-light.png" alt="English Primary button gallery in Light mode, comparing Enabled on the left with Loading on the right" width="420"> | <img src="docs/screenshots/buttons-dark.png" alt="English Primary button gallery in Dark mode, comparing Enabled on the left with Loading on the right" width="420"> |
 | Persian (RTL) | <img src="docs/screenshots/buttons-persian-light.png" alt="Persian Primary button gallery in Light mode, showing the spinner to the right of the label in Loading" width="420"> | <img src="docs/screenshots/buttons-persian-dark.png" alt="Persian Primary button gallery in Dark mode, showing the spinner to the right of the label in Loading" width="420"> |
+
+The following captures show the added Icon Button and FAB families on the
+Pixel 10 Pro XL emulator (API 36.1, 480 dpi, font scale 1.0). Each image pairs
+two cropped gallery captures; system bars and unrelated controls are excluded.
+Icon Button shows the five Filled sizes, with Primary Enabled on the left and
+Primary Loading on the right. FAB shows all three sizes and both forms, with
+Primary Enabled on the left and Secondary Pressed on the right.
+
+| Added components | Light | Dark |
+| --- | --- | --- |
+| Icon Button · English LTR | <img src="docs/screenshots/icon-buttons-light.png" alt="Five Filled Icon Button sizes in Light mode: Primary Enabled left, Primary Loading right" width="420"> | <img src="docs/screenshots/icon-buttons-dark.png" alt="Five Filled Icon Button sizes in Dark mode: Primary Enabled left, Primary Loading right" width="420"> |
+| FAB and Extended FAB · English LTR | <img src="docs/screenshots/fabs-light.png" alt="Three FAB sizes in Light mode: Primary Enabled left, Secondary Pressed right, each with icon-only and Extended forms" width="420"> | <img src="docs/screenshots/fabs-dark.png" alt="Three FAB sizes in Dark mode: Primary Enabled left, Secondary Pressed right, each with icon-only and Extended forms" width="420"> |
+| FAB and Extended FAB · Persian RTL | <img src="docs/screenshots/fabs-persian-light.png" alt="Persian RTL FABs in Light mode: Primary Enabled left and Secondary Pressed right, with mirrored trailing chevrons" width="420"> | <img src="docs/screenshots/fabs-persian-dark.png" alt="Persian RTL FABs in Dark mode: Primary Enabled left and Secondary Pressed right, with mirrored trailing chevrons" width="420"> |
+
+See the [button visual guide](docs/BUTTONS.md) for component selection, supported
+states, size comparisons, capture steps, and known Figma differences. These
+screenshots illustrate runtime behavior; they are not pixel-equivalence tests.
 
 ## Use the library
 
