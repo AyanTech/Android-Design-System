@@ -2,7 +2,8 @@
 
 Shared Jetpack Compose theme and components for Ayan Android projects. The
 `:designsystem` module provides colors, typography, corner radii, spacing, and
-buttons. The `:app` module hosts a sample gallery and supplies its own font.
+buttons, including floating action buttons. The `:app` module hosts a sample
+gallery and supplies its own font.
 
 ## Build and verify
 
@@ -56,10 +57,20 @@ and non-production builds. See the [team signing policy](docs/team/Ayan-Android-
 
 ## View Compose previews in Android Studio
 
+Functions that accept a `modifier` declare `modifier: Modifier = Modifier` first.
+Use named arguments for labels and other content parameters. Consumers using
+the previous positional argument order must update their calls when upgrading.
+
 Open `AyanButton.kt` in Split or Design mode for local Light and Dark previews
 of Filled, Outlined, Text, Loading, and Disabled buttons. The public button enums
 live alongside it in `AyanButtonTypes.kt`. The sample previews below provide
 the full button matrix and usage examples.
+
+Open `AyanFab.kt` for separate Primary and Secondary previews in Light and Dark.
+Each preview includes icon-only and Extended FABs in Small, Medium, and Large.
+The public API and previews stay in `AyanFab.kt`; `FabContent.kt` owns internal
+content and interaction handling, and `FabSurface.kt` owns surface modifiers,
+focus outlines, shadows, and pressed effects.
 
 1. Sync the Gradle project and select the `debug` variant for `:app` in
    **Build Variants**. The preview file lives in the `app/src/debug` source set.
@@ -310,6 +321,45 @@ Button demo shows the public API in a running screen. The roadmap records the
 design decisions and verification status.
 [Button demo source](app/src/main/kotlin/ir/ayantech/designsystem/sample/ButtonDemo.kt) · [Button roadmap](PLAN.md#t04-complete-the-button-against-the-accepted-theme)
 
+### Floating action buttons
+
+Use `AyanFab` for an icon-only action and `AyanExtendedFab` for a labeled
+action with a decorative trailing icon. Both live in
+`ir.ayantech.designsystem.compose.component.fab` and use the active `AyanTheme`.
+The caller supplies the painter, placement, and click callback. Icon-only FAB
+`contentDescription` defaults to `null`, which hides the action from accessibility
+services while retaining pointer and keyboard interaction, just like Icon Button.
+Supply a localized description to expose it. Extended FAB uses its localized
+label as the accessible name; a decorative icon does not need a description.
+
+```kotlin
+AyanFab(
+    icon = addIcon,
+    contentDescription = addItemLabel,
+    onClick = onAddItem,
+)
+AyanExtendedFab(
+    label = addItemLabel,
+    icon = addIcon,
+    onClick = onAddItem,
+    tone = AyanFabTone.Secondary,
+    size = AyanFabSize.Large,
+)
+```
+
+- Primary and Secondary use the theme action roles. Compose handles hover,
+  focus, and press. Press uses the hover colors with the design's clipped
+  highlight.
+- Small, Medium, and Large have fixed visual heights of 40, 80, and 96 dp
+  within parent constraints, including Focused and Pressed states.
+  The Small FAB reserves a 48 dp interaction target when space allows. The
+  extended label uses the theme's 13/24 sp Bold style, wraps the button width
+  to its content, and ellipsizes when constrained. Use an auto-mirrored painter
+  for a directional icon.
+- In the Debug **Button gallery**, select **FAB** and choose a tone and state
+  to compare both forms at all sizes. **Enabled** responds to real input.
+  [Compose previews](app/src/debug/kotlin/ir/ayantech/designsystem/sample/FabMatrix.kt) · [Figma FAB board](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=84-17977)
+
 ### Supply the app's brand colors
 
 Define brand colors in the consuming app's Kotlin theme files. Compose uses
@@ -491,8 +541,9 @@ AyanIconButton(
 - Disabled and Loading block activation. Primary Loading replaces the icon with
   a spinner; other tones use the disabled fallback. Brand palettes and missing-mode
   fallbacks follow the same rules as text buttons.
-- Supply a localized, nonempty action description. The button exposes that
-  description once, plus its localized loading state when applicable. The icon
+- `contentDescription` defaults to `null`, which hides the button from accessibility
+  services while retaining pointer and keyboard interaction. Supply a localized,
+  nonempty description to expose the action and its loading state to accessibility. The icon
   and spinner do not create separate accessibility announcements. Supply an
   auto-mirrored painter when the artwork should follow RTL.
 

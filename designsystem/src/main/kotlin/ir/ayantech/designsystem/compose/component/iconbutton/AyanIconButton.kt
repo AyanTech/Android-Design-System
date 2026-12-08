@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -51,7 +52,8 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /**
  * Displays an icon-only action inside [AyanTheme] using the shared button styles and tones.
  *
- * [contentDescription] must describe the action in the caller's locale. [icon] is decorative
+ * [contentDescription] describes the action in the caller's locale. Null hides the button
+ * from accessibility services while retaining pointer and keyboard interaction. [icon] is decorative
  * within that accessibility node; use an auto-mirrored painter for directional artwork.
  * Primary Loading replaces the icon with a spinner. Other tones use disabled visuals.
  * Only Ready permits [onClick]. The component owns hover, focus, and press interactions.
@@ -61,10 +63,10 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  */
 @Composable
 fun AyanIconButton(
-    icon: Painter,
-    contentDescription: String,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    icon: Painter,
+    contentDescription: String? = null,
+    onClick: () -> Unit,
     style: AyanButtonStyle = AyanButtonStyle.Filled,
     tone: AyanButtonTone = AyanButtonTone.Primary,
     size: AyanButtonSize = AyanButtonSize.Medium,
@@ -94,10 +96,10 @@ fun AyanIconButton(
 
 @Composable
 internal fun AyanIconButtonContent(
+    modifier: Modifier = Modifier,
     icon: Painter,
-    description: String,
+    description: String?,
     onClick: () -> Unit,
-    modifier: Modifier,
     style: AyanButtonStyle,
     tone: AyanButtonTone,
     size: AyanButtonSize,
@@ -139,7 +141,11 @@ internal fun AyanIconButtonContent(
     Box(
         modifier = modifier
             .semantics(mergeDescendants = true) {
-                contentDescription = description
+                if (description == null) {
+                    hideFromAccessibility()
+                } else {
+                    contentDescription = description
+                }
                 role = Role.Button
                 if (status != AyanButtonStatus.Ready) {
                     disabled()

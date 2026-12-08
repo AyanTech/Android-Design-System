@@ -415,8 +415,9 @@ The sample arrow uses a 7.4 by 12 viewport path in a 24 by 24 slot.
 - Keep `AyanIconButton` and its metrics in `component/iconbutton`; reuse the
   existing public button enums and internal appearance/state resolution without
   changing text button rendering or introducing new dependencies.
-- Require a caller-localized action description. Merge the description, role,
-  availability, and loading state at the button node; keep child artwork silent.
+- `contentDescription` defaults to null, which hides Icon Button from accessibility
+  services while retaining pointer and keyboard interaction. A non-null localized
+  description exposes the action, role, availability, and loading state; keep child artwork silent.
 - Reserve a 48 dp target using Material's standard modifier. Keep logical painter
   mirroring at the caller boundary and show an outer focus outline for a focused
   press as an Android accessibility treatment.
@@ -453,3 +454,124 @@ The sample arrow uses a 7.4 by 12 viewport path in a 24 by 24 slot.
 - Existing text button rendering, action/state resolution, theme tokens, dependency
   versions, and production sample navigation were unchanged. Sample changes are
   confined to Debug gallery controls, specimens, previews, and a sample arrow.
+
+## Floating action button implementation · 2026-12-08
+
+The [FAB board](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=84-17977)
+defines 48 combinations across two forms, two tones, three sizes, and four
+interaction states. The Compose components live in `compose.component.fab`.
+The Debug Button gallery remains the sample host.
+
+| Size | Icon-only surface | Icon slot | Extended horizontal padding |
+| --- | --- | --- | --- |
+| Small | 40 × 40 dp | 24 dp | 16 dp |
+| Medium | 80 × 80 dp | 28 dp | 24 dp |
+| Large | 96 × 96 dp | 36 dp | 32 dp |
+
+Both forms use the Large radius token. Extended uses Bold 13/24 sp, a label
+wrapper with 8 dp padding on each side, and an 8 dp gap before the icon.
+The inspected Large Secondary Focused master measures 100 dp. As requested on
+2026-12-08, Android intentionally keeps the nominal 40/80/96 dp height fixed
+across all interaction states instead. The Extended label stays on one line
+with ellipsis under limited width; width follows content within parent constraints.
+The sample chevron uses the same normalized path as the Figma arrow.
+
+Enabled and Pressed use the left shadow. Hovered and Focused use the bottom
+shadow. Pressed uses the hover fill with a clipped, blurred gray ellipse.
+The Extended effect uses the exported ellipse and the icon-only effects
+use the inspected ellipse dimensions and blur values. Compose uses cached
+shadow drawing with a software fallback on API 21–27.
+
+Small reserves a 48 dp interaction region. Keyboard focus remains visible
+during a focused press, and the trailing icon follows the logical end in RTL.
+The caller supplies a localized action description for the icon-only form.
+The gallery uses the library's existing Dark roles. The Figma board supplied
+Light references, so Dark source parity remains open.
+
+### Verification results
+
+- Debug assembly and lint passed for both modules. The app's AAR metadata check
+  and all 32 library unit tests passed, including three new FAB size cases.
+  Lint reported zero errors and retained the existing project warnings.
+- Installed and ran the Debug APK on the API 36 emulator at 480 dpi. Reviewed the
+  48 gallery specimens in Light and Dark. Light fill colors matched the exposed
+  design values. Dark fill colors matched the existing theme. The icon-only
+  surfaces measured 40, 80, and 96 dp within one pixel of antialiasing. The
+  Small action node measured 48 × 48 dp.
+- Tapped each form and activated a focused FAB with Enter. Each action increased
+  the counter once. The Small FAB responded outside its painted surface.
+  A held Enter kept its focus outline. A virtual stylus entered and exited
+  hover, changing the fill to the hover role and back. The accessibility
+  hierarchy exposed a single labeled button node for each action in English
+  and Persian.
+- Reviewed Persian RTL at 180% font scale. Both forms remained visible, the
+  trailing icon moved to the logical end, and the localized action nodes
+  retained their labels. Restored the emulator font scale and reopened the
+  existing text and icon matrices. The API 21–27 shadow fallback was compiled
+  but runtime verification used the API 36 emulator.
+
+### Shared button colors · 2026-12-08
+
+`internal/button/ButtonColors.kt` resolves semantic colors and brand fallbacks
+without size, Dp, or BorderStroke dependencies. Text and icon buttons retain
+their stroke geometry in `resolveButtonAppearance`. FAB resolves shared Filled
+colors directly and keeps its Pressed-to-Hovered color mapping; it no longer
+passes a placeholder button size or receives unused stroke geometry.
+
+A temporary comparison against the pre-extraction implementation passed for
+1,800 button appearances (all styles, sizes, tones, and states in both modes,
+with default and customized action palettes) and 32 supported FAB appearances.
+All color channels and existing button strokes matched. The temporary baseline
+copy and comparison harness were removed after verification.
+
+### Direct button color tests · 2026-12-08
+
+Renamed the private color factories to `filledColors`, `unfilledColors`, and
+`disabledColors` without changing their implementations. Added 15 direct
+`resolveButtonColors` scenarios with independent color expectations, covering
+default Light/Dark colors, all tones, custom palettes, missing-mode and missing-tone
+fallbacks, Disabled styles, and Pressed/Focused/Loading foreground and spinner rules.
+These tests do not depend on stroke geometry or `resolveButtonAppearance`.
+Both Debug assemblies and lint passed, all 50 library tests passed, and
+`git diff --check` passed. Changed ranges were manually checked for formatting.
+
+### FAB visual re-audit · 2026-12-08
+
+Reopened the live Figma FAB board and inspected frame properties, shared color
+roles, shadow offsets, and the Extended pressed ellipse. The Medium Extended
+ellipse is 169 × 117 px with the `#C3C3C3` layer role and 100 px layer blur;
+the current surface continues to use the exported raster effect. No gradient
+replacement or component behavior change was made during this audit.
+
+Installed and launched the Debug gallery on Pixel 10 Pro XL, API 36.1. Captured
+all 48 combinations in Persian RTL in each mode (96 specimens total). Reviewed
+the captures for missing content, state changes, fixed heights, and pressed
+overlays. Light Primary opaque surface measurements were 40, 80, and 96 dp;
+Extended widths for the same Persian label were approximately 131.3, 151, and
+175 dp, compared with Figma hug widths of 132, 152, and 176 px. This small text
+measurement difference remains; no exact pixel identity is claimed. The
+previously agreed 96 dp height for Large Secondary Focused Extended remains
+intentional despite the 100 px Figma frame. RTL mirrors the trailing chevron
+and content placement through the existing logical-end contract.
+
+Live source inspection confirmed the hover/focus bottom shadow (0, 4, blur 4,
+36%) and enabled/pressed left shadow (-4, 0, blur 4, 16%). Dark captures were
+checked against the current theme, not an independently verified Dark Figma
+master. Pixel-level blur equivalence and legacy API shadow rendering were
+not established by this pass.
+
+Debug assembly and lint passed for both modules; all 50 library unit tests
+passed. `git diff --check` passed. The first install attempt had no connected
+device; installation succeeded after starting the existing emulator.
+
+### FAB file separation · 2026-12-08
+
+Kept public FAB composables and Primary/Secondary previews in `AyanFab.kt`.
+Moved internal content, interaction resolution, semantics, and label/icon helpers
+to `FabContent.kt`. Moved `fabContainer` to `FabSurface.kt` alongside the existing
+shadow and pressed rendering, widening only that helper from private to internal.
+Compared the moved declarations against a pre-edit snapshot: public API, previews,
+function bodies, modifier order, dimensions, and rendering remain unchanged.
+Debug assembly and lint passed for both modules; all 50 library unit tests passed.
+`git diff --check` passed. No emulator or visual re-audit was run for this file-only
+refactor.

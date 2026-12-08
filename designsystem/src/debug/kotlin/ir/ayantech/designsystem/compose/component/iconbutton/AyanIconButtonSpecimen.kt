@@ -13,14 +13,14 @@ import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
 /** Holds a visual interaction state for the debug gallery; Enabled uses real interactions. */
 @Composable
 fun AyanIconButtonSpecimen(
+    modifier: Modifier = Modifier,
     icon: Painter,
-    contentDescription: String,
+    contentDescription: String? = null,
     onClick: () -> Unit,
     style: AyanButtonStyle,
     tone: AyanButtonTone,
     size: AyanButtonSize,
     state: AyanButtonSpecimenState,
-    modifier: Modifier = Modifier,
 ) {
     val appearance = state.appearance
     if (appearance == null) {
