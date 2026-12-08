@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -24,16 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.constrainHeight
-import androidx.compose.ui.unit.constrainWidth
-import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
@@ -162,7 +159,7 @@ internal fun AyanButtonContent(
                 role = Role.Button,
                 onClick = onClick,
             )
-            .minimumButtonTarget()
+            .minimumInteractiveComponentSize()
             .heightIn(min = metrics.height)
             .background(appearance.container, shape)
             .then(stroke)
@@ -199,19 +196,6 @@ internal fun AyanButtonContent(
                 modifier = Modifier.size(metrics.iconSize),
                 tint = appearance.icon,
             )
-        }
-    }
-}
-
-// Reserves a 48 dp touch target around the centered visual surface when parent constraints allow.
-private fun Modifier.minimumButtonTarget(): Modifier {
-    return layout { measurable, constraints ->
-        val surface = measurable.measure(constraints)
-        val minimumSize = 48.dp.roundToPx()
-        val width = constraints.constrainWidth(maxOf(surface.width, minimumSize))
-        val height = constraints.constrainHeight(maxOf(surface.height, minimumSize))
-        layout(width, height) {
-            surface.placeRelative((width - surface.width) / 2, (height - surface.height) / 2)
         }
     }
 }
