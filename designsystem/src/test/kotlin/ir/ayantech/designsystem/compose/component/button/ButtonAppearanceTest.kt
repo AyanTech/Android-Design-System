@@ -165,7 +165,7 @@ class ButtonAppearanceTest {
             ButtonState.Enabled,
         )
 
-        assertEquals(AyanTheme(darkTheme = true).colors.actionWarning, appearance.container)
+        assertEquals(AyanTheme(darkTheme = true).colors.action.warning, appearance.container)
     }
 
     @Test

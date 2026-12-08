@@ -63,7 +63,7 @@ internal fun ButtonUsagePreview() {
     AyanTheme(theme = theme) {
         Column(
             modifier = Modifier.fillMaxSize()
-                .background(theme.colors.background)
+                .background(theme.colors.background.default)
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp),
@@ -71,7 +71,7 @@ internal fun ButtonUsagePreview() {
         ) {
             BasicText(
                 text = stringResource(R.string.tap_count, tapCount),
-                style = theme.typography.text8Bold.copy(color = theme.colors.textGray1),
+                style = theme.typography.text8Bold.copy(color = theme.colors.text.gray1),
             )
             PrimaryButton(
                 label = stringResource(R.string.add_tap),

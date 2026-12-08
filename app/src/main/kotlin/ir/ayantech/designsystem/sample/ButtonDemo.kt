@@ -66,7 +66,7 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(theme.colors.background)
+                .background(theme.colors.background.default)
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(theme.spacing.space2XLarge),

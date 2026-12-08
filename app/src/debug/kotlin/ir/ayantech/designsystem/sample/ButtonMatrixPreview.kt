@@ -78,7 +78,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
     AyanTheme(theme = theme) {
         if (LocalInspectionMode.current) {
             Column(
-                modifier = Modifier.fillMaxWidth().background(theme.colors.background).padding(6.dp),
+                modifier = Modifier.fillMaxWidth().background(theme.colors.background.default).padding(6.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ButtonMatrixHeading(tone.galleryLabel())
@@ -90,7 +90,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
             ButtonGalleryLocale(persian) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize()
-                        .background(theme.colors.background)
+                        .background(theme.colors.background.default)
                         .safeDrawingPadding(),
                     contentPadding = PaddingValues(6.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),

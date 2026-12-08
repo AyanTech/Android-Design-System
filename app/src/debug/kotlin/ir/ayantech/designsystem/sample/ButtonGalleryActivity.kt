@@ -126,7 +126,7 @@ private fun ButtonGallery(
     AyanTheme(theme = theme) {
         Column(
             modifier = Modifier.fillMaxSize()
-                .background(theme.colors.background)
+                .background(theme.colors.background.default)
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(6.dp),
@@ -134,7 +134,7 @@ private fun ButtonGallery(
         ) {
             BasicText(
                 text = stringResource(R.string.tap_count, tapCount),
-                style = theme.typography.text8Bold.copy(color = theme.colors.textGray1),
+                style = theme.typography.text8Bold.copy(color = theme.colors.text.gray1),
             )
             ButtonGalleryOptions(
                 options = listOf(false, true),
@@ -205,9 +205,9 @@ private fun <T> ButtonGalleryOptions(
         for (option in options) {
             val active = option == selected
             val background = if (active) {
-                theme.colors.neutral03
+                theme.colors.palette.neutral03
             } else {
-                theme.colors.background
+                theme.colors.background.default
             }
             Column(
                 modifier = Modifier.heightIn(min = 48.dp)
@@ -220,7 +220,7 @@ private fun <T> ButtonGalleryOptions(
             ) {
                 BasicText(
                     text = label(option),
-                    style = theme.typography.text11Bold.copy(color = theme.colors.textGray1),
+                    style = theme.typography.text11Bold.copy(color = theme.colors.text.gray1),
                 )
             }
         }

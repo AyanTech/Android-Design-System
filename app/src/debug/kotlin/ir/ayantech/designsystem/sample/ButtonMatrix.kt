@@ -103,7 +103,7 @@ internal fun ButtonMatrixHeading(@StringRes label: Int, modifier: Modifier = Mod
             heading()
         },
         style = theme.typography.text11Bold.copy(
-            color = theme.colors.textGray1,
+            color = theme.colors.text.gray1,
             textAlign = TextAlign.Center,
         ),
     )
