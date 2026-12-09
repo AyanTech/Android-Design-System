@@ -26,7 +26,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  *
  * The caller owns [state], [mode], and [status]. [label] is localized, names the field for
  * accessibility, and animates above the value when the field is focused or contains text.
- * [supportingText] can describe the input or communicate the field status.
+ * [helperText] can describe the input or communicate the field status.
  * Apply [inputTransformation] to restrict user edits and [keyboardOptions] to configure the IME.
  * Place fields in a row to present adjacent inputs with independent state.
  */
@@ -39,7 +39,7 @@ fun TextField(
     size: TextFieldSize = TextFieldSize.Medium,
     mode: TextFieldMode = TextFieldMode.Editable,
     status: TextFieldStatus = TextFieldStatus.None,
-    supportingText: String? = null,
+    helperText: String? = null,
     leadingIcon: TextFieldIcon? = null,
     trailingIcon: TextFieldIcon? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
@@ -54,14 +54,14 @@ fun TextField(
             size = size,
             mode = mode,
             status = status,
-            supportingText = supportingText,
+            helperText = helperText,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
             keyboardOptions = keyboardOptions,
             onKeyboardAction = onKeyboardAction,
             inputTransformation = inputTransformation,
         )
-        TextFieldSupport(supportingText, style, size, mode, status)
+        TextFieldSupport(helperText, style, size, mode, status)
     }
 }
 
@@ -120,7 +120,7 @@ private fun TextFieldPreview() {
                     state = rememberTextFieldState(value),
                     label = label,
                     status = status,
-                    supportingText = if (isRtl) {
+                    helperText = if (isRtl) {
                         "پیام راهنمای ورودی"
                     } else {
                         "Supporting message"

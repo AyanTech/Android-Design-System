@@ -105,7 +105,7 @@ private fun NumberFieldMatrix(direction: LayoutDirection) {
                         label = label,
                         size = size,
                         style = style,
-                        supportingText = helper,
+                        helperText = helper,
                         onIncrement = {},
                         onDecrement = {},
                     )

@@ -44,7 +44,7 @@ internal fun TextFieldInput(
     size: TextFieldSize,
     mode: TextFieldMode,
     status: TextFieldStatus,
-    supportingText: String?,
+    helperText: String?,
     modifier: Modifier = Modifier,
     leadingIcon: TextFieldIcon? = null,
     trailingIcon: TextFieldIcon? = null,
@@ -91,7 +91,7 @@ internal fun TextFieldInput(
         modifier = modifier
             .fillMaxWidth()
             .hoverable(interactionSource = interactions, enabled = editable)
-            .textFieldSemantics(label, editable, status, supportingText),
+            .textFieldSemantics(label, editable, status, helperText),
         enabled = mode != TextFieldMode.Disabled && interactionOverride == null,
         readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
@@ -125,15 +125,15 @@ private fun Modifier.textFieldSemantics(
     label: String,
     editable: Boolean,
     status: TextFieldStatus,
-    supportingText: String?,
+    helperText: String?,
 ): Modifier {
     val errorMessage = if (editable && status == TextFieldStatus.Error) {
-        supportingText ?: stringResource(R.string.ayan_text_field_error)
+        helperText ?: stringResource(R.string.ayan_text_field_error)
     } else {
         null
     }
     val successMessage = if (editable && status == TextFieldStatus.Success) {
-        supportingText ?: stringResource(R.string.ayan_text_field_success)
+        helperText ?: stringResource(R.string.ayan_text_field_success)
     } else {
         null
     }

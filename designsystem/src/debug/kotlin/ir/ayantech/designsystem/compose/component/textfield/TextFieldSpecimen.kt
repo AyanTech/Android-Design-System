@@ -36,7 +36,7 @@ enum class TextFieldSpecimenState(
 fun TextFieldSpecimen(
     label: String,
     value: String,
-    supportingText: String,
+    helperText: String,
     size: TextFieldSize,
     style: TextFieldStyle,
     appearance: TextFieldSpecimenState,
@@ -67,7 +67,7 @@ fun TextFieldSpecimen(
                 size = size,
                 mode = appearance.mode,
                 status = appearance.status,
-                supportingText = supportingText,
+                helperText = helperText,
                 leadingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
                 trailingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
                 interactionOverride = appearance.interaction,
@@ -89,7 +89,7 @@ fun TextFieldSpecimen(
                 interactionOverride = accessoryInteraction,
             )
         }
-        TextFieldSupport(supportingText, style, size, appearance.mode, appearance.status)
+        TextFieldSupport(helperText, style, size, appearance.mode, appearance.status)
     }
 }
 
@@ -109,7 +109,7 @@ private fun SecondaryTextFieldSpecimen(
         size = size,
         mode = mode,
         status = TextFieldStatus.None,
-        supportingText = null,
+        helperText = null,
         interactionOverride = interaction,
     )
 }

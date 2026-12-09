@@ -52,7 +52,7 @@ internal fun TextFieldSamples() {
                 state = name,
                 label = stringResource(R.string.text_field_name),
                 modifier = Modifier.weight(3f).widthIn(min = 144.dp),
-                supportingText = stringResource(R.string.text_field_name_helper),
+                helperText = stringResource(R.string.text_field_name_helper),
                 leadingIcon = TextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_search)),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             )
@@ -110,14 +110,14 @@ internal fun TextFieldSamples() {
             state = email,
             label = stringResource(R.string.text_field_email),
             status = TextFieldStatus.Error,
-            supportingText = stringResource(R.string.text_field_email_error),
+            helperText = stringResource(R.string.text_field_email_error),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
         TextField(
             state = reference,
             label = stringResource(R.string.text_field_reference),
             status = TextFieldStatus.Success,
-            supportingText = stringResource(R.string.text_field_reference_success),
+            helperText = stringResource(R.string.text_field_reference_success),
         )
     }
 }
