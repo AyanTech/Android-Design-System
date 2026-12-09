@@ -24,9 +24,9 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /**
  * Displays a single-line input that uses the current [AyanTheme].
  *
- * The caller owns [state], [mode], and [validation]. [label] is localized, names the field for
+ * The caller owns [state], [mode], and [status]. [label] is localized, names the field for
  * accessibility, and animates above the value when the field is focused or contains text.
- * [supportingText] can describe the input or communicate the validation result.
+ * [supportingText] can describe the input or communicate the field status.
  * Apply [inputTransformation] to restrict user edits and [keyboardOptions] to configure the IME.
  * Place fields in a row to present adjacent inputs with independent state.
  */
@@ -38,7 +38,7 @@ fun TextField(
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     mode: TextFieldMode = TextFieldMode.Editable,
-    validation: TextFieldValidation = TextFieldValidation.None,
+    status: TextFieldStatus = TextFieldStatus.None,
     supportingText: String? = null,
     leadingIcon: TextFieldIcon? = null,
     trailingIcon: TextFieldIcon? = null,
@@ -53,7 +53,7 @@ fun TextField(
             style = style,
             size = size,
             mode = mode,
-            validation = validation,
+            status = status,
             supportingText = supportingText,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
@@ -61,7 +61,7 @@ fun TextField(
             onKeyboardAction = onKeyboardAction,
             inputTransformation = inputTransformation,
         )
-        TextFieldSupport(supportingText, style, size, mode, validation)
+        TextFieldSupport(supportingText, style, size, mode, status)
     }
 }
 
@@ -115,11 +115,11 @@ private fun TextFieldPreview() {
                 label = label,
                 mode = TextFieldMode.Disabled,
             )
-            for (validation in listOf(TextFieldValidation.Error, TextFieldValidation.Success)) {
+            for (status in listOf(TextFieldStatus.Error, TextFieldStatus.Success)) {
                 TextField(
                     state = rememberTextFieldState(value),
                     label = label,
-                    validation = validation,
+                    status = status,
                     supportingText = if (isRtl) {
                         "پیام راهنمای ورودی"
                     } else {

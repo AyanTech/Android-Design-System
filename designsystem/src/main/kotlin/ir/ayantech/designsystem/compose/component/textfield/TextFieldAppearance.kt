@@ -17,7 +17,7 @@ internal fun resolveTextFieldAppearance(
     colors: AyanColors,
     style: TextFieldStyle,
     mode: TextFieldMode,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     focused: Boolean,
     hovered: Boolean,
     layoutDirection: LayoutDirection = LayoutDirection.Ltr,
@@ -62,11 +62,11 @@ internal fun resolveTextFieldAppearance(
             )
         }
 
-        validation == TextFieldValidation.Error -> {
+        status == TextFieldStatus.Error -> {
             defaultAppearance.copy(border = colors.border.error, label = colors.text.error)
         }
 
-        validation == TextFieldValidation.Success -> {
+        status == TextFieldStatus.Success -> {
             defaultAppearance.copy(border = colors.border.success, label = colors.text.success)
         }
 

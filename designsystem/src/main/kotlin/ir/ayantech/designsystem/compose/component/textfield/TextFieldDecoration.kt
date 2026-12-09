@@ -31,7 +31,7 @@ internal fun TextFieldDecoration(
     appearance: TextFieldAppearance,
     focused: Boolean,
     editable: Boolean,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     labelFloats: Boolean,
     labelStyle: TextStyle,
     leadingIcon: TextFieldIcon?,
@@ -41,7 +41,7 @@ internal fun TextFieldDecoration(
 ) {
     val spacing = AyanTheme.spacing
     val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
-    val borderWidth = if (focused && (!editable || validation != TextFieldValidation.None)) {
+    val borderWidth = if (focused && (!editable || status != TextFieldStatus.None)) {
         2.dp
     } else {
         1.dp

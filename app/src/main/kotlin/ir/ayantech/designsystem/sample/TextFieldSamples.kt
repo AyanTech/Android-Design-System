@@ -26,7 +26,7 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
-import ir.ayantech.designsystem.compose.component.textfield.TextFieldValidation
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.R as DesignSystemR
 
@@ -109,14 +109,14 @@ internal fun TextFieldSamples() {
         TextField(
             state = email,
             label = stringResource(R.string.text_field_email),
-            validation = TextFieldValidation.Error,
+            status = TextFieldStatus.Error,
             supportingText = stringResource(R.string.text_field_email_error),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
         TextField(
             state = reference,
             label = stringResource(R.string.text_field_reference),
-            validation = TextFieldValidation.Success,
+            status = TextFieldStatus.Success,
             supportingText = stringResource(R.string.text_field_reference_success),
         )
     }

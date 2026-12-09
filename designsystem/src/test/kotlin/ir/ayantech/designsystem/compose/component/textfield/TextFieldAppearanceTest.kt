@@ -46,10 +46,10 @@ class TextFieldAppearanceTest {
     }
 
     @Test
-    fun focusedErrorRetainsTheValidationColors() {
+    fun focusedErrorRetainsTheStatusColors() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, validation = TextFieldValidation.Error, focused = true)
+        val appearance = appearance(colors, status = TextFieldStatus.Error, focused = true)
 
         assertEquals(colors.border.error, appearance.border)
         assertEquals(colors.text.error, appearance.label)
@@ -59,7 +59,7 @@ class TextFieldAppearanceTest {
     fun successUsesTheSuccessRole() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, validation = TextFieldValidation.Success)
+        val appearance = appearance(colors, status = TextFieldStatus.Success)
 
         assertEquals(colors.border.success, appearance.border)
         assertEquals(colors.text.success, appearance.label)
@@ -81,13 +81,13 @@ class TextFieldAppearanceTest {
     }
 
     @Test
-    fun disabledAppearanceWinsOverValidationAndInteractions() {
+    fun disabledAppearanceWinsOverStatusAndInteractions() {
         val colors = AyanColors()
 
         val appearance = appearance(
             colors = colors,
             mode = TextFieldMode.Disabled,
-            validation = TextFieldValidation.Error,
+            status = TextFieldStatus.Error,
             focused = true,
             hovered = true,
             layoutDirection = LayoutDirection.Rtl,
@@ -111,11 +111,11 @@ class TextFieldAppearanceTest {
         colors: AyanColors,
         style: TextFieldStyle = TextFieldStyle.Filled,
         mode: TextFieldMode = TextFieldMode.Editable,
-        validation: TextFieldValidation = TextFieldValidation.None,
+        status: TextFieldStatus = TextFieldStatus.None,
         focused: Boolean = false,
         hovered: Boolean = false,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
     ): TextFieldAppearance {
-        return resolveTextFieldAppearance(colors, style, mode, validation, focused, hovered, layoutDirection)
+        return resolveTextFieldAppearance(colors, style, mode, status, focused, hovered, layoutDirection)
     }
 }

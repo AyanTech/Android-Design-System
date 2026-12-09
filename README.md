@@ -127,7 +127,7 @@ kept inactive.
 Text field APIs use the `ir.ayantech.designsystem.compose.component.textfield`
 package without the `Ayan` prefix: `TextField`, `NumberField`, `TextFieldAction`,
 `TextFieldIcon`, `TextFieldStyle`, `TextFieldSize`, `TextFieldMode`, and
-`TextFieldValidation`. Update previous `Ayan`-prefixed imports and usages when
+`TextFieldStatus`. Update previous `Ayan`-prefixed imports and usages when
 upgrading, and recompile consumers. Select this package explicitly when another
 library provides the same component name.
 

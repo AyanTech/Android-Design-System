@@ -24,7 +24,7 @@ enum class TextFieldMode {
     Disabled,
 }
 
-enum class TextFieldValidation {
+enum class TextFieldStatus {
     None,
     Error,
     Success,

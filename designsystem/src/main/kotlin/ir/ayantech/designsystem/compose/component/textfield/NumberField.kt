@@ -63,7 +63,7 @@ fun NumberField(
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     mode: TextFieldMode = TextFieldMode.Editable,
-    validation: TextFieldValidation = TextFieldValidation.None,
+    status: TextFieldStatus = TextFieldStatus.None,
     supportingText: String? = null,
     unit: String? = null,
     imeAction: ImeAction = ImeAction.Default,
@@ -98,7 +98,7 @@ fun NumberField(
                 style = style,
                 size = size,
                 mode = mode,
-                validation = validation,
+                status = status,
                 supportingText = supportingText,
                 unit = unit,
                 textAlign = TextAlign.Center,
@@ -126,7 +126,7 @@ fun NumberField(
         } else {
             spacing.spaceSmall
         }
-        TextFieldSupport(supportingText, style, size, mode, validation, topSpacing = helperSpacing)
+        TextFieldSupport(supportingText, style, size, mode, status, topSpacing = helperSpacing)
     }
 }
 

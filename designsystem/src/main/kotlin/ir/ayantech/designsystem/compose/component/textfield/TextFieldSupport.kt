@@ -33,7 +33,7 @@ internal fun TextFieldSupport(
     style: TextFieldStyle,
     size: TextFieldSize,
     mode: TextFieldMode,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     topSpacing: Dp = AyanTheme.spacing.spaceSmall,
 ) {
     if (text == null) {
@@ -41,15 +41,15 @@ internal fun TextFieldSupport(
     }
 
     val colors = AyanTheme.colors
-    val activeValidation = mode == TextFieldMode.Editable &&
-        validation != TextFieldValidation.None
+    val activeStatus = mode == TextFieldMode.Editable &&
+        status != TextFieldStatus.None
 
     val subdued = mode != TextFieldMode.Editable &&
         style == TextFieldStyle.Filled && size == TextFieldSize.Small
 
-    val textColor = resolveTextFieldSupportTextColor(colors, mode, validation)
-    val iconColor = supportIconColor(colors, activeValidation, subdued, validation)
-    val semantics = if (activeValidation) {
+    val textColor = resolveTextFieldSupportTextColor(colors, mode, status)
+    val iconColor = supportIconColor(colors, activeStatus, subdued, status)
+    val semantics = if (activeStatus) {
         Modifier.clearAndSetSemantics {}
     } else {
         Modifier
@@ -60,14 +60,14 @@ internal fun TextFieldSupport(
 internal fun resolveTextFieldSupportTextColor(
     colors: AyanColors,
     mode: TextFieldMode,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
 ): Color {
     return when {
-        mode != TextFieldMode.Editable || validation == TextFieldValidation.None -> {
+        mode != TextFieldMode.Editable || status == TextFieldStatus.None -> {
             colors.text.helperText
         }
 
-        validation == TextFieldValidation.Error -> {
+        status == TextFieldStatus.Error -> {
             colors.text.error
         }
 
@@ -79,20 +79,20 @@ internal fun resolveTextFieldSupportTextColor(
 
 private fun supportIconColor(
     colors: AyanColors,
-    activeValidation: Boolean,
+    activeStatus: Boolean,
     subdued: Boolean,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
 ): Color {
     return when {
         subdued -> {
             colors.icon.disabled
         }
 
-        !activeValidation -> {
+        !activeStatus -> {
             colors.icon.gray1
         }
 
-        validation == TextFieldValidation.Error -> {
+        status == TextFieldStatus.Error -> {
             colors.icon.error
         }
 
@@ -172,13 +172,13 @@ private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boole
             ) {
                 for (style in TextFieldStyle.entries) {
                     for (mode in TextFieldMode.entries) {
-                        val validations = if (mode == TextFieldMode.Editable) {
-                            TextFieldValidation.entries
+                        val statuses = if (mode == TextFieldMode.Editable) {
+                            TextFieldStatus.entries
                         } else {
-                            listOf(TextFieldValidation.None)
+                            listOf(TextFieldStatus.None)
                         }
-                        for (validation in validations) {
-                            TextFieldSupportPreviewSample(style, mode, validation, direction)
+                        for (status in statuses) {
+                            TextFieldSupportPreviewSample(style, mode, status, direction)
                         }
                     }
                 }
@@ -191,12 +191,12 @@ private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boole
 private fun TextFieldSupportPreviewSample(
     style: TextFieldStyle,
     mode: TextFieldMode,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     direction: LayoutDirection,
 ) {
     Column {
         BasicText(
-            text = "$style / Small / $mode / $validation",
+            text = "$style / Small / $mode / $status",
             style = AyanTheme.typography.text8Medium.copy(color = AyanTheme.colors.text.helperText),
         )
         TextFieldSupport(
@@ -208,7 +208,7 @@ private fun TextFieldSupportPreviewSample(
             style = style,
             size = TextFieldSize.Small,
             mode = mode,
-            validation = validation,
+            status = status,
         )
     }
 }

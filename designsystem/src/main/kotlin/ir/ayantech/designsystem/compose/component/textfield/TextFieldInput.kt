@@ -43,7 +43,7 @@ internal fun TextFieldInput(
     style: TextFieldStyle,
     size: TextFieldSize,
     mode: TextFieldMode,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     supportingText: String?,
     modifier: Modifier = Modifier,
     leadingIcon: TextFieldIcon? = null,
@@ -71,7 +71,7 @@ internal fun TextFieldInput(
         colors = AyanTheme.colors,
         style = style,
         mode = mode,
-        validation = validation,
+        status = status,
         focused = focused,
         hovered = hovered,
         layoutDirection = layoutDirection,
@@ -91,7 +91,7 @@ internal fun TextFieldInput(
         modifier = modifier
             .fillMaxWidth()
             .hoverable(interactionSource = interactions, enabled = editable)
-            .textFieldSemantics(label, editable, validation, supportingText),
+            .textFieldSemantics(label, editable, status, supportingText),
         enabled = mode != TextFieldMode.Disabled && interactionOverride == null,
         readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
@@ -108,7 +108,7 @@ internal fun TextFieldInput(
                 appearance = appearance,
                 focused = focused,
                 editable = editable,
-                validation = validation,
+                status = status,
                 labelFloats = labelFloats,
                 labelStyle = labelStyle,
                 leadingIcon = leadingIcon,
@@ -124,15 +124,15 @@ internal fun TextFieldInput(
 private fun Modifier.textFieldSemantics(
     label: String,
     editable: Boolean,
-    validation: TextFieldValidation,
+    status: TextFieldStatus,
     supportingText: String?,
 ): Modifier {
-    val errorMessage = if (editable && validation == TextFieldValidation.Error) {
+    val errorMessage = if (editable && status == TextFieldStatus.Error) {
         supportingText ?: stringResource(R.string.ayan_text_field_error)
     } else {
         null
     }
-    val successMessage = if (editable && validation == TextFieldValidation.Success) {
+    val successMessage = if (editable && status == TextFieldStatus.Success) {
         supportingText ?: stringResource(R.string.ayan_text_field_success)
     } else {
         null

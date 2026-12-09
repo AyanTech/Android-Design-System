@@ -18,7 +18,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 enum class TextFieldSpecimenState(
     internal val populated: Boolean = false,
     internal val mode: TextFieldMode = TextFieldMode.Editable,
-    internal val validation: TextFieldValidation = TextFieldValidation.None,
+    internal val status: TextFieldStatus = TextFieldStatus.None,
     internal val interaction: TextFieldInteraction = TextFieldInteraction.Idle,
 ) {
     Default,
@@ -27,8 +27,8 @@ enum class TextFieldSpecimenState(
     FocusedPopulated(populated = true, interaction = TextFieldInteraction.Focused),
     Disabled(mode = TextFieldMode.Disabled),
     ReadOnly(populated = true, mode = TextFieldMode.ReadOnly),
-    Error(populated = true, validation = TextFieldValidation.Error),
-    Success(populated = true, validation = TextFieldValidation.Success),
+    Error(populated = true, status = TextFieldStatus.Error),
+    Success(populated = true, status = TextFieldStatus.Success),
 }
 
 /** Renders the Text specimen with its adjacent field, icons and helper using production drawing. */
@@ -66,7 +66,7 @@ fun TextFieldSpecimen(
                 style = style,
                 size = size,
                 mode = appearance.mode,
-                validation = appearance.validation,
+                status = appearance.status,
                 supportingText = supportingText,
                 leadingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
                 trailingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
@@ -89,7 +89,7 @@ fun TextFieldSpecimen(
                 interactionOverride = accessoryInteraction,
             )
         }
-        TextFieldSupport(supportingText, style, size, appearance.mode, appearance.validation)
+        TextFieldSupport(supportingText, style, size, appearance.mode, appearance.status)
     }
 }
 
@@ -108,7 +108,7 @@ private fun SecondaryTextFieldSpecimen(
         style = style,
         size = size,
         mode = mode,
-        validation = TextFieldValidation.None,
+        status = TextFieldStatus.None,
         supportingText = null,
         interactionOverride = interaction,
     )

@@ -85,7 +85,7 @@ internal fun TextFieldControl(
         colors = AyanTheme.colors,
         style = style,
         mode = mode,
-        validation = TextFieldValidation.None,
+        status = TextFieldStatus.None,
         focused = focused,
         hovered = hovered,
     )
