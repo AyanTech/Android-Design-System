@@ -3,7 +3,6 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-/** Numbered Figma Color Option Tokens resolved for the active theme. */
 @Immutable
 class AyanColorPalette internal constructor(private val darkTheme: Boolean) {
     val primary01 = color(light = 0xFFFCFEFD, dark = 0xFF15421F)

@@ -66,7 +66,7 @@ internal fun ThemeSamplesScreen(
                         .padding(spacing.spaceMedium),
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    GalleryLabel(stringResource(R.string.gallery_back_to_foundations))
+                    GalleryLabel(text = stringResource(R.string.gallery_back_to_foundations))
                 }
             }
             if (screen == SampleScreen.TextFields) {

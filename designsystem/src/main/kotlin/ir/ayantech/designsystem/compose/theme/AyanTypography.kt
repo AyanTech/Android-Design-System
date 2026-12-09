@@ -6,10 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-/**
- * Figma text styles. Property names use Kotlin camel case, so Text 9_Medium is [text9Medium].
- * Text sizes and line heights use sp. [fontFamily] is supplied by the app.
- */
+
 @Immutable
 data class AyanTypography(val fontFamily: FontFamily = FontFamily.Default) {
     val text1Bold = textStyle(48, 72, FontWeight.Bold)
@@ -65,7 +62,6 @@ data class AyanTypography(val fontFamily: FontFamily = FontFamily.Default) {
     }
 }
 
-/** Creates the Figma type scale with the supplied app-owned font family. */
 fun ayanTypography(fontFamily: FontFamily = FontFamily.Default): AyanTypography {
     return AyanTypography(fontFamily)
 }

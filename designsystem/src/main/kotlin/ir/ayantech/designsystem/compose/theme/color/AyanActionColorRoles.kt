@@ -2,7 +2,6 @@ package ir.ayantech.designsystem.compose.theme.color
 
 import androidx.compose.runtime.Immutable
 
-/** Semantic color roles for interactive controls in the active theme. */
 @Immutable
 class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
     val primary = palette.primary08

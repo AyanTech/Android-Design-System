@@ -2,4 +2,25 @@
     <string name="text_field_specimen_title">عنوان</string>
     <string name="text_field_specimen_value">مقدار</string>
     <string name="text_field_specimen_helper">متن مرتبط با تکست فیلد در این قسمت نمایش داده می‌شود.</string>
+    <string name="button_gallery_title">گالری دکمه‌ها</string>
+    <string name="button_gallery_action">متن دکمه</string>
+    <string name="button_gallery_enabled">فعال</string>
+    <string name="button_gallery_hovered">زیر اشاره‌گر</string>
+    <string name="button_gallery_focused">دارای فوکوس</string>
+    <string name="button_gallery_pressed">فشرده</string>
+    <string name="button_gallery_disabled">غیرفعال</string>
+    <string name="button_gallery_loading">در حال بارگیری</string>
+    <string name="button_gallery_filled">توپر</string>
+    <string name="button_gallery_outlined">حاشیه‌دار</string>
+    <string name="button_gallery_text">متنی</string>
+    <string name="button_gallery_small">کوچک</string>
+    <string name="button_gallery_medium">متوسط</string>
+    <string name="button_gallery_large">بزرگ</string>
+    <string name="button_gallery_extra_large">خیلی بزرگ</string>
+    <string name="button_gallery_double_extra_large">دو برابر بزرگ</string>
+    <string name="button_gallery_text_buttons">دکمه‌های متنی</string>
+    <string name="button_gallery_icon_buttons">دکمه‌های آیکنی</string>
+    <string name="icon_button_gallery_action">ادامه</string>
+    <string name="button_gallery_fab">FAB</string>
+    <string name="fab_gallery_label">متن دکمه</string>
 </resources>
