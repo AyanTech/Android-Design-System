@@ -3,7 +3,6 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-/** Fixed service colors shared by the Light and Dark themes. */
 @Immutable
 class AyanServiceColorRoles internal constructor() {
     val bill = Color(0xFF36A9E2)

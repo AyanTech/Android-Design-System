@@ -2,9 +2,7 @@ package ir.ayantech.designsystem.compose.theme
 
 import androidx.compose.ui.unit.dp
 
-/** Spacing tokens from the Figma 4 Grid page, in dp. */
 object AyanSpacing {
-    /** Signed spacing for APIs that accept negative offsets. */
     val spaceNegative4 = (-4).dp
     val spaceNone = 0.dp
     val spaceSmall = 4.dp

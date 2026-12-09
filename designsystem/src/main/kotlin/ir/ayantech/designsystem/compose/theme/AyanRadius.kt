@@ -2,7 +2,6 @@ package ir.ayantech.designsystem.compose.theme
 
 import androidx.compose.ui.unit.dp
 
-/** Corner radius tokens from the Figma 4 Grid page, in dp. */
 object AyanRadius {
     val radiusNone = 0.dp
     val radiusSmall = 4.dp

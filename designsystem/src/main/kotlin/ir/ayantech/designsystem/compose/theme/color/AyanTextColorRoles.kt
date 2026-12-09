@@ -2,7 +2,6 @@ package ir.ayantech.designsystem.compose.theme.color
 
 import androidx.compose.runtime.Immutable
 
-/** Semantic color roles for text and labels in the active theme. */
 @Immutable
 class AyanTextColorRoles internal constructor(palette: AyanColorPalette) {
     val gray1 = palette.neutral10

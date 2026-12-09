@@ -113,8 +113,8 @@ private fun ColorFamilySwatches(family: ColorFamily) {
         for (index in light.indices) {
             val step = String.format(Locale.ROOT, "%02d", index + 1)
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = columnSpacing) {
-                ColorSwatch(step, light[index], Modifier.weight(1f))
-                ColorSwatch(step, dark[index], Modifier.weight(1f))
+                ColorSwatch(modifier = Modifier.weight(1f), label = step, fill = light[index])
+                ColorSwatch(modifier = Modifier.weight(1f), label = step, fill = dark[index])
             }
         }
     }
@@ -137,8 +137,8 @@ private fun <T> NamedColorSwatches(light: T, dark: T, tokens: List<Pair<String, 
             Column {
                 BasicText(text = label, style = labelStyle)
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = columnSpacing) {
-                    ColorSwatch(null, color.invoke(light), Modifier.weight(1f))
-                    ColorSwatch(null, color.invoke(dark), Modifier.weight(1f))
+                    ColorSwatch(modifier = Modifier.weight(1f), label = null, fill = color.invoke(light))
+                    ColorSwatch(modifier = Modifier.weight(1f), label = null, fill = color.invoke(dark))
                 }
             }
         }
@@ -166,7 +166,11 @@ private fun ColorModeHeaders() {
 }
 
 @Composable
-internal fun ColorSwatch(label: String?, fill: Color, modifier: Modifier) {
+internal fun ColorSwatch(
+    modifier: Modifier = Modifier,
+    label: String?,
+    fill: Color,
+) {
     val theme = AyanTheme.current
     val colors = theme.colors
     val shape = RoundedCornerShape(theme.radius.radiusMedium)
