@@ -1,44 +1,56 @@
 package ir.ayantech.designsystem.compose.component.textfield
 
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.toTextFieldBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class NumberFieldInputTest {
     @Test
     fun keepsPersianAndLatinDigitsInTheirOriginalScript() {
-        val buffer = TextFieldState("12").toTextFieldBuffer()
-        buffer.append("۳۴")
+        val events = mutableListOf<String>()
 
-        with(wholeNumberInput) {
-            buffer.transformInput()
-        }
+        dispatchNumberFieldValueChange("12۳۴", events::add)
 
-        assertEquals("12۳۴", buffer.toString())
+        assertEquals(listOf("12۳۴"), events)
     }
 
     @Test
-    fun mixedPasteRestoresThePreviousValue() {
-        val buffer = TextFieldState("12").toTextFieldBuffer()
-        buffer.replace(0, buffer.length, "۳a")
+    fun mixedPasteDoesNotEmitOrReplaceThePreviousValue() {
+        val events = mutableListOf<String>()
+        var value = "12"
 
-        with(wholeNumberInput) {
-            buffer.transformInput()
+        dispatchNumberFieldValueChange("۳a") { proposedValue ->
+            value = proposedValue
+            events.add(proposedValue)
         }
 
-        assertEquals("12", buffer.toString())
+        assertEquals(emptyList<String>(), events)
+        assertEquals("12", value)
     }
 
     @Test
     fun clearingTheNumberKeepsAnEmptyValue() {
-        val buffer = TextFieldState("12").toTextFieldBuffer()
-        buffer.replace(0, buffer.length, "")
+        val events = mutableListOf<String>()
 
-        with(wholeNumberInput) {
-            buffer.transformInput()
-        }
+        dispatchNumberFieldValueChange("", events::add)
 
-        assertEquals("", buffer.toString())
+        assertEquals(listOf(""), events)
+    }
+
+    @Test
+    fun rejectsNegativeNumbers() {
+        val events = mutableListOf<String>()
+
+        dispatchNumberFieldValueChange("-12", events::add)
+
+        assertEquals(emptyList<String>(), events)
+    }
+
+    @Test
+    fun rejectsDecimalNumbers() {
+        val events = mutableListOf<String>()
+
+        dispatchNumberFieldValueChange("12.5", events::add)
+
+        assertEquals(emptyList<String>(), events)
     }
 }

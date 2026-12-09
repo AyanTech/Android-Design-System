@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -47,7 +46,6 @@ fun TextFieldSpecimen(
     } else {
         ""
     }
-    val mainState = rememberTextFieldState(initialText)
     val accessoryInteraction = if (appearance.interaction == TextFieldInteraction.Hovered) {
         TextFieldInteraction.Hovered
     } else {
@@ -60,7 +58,8 @@ fun TextFieldSpecimen(
                 SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
             }
             TextFieldInput(
-                state = mainState,
+                value = initialText,
+                onValueChange = {},
                 label = label,
                 modifier = Modifier.weight(1f),
                 style = style,
@@ -102,7 +101,8 @@ private fun SecondaryTextFieldSpecimen(
     interaction: TextFieldInteraction,
 ) {
     TextFieldInput(
-        state = rememberTextFieldState(),
+        value = "",
+        onValueChange = {},
         label = label,
         modifier = Modifier.width(96.dp),
         style = style,

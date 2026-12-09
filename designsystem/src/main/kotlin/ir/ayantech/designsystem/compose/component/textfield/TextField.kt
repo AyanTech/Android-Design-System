@@ -7,13 +7,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.KeyboardActionHandler
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,15 +25,18 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /**
  * Displays a single-line input that uses the current [AyanTheme].
  *
- * The caller owns [state], [mode], and [status]. [label] is localized, names the field for
+ * The caller owns [value], [mode], and [status]. [label] is localized, names the field for
  * accessibility, and animates above the value when the field is focused or contains text.
  * [helperText] can describe the input or communicate the field status.
- * Apply [inputTransformation] to restrict user edits and [keyboardOptions] to configure the IME.
+ * [onValueChange] reports user edits; feed the accepted text back through [value] by the next frame.
+ * External value changes and selection-only edits do not trigger [onValueChange].
+ * Use [keyboardOptions] and [keyboardActions] to configure the IME.
  * Place fields in a row to present adjacent inputs with independent state.
  */
 @Composable
 fun TextField(
-    state: TextFieldState,
+    value: String,
+    onValueChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
     style: TextFieldStyle = TextFieldStyle.Filled,
@@ -43,12 +47,12 @@ fun TextField(
     leadingIcon: TextFieldIcon? = null,
     trailingIcon: TextFieldIcon? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    inputTransformation: InputTransformation? = null,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
     Column(modifier = modifier) {
         TextFieldInput(
-            state = state,
+            value = value,
+            onValueChange = onValueChange,
             label = label,
             style = style,
             size = size,
@@ -58,8 +62,7 @@ fun TextField(
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
             keyboardOptions = keyboardOptions,
-            onKeyboardAction = onKeyboardAction,
-            inputTransformation = inputTransformation,
+            keyboardActions = keyboardActions,
         )
         TextFieldSupport(helperText, style, size, mode, status)
     }
@@ -97,8 +100,14 @@ private fun TextFieldPreview() {
         ) {
             for (size in TextFieldSize.entries) {
                 for (style in TextFieldStyle.entries) {
+                    var text by rememberSaveable {
+                        mutableStateOf("")
+                    }
                     TextField(
-                        state = rememberTextFieldState(),
+                        value = text,
+                        onValueChange = { newValue ->
+                            text = newValue
+                        },
                         label = label,
                         size = size,
                         style = style,
@@ -106,18 +115,26 @@ private fun TextFieldPreview() {
                 }
             }
             TextField(
-                state = rememberTextFieldState(value),
+                value = value,
+                onValueChange = {},
                 label = label,
                 mode = TextFieldMode.ReadOnly,
             )
             TextField(
-                state = rememberTextFieldState(value),
+                value = value,
+                onValueChange = {},
                 label = label,
                 mode = TextFieldMode.Disabled,
             )
             for (status in listOf(TextFieldStatus.Error, TextFieldStatus.Success)) {
+                var text by rememberSaveable {
+                    mutableStateOf(value)
+                }
                 TextField(
-                    state = rememberTextFieldState(value),
+                    value = text,
+                    onValueChange = { newValue ->
+                        text = newValue
+                    },
                     label = label,
                     status = status,
                     helperText = if (isRtl) {

@@ -6,11 +6,8 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.KeyboardActionHandler
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -38,7 +35,8 @@ internal enum class TextFieldInteraction {
 
 @Composable
 internal fun TextFieldInput(
-    state: TextFieldState,
+    value: String,
+    onValueChange: (String) -> Unit,
     label: String,
     style: TextFieldStyle,
     size: TextFieldSize,
@@ -51,8 +49,7 @@ internal fun TextFieldInput(
     unit: String? = null,
     textAlign: TextAlign = TextAlign.Start,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
-    inputTransformation: InputTransformation? = null,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
     interactionOverride: TextFieldInteraction? = null,
 ) {
     val interactions = remember {
@@ -76,7 +73,7 @@ internal fun TextFieldInput(
         hovered = hovered,
         layoutDirection = layoutDirection,
     )
-    val labelFloats = focused || state.text.isNotEmpty()
+    val labelFloats = focused || value.isNotEmpty()
     val editable = mode == TextFieldMode.Editable
     val typography = AyanTheme.typography
     val labelStyle = typography.text7Medium.copy(
@@ -87,7 +84,8 @@ internal fun TextFieldInput(
     val inputStyle = textFieldInputStyle(appearance, textAlign, layoutDirection)
 
     BasicTextField(
-        state = state,
+        value = value,
+        onValueChange = onValueChange,
         modifier = modifier
             .fillMaxWidth()
             .hoverable(interactionSource = interactions, enabled = editable)
@@ -95,13 +93,12 @@ internal fun TextFieldInput(
         enabled = mode != TextFieldMode.Disabled && interactionOverride == null,
         readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
-        lineLimits = TextFieldLineLimits.SingleLine,
+        singleLine = true,
         interactionSource = interactions,
         cursorBrush = SolidColor(appearance.cursor),
         keyboardOptions = keyboardOptions,
-        onKeyboardAction = onKeyboardAction,
-        inputTransformation = inputTransformation,
-        decorator = { innerTextField ->
+        keyboardActions = keyboardActions,
+        decorationBox = { innerTextField ->
             TextFieldDecoration(
                 label = label,
                 size = size,

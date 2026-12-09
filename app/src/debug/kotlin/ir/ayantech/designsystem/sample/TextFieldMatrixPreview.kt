@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -100,8 +103,14 @@ private fun NumberFieldMatrix(direction: LayoutDirection) {
         ) {
             for (size in TextFieldSize.entries) {
                 for (style in TextFieldStyle.entries) {
+                    var text by rememberSaveable {
+                        mutableStateOf("")
+                    }
                     NumberField(
-                        state = rememberTextFieldState(),
+                        value = text,
+                        onValueChange = { newValue ->
+                            text = newValue
+                        },
                         label = label,
                         size = size,
                         style = style,

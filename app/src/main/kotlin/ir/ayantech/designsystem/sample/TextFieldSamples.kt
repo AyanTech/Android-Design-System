@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,21 +25,33 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldAction
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
-import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.R as DesignSystemR
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TextFieldSamples() {
-    val name = rememberTextFieldState()
-    val category = rememberTextFieldState()
-    val quantity = rememberTextFieldState("2")
-    val accountType = rememberTextFieldState(stringResource(R.string.text_field_read_only_value))
-    val disabled = rememberTextFieldState()
-    val email = rememberTextFieldState("name@")
-    val reference = rememberTextFieldState("01234")
+    var name by rememberSaveable {
+        mutableStateOf("")
+    }
+    var category by rememberSaveable {
+        mutableStateOf("")
+    }
+    var quantity by rememberSaveable {
+        mutableStateOf("2")
+    }
+    val accountType = stringResource(R.string.text_field_read_only_value)
+    var disabled by rememberSaveable {
+        mutableStateOf("")
+    }
+    var email by rememberSaveable {
+        mutableStateOf("name@")
+    }
+    var reference by rememberSaveable {
+        mutableStateOf("01234")
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceXLarge)) {
         val fieldGap = AyanTheme.spacing.spaceMedium
@@ -49,7 +61,10 @@ internal fun TextFieldSamples() {
             verticalArrangement = Arrangement.spacedBy(fieldGap),
         ) {
             TextField(
-                state = name,
+                value = name,
+                onValueChange = { newValue ->
+                    name = newValue
+                },
                 label = stringResource(R.string.text_field_name),
                 modifier = Modifier.weight(3f).widthIn(min = 144.dp),
                 helperText = stringResource(R.string.text_field_name_helper),
@@ -61,60 +76,76 @@ internal fun TextFieldSamples() {
                 horizontalArrangement = Arrangement.spacedBy(fieldGap),
             ) {
                 TextField(
-                    state = category,
+                    value = category,
+                    onValueChange = { newValue ->
+                        category = newValue
+                    },
                     label = stringResource(R.string.text_field_category),
                     modifier = Modifier.weight(1f),
                 )
                 TextFieldAction(
                     icon = painterResource(R.drawable.sample_clear_fields),
                     contentDescription = stringResource(R.string.text_field_clear),
-                    enabled = name.text.isNotEmpty() || category.text.isNotEmpty(),
+                    enabled = name.isNotEmpty() || category.isNotEmpty(),
                     onClick = {
-                        name.clearText()
-                        category.clearText()
+                        name = ""
+                        category = ""
                     },
                 )
             }
         }
         NumberField(
-            state = quantity,
+            value = quantity,
+            onValueChange = { newValue ->
+                quantity = newValue
+            },
             label = stringResource(R.string.text_field_quantity),
             style = TextFieldStyle.Outlined,
             size = TextFieldSize.Large,
             unit = stringResource(R.string.text_field_quantity_unit),
             onIncrement = {
-                changeSampleQuantity(quantity, step = 1)
+                quantity = changeSampleQuantity(quantity, step = 1)
             },
             onDecrement = if (sampleQuantity(quantity) > 0) {
                 {
-                    changeSampleQuantity(quantity, step = -1)
+                    quantity = changeSampleQuantity(quantity, step = -1)
                 }
             } else {
                 null
             },
         )
         TextField(
-            state = disabled,
+            value = disabled,
+            onValueChange = { newValue ->
+                disabled = newValue
+            },
             label = stringResource(R.string.text_field_disabled),
             size = TextFieldSize.Small,
             mode = TextFieldMode.Disabled,
         )
         TextField(
-            state = accountType,
+            value = accountType,
+            onValueChange = {},
             label = stringResource(R.string.text_field_read_only),
             mode = TextFieldMode.ReadOnly,
             style = TextFieldStyle.Outlined,
             trailingIcon = TextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_eye)),
         )
         TextField(
-            state = email,
+            value = email,
+            onValueChange = { newValue ->
+                email = newValue
+            },
             label = stringResource(R.string.text_field_email),
             status = TextFieldStatus.Error,
             helperText = stringResource(R.string.text_field_email_error),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
         TextField(
-            state = reference,
+            value = reference,
+            onValueChange = { newValue ->
+                reference = newValue
+            },
             label = stringResource(R.string.text_field_reference),
             status = TextFieldStatus.Success,
             helperText = stringResource(R.string.text_field_reference_success),
@@ -122,9 +153,9 @@ internal fun TextFieldSamples() {
     }
 }
 
-private fun sampleQuantity(state: TextFieldState): Int {
+private fun sampleQuantity(value: String): Int {
     val digits = buildString {
-        for (character in state.text) {
+        for (character in value) {
             val digit = character.digitToIntOrNull() ?: return 0
             append(digit)
         }
@@ -132,7 +163,7 @@ private fun sampleQuantity(state: TextFieldState): Int {
     return digits.toIntOrNull() ?: 0
 }
 
-private fun changeSampleQuantity(state: TextFieldState, step: Int) {
-    val next = (sampleQuantity(state).toLong() + step).coerceIn(0, Int.MAX_VALUE.toLong())
-    state.setTextAndPlaceCursorAtEnd(next.toString())
+private fun changeSampleQuantity(value: String, step: Int): String {
+    val next = (sampleQuantity(value).toLong() + step).coerceIn(0, Int.MAX_VALUE.toLong())
+    return next.toString()
 }

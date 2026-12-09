@@ -632,3 +632,32 @@ function bodies, modifier order, dimensions, and rendering remain unchanged.
 Debug assembly and lint passed for both modules; all 50 library unit tests passed.
 `git diff --check` passed. No emulator or visual re-audit was run for this file-only
 refactor.
+
+
+## Text field controlled-value API · 2026-12-09
+
+- `TextField` and `NumberField` now require `value: String` and
+  `onValueChange: (String) -> Unit`. The public `TextFieldState` APIs are removed.
+  Consumers must feed accepted edits back through `value` by the next frame.
+- The shared renderer uses the value-based `BasicTextField` API supported by the
+  committed Compose BOM, directly passing the caller's String and callback.
+  Compose owns editing metadata and callback dispatch; no custom editing controller
+  or coroutine mirrors values. NumberField only wraps the callback to reject non-digits.
+- `keyboardActions: KeyboardActions` replaces `onKeyboardAction`; the public
+  `inputTransformation` parameter is removed. Callers can accept or reject proposed
+  text synchronously in `onValueChange`. NumberField rejects non-digit user edits
+  in full, accepts empty text and Persian/Latin digits, and retains caller-owned
+  increment/decrement callbacks and bounds. Programmatic values are not filtered.
+- Both production samples, local previews and debug specimens use the new API.
+  Existing appearance, theme, helper text, RTL layout and action semantics are retained.
+- Unit coverage checks Persian/Latin digits, invalid mixed paste, clearing, negative
+  numbers and decimals against the numeric callback filter. Tests for the removed
+  custom controller have been removed; framework synchronization is delegated to
+  the String overload of BasicTextField.
+- Direct String implementation verification: Debug builds and lint passed for both
+  modules; all 68 library tests passed, including five numeric-filter scenarios.
+  `git diff --check` passed. On the connected Android 15 device, typed text appeared,
+  the sample clear action reset the caller value, increment/decrement changed
+  2 → 3 → 2, and non-digit typing left the numeric value unchanged. Invalid paste
+  and Persian digits are tested as proposed edit strings, not real clipboard/IME input.
+  No new UI test suite was introduced; framework editing metadata is not reimplemented.

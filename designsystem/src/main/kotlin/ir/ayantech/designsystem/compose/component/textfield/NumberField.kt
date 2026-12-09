@@ -8,15 +8,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.KeyboardActionHandler
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -32,30 +32,27 @@ import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
-internal val wholeNumberInput = InputTransformation {
-    val containsNonDigit = asCharSequence().any { character ->
-        !character.isDigit()
-    }
-    if (containsNonDigit) {
-        revertAllChanges()
-    }
-}
-
 /**
  * Displays a single-line whole-number input with increment and decrement controls.
  *
- * [state] holds user-entered digits in their original script, including Persian and Latin digits.
+ * [value] holds user-entered digits in their original script, including Persian and Latin digits.
  * An empty value is allowed. The caller supplies the localized [label], optional [unit], and
- * step callbacks. Each callback updates [state] using the caller's step and bounds. Passing null
+ * step callbacks. Each callback updates [value] using the caller's step and bounds. Passing null
  * for a callback disables its control. Supply digit-only text for programmatic updates.
+ * [onValueChange] reports digit-only user edits, including an empty value, once per text change.
+ * Feed accepted edits back through [value] by the next frame. Invalid edits are rejected in full.
+ * External value changes do not invoke [onValueChange].
  * [incrementIcon] and [decrementIcon] customize the artwork without changing the actions.
  * The increment control is at logical start and the decrement control is at logical end.
  * Each enabled control invokes its corresponding caller callback once per click; the component
  * does not update the numeric value itself. Read-only and disabled modes block both callbacks.
  */
+
+// TODO: check the component name
 @Composable
 fun NumberField(
-    state: TextFieldState,
+    value: String,
+    onValueChange: (String) -> Unit,
     label: String,
     onIncrement: (() -> Unit)?,
     onDecrement: (() -> Unit)?,
@@ -67,7 +64,7 @@ fun NumberField(
     helperText: String? = null,
     unit: String? = null,
     imeAction: ImeAction = ImeAction.Default,
-    onKeyboardAction: KeyboardActionHandler? = null,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
     incrementIcon: Painter = painterResource(R.drawable.ds_text_field_increment),
     decrementIcon: Painter = painterResource(R.drawable.ds_text_field_decrement),
 ) {
@@ -92,7 +89,10 @@ fun NumberField(
                 },
             )
             TextFieldInput(
-                state = state,
+                value = value,
+                onValueChange = { proposedValue ->
+                    dispatchNumberFieldValueChange(proposedValue, onValueChange)
+                },
                 label = label,
                 modifier = Modifier.weight(1f),
                 style = style,
@@ -102,9 +102,11 @@ fun NumberField(
                 helperText = helperText,
                 unit = unit,
                 textAlign = TextAlign.Center,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = imeAction),
-                onKeyboardAction = onKeyboardAction,
-                inputTransformation = wholeNumberInput,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = imeAction
+                ),
+                keyboardActions = keyboardActions,
             )
             TextFieldControl(
                 icon = decrementIcon,
@@ -121,12 +123,8 @@ fun NumberField(
             )
         }
         val spacing = AyanTheme.spacing
-        val helperSpacing = if (LocalLayoutDirection.current == LayoutDirection.Rtl) {
-            spacing.spaceMedium
-        } else {
-            spacing.spaceSmall
-        }
-        TextFieldSupport(helperText, style, size, mode, status, topSpacing = helperSpacing)
+
+        TextFieldSupport(helperText, style, size, mode, status, topSpacing = spacing.spaceSmall)
     }
 }
 
@@ -148,12 +146,19 @@ private fun NumberFieldDarkPreview() {
     NumberFieldPreview(LayoutDirection.Rtl)
 }
 
-@Preview(name = "NumberField – Large text RTL", widthDp = 320, heightDp = 1000, locale = "fa", fontScale = 1.8f)
+@Preview(
+    name = "NumberField – Large text RTL",
+    widthDp = 320,
+    heightDp = 1000,
+    locale = "fa",
+    fontScale = 1.8f
+)
 @Composable
 private fun NumberFieldLargeTextPreview() {
     NumberFieldPreview(LayoutDirection.Rtl)
 }
 
+// TODO: check textField sizes later
 @Composable
 private fun NumberFieldPreview(direction: LayoutDirection) {
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
@@ -178,20 +183,25 @@ private fun NumberFieldPreview(direction: LayoutDirection) {
             ) {
                 for (size in TextFieldSize.entries) {
                     for (style in TextFieldStyle.entries) {
-                        val state = rememberTextFieldState("2")
-                        val quantity = state.text.toString().toIntOrNull() ?: 0
+                        var text by rememberSaveable {
+                            mutableStateOf("2")
+                        }
+                        val quantity = text.toIntOrNull() ?: 0
                         NumberField(
-                            state = state,
+                            value = text,
+                            onValueChange = { newValue ->
+                                text = newValue
+                            },
                             label = label,
                             unit = unit,
                             size = size,
                             style = style,
                             onIncrement = {
-                                state.setTextAndPlaceCursorAtEnd((quantity.toLong() + 1).coerceAtMost(99).toString())
+                                text = (quantity.toLong() + 1).coerceAtMost(99).toString()
                             },
                             onDecrement = if (quantity > 0) {
                                 {
-                                    state.setTextAndPlaceCursorAtEnd((quantity - 1).toString())
+                                    text = (quantity - 1).toString()
                                 }
                             } else {
                                 null
