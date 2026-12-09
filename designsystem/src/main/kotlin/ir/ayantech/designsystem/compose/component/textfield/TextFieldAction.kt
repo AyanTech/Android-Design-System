@@ -30,10 +30,10 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  */
 @Composable
 fun TextFieldAction(
-    modifier: Modifier = Modifier,
     icon: Painter,
     contentDescription: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     enabled: Boolean = true,
@@ -55,13 +55,13 @@ fun TextFieldAction(
 
 @Composable
 internal fun TextFieldControl(
-    modifier: Modifier = Modifier,
     icon: Painter,
     description: String?,
     iconColor: Color,
     style: TextFieldStyle,
     size: TextFieldSize,
     onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     defaultBorder: Color = AyanTheme.colors.border.gray2,
     interactionOverride: TextFieldInteraction? = null,
 ) {

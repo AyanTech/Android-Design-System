@@ -32,9 +32,9 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  */
 @Composable
 fun TextField(
-    modifier: Modifier = Modifier,
     state: TextFieldState,
     label: String,
+    modifier: Modifier = Modifier,
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     mode: TextFieldMode = TextFieldMode.Editable,

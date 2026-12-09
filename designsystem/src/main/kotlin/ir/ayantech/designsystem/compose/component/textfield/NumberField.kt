@@ -50,11 +50,11 @@ internal val wholeNumberInput = InputTransformation {
  */
 @Composable
 fun NumberField(
-    modifier: Modifier = Modifier,
     state: TextFieldState,
     label: String,
     onIncrement: (() -> Unit)?,
     onDecrement: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     mode: TextFieldMode = TextFieldMode.Editable,

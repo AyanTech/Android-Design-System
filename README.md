@@ -57,9 +57,12 @@ and non-production builds. See the [team signing policy](docs/team/Ayan-Android-
 
 ## View Compose previews in Android Studio
 
-Functions that accept a `modifier` declare `modifier: Modifier = Modifier` first.
-Use named arguments for labels and other content parameters. Consumers using
-the previous positional argument order must update their calls when upgrading.
+For new or deliberately revised Compose component APIs, place required parameters
+first, then `modifier: Modifier = Modifier` as the first optional parameter, other
+optional parameters, and a trailing composable content lambda when applicable.
+`modifier` does not need to be the first parameter overall. Existing APIs may
+retain their order for compatibility; document deliberate exceptions. Use named
+arguments when calling existing components, whose parameter order may differ.
 
 Open `AyanButton.kt` in Split or Design mode for local Light and Dark previews
 of Filled, Outlined, Text, Loading, and Disabled buttons. The public button enums
@@ -118,6 +121,27 @@ The previews include Light,
 Dark Persian RTL, and a 320 dp Persian layout at 180% font scale. Interactive
 Mode exercises the counter and reset action, with Loading and Disabled examples
 kept inactive.
+
+## Text field API names
+
+Text field APIs use the `ir.ayantech.designsystem.compose.component.textfield`
+package without the `Ayan` prefix: `TextField`, `NumberField`, `TextFieldAction`,
+`TextFieldIcon`, `TextFieldStyle`, `TextFieldSize`, `TextFieldMode`, and
+`TextFieldValidation`. Update previous `Ayan`-prefixed imports and usages when
+upgrading, and recompile consumers. Select this package explicitly when another
+library provides the same component name.
+
+`TextField`, `NumberField`, and `TextFieldAction` place required parameters before
+`modifier`, which is their first optional parameter. Update positional calls that
+previously passed `modifier` first and recompile consumers. Named calls retain
+the same argument names.
+
+## Text field label motion
+
+Text and number fields animate their label and input positions over 180 ms when
+focus or content changes. The label stays above a non-empty value and returns
+to the center when the field is empty and unfocused. Initial values render in
+their resolved position without an entrance animation.
 
 ## Sample app source guide
 

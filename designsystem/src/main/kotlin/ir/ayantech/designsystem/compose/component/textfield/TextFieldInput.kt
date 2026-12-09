@@ -38,7 +38,6 @@ internal enum class TextFieldInteraction {
 
 @Composable
 internal fun TextFieldInput(
-    modifier: Modifier = Modifier,
     state: TextFieldState,
     label: String,
     style: TextFieldStyle,
@@ -46,6 +45,7 @@ internal fun TextFieldInput(
     mode: TextFieldMode,
     validation: TextFieldValidation,
     supportingText: String?,
+    modifier: Modifier = Modifier,
     leadingIcon: TextFieldIcon? = null,
     trailingIcon: TextFieldIcon? = null,
     unit: String? = null,
