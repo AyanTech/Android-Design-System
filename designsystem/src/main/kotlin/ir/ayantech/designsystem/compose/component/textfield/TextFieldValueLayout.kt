@@ -7,26 +7,21 @@ import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 @Composable
 internal fun TextFieldValueLayout(
     modifier: Modifier,
-    size: AyanTextFieldSize,
-    labelFloats: Boolean,
+    size: TextFieldSize,
+    labelProgress: () -> Float,
     content: @Composable () -> Unit,
 ) {
     Layout(content = content, modifier = modifier) { measurables, constraints ->
         val contentConstraints = constraints.copy(minHeight = 0)
         val input = measurables[0].measure(contentConstraints)
         val height = size.heightDp.dp.roundToPx()
-        val title = measurables.getOrNull(1)?.measure(contentConstraints)
-        if (!labelFloats || title == null) {
-            val measuredHeight = constraints.constrainHeight(maxOf(height, input.height))
-            return@Layout layout(input.width, measuredHeight) {
-                input.placeRelative(0, (measuredHeight - input.height) / 2)
-            }
-        }
-
+        val title = measurables[1].measure(contentConstraints)
+        val progress = labelProgress()
         val titleBaseline = title[FirstBaseline].takeUnless { baseline ->
             baseline == AlignmentLine.Unspecified
         } ?: title.height
@@ -38,10 +33,22 @@ internal fun TextFieldValueLayout(
             titleTop + title.height,
             height - size.valueBottomBaselineDp.dp.roundToPx() - inputBaseline,
         )
-        val measuredHeight = constraints.constrainHeight(maxOf(height, inputTop + input.height))
+        val floatingHeight = maxOf(height, inputTop + input.height)
+        val restingHeight = maxOf(height, input.height, title.height)
+        val measuredHeight = constraints.constrainHeight(
+            (restingHeight + (floatingHeight - restingHeight) * progress).roundToInt(),
+        )
+        val centeredTitleTop = (measuredHeight - title.height) / 2
+        val centeredInputTop = (measuredHeight - input.height) / 2
         layout(input.width, measuredHeight) {
-            title.placeRelative(0, titleTop)
-            input.placeRelative(0, inputTop)
+            input.placeRelative(
+                0,
+                (centeredInputTop + (inputTop - centeredInputTop) * progress).roundToInt(),
+            )
+            title.placeRelative(
+                0,
+                (centeredTitleTop + (titleTop - centeredTitleTop) * progress).roundToInt(),
+            )
         }
     }
 }
