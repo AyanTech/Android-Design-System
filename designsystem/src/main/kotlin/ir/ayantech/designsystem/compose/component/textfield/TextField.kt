@@ -25,29 +25,29 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * Displays a single-line input that uses the current [AyanTheme].
  *
  * The caller owns [state], [mode], and [validation]. [label] is localized, names the field for
- * accessibility, and moves above the value when the field is focused or contains text.
+ * accessibility, and animates above the value when the field is focused or contains text.
  * [supportingText] can describe the input or communicate the validation result.
  * Apply [inputTransformation] to restrict user edits and [keyboardOptions] to configure the IME.
  * Place fields in a row to present adjacent inputs with independent state.
  */
 @Composable
-fun AyanTextField(
+fun TextField(
     modifier: Modifier = Modifier,
     state: TextFieldState,
     label: String,
-    style: AyanTextFieldStyle = AyanTextFieldStyle.Filled,
-    size: AyanTextFieldSize = AyanTextFieldSize.Medium,
-    mode: AyanTextFieldMode = AyanTextFieldMode.Editable,
-    validation: AyanTextFieldValidation = AyanTextFieldValidation.None,
+    style: TextFieldStyle = TextFieldStyle.Filled,
+    size: TextFieldSize = TextFieldSize.Medium,
+    mode: TextFieldMode = TextFieldMode.Editable,
+    validation: TextFieldValidation = TextFieldValidation.None,
     supportingText: String? = null,
-    leadingIcon: AyanTextFieldIcon? = null,
-    trailingIcon: AyanTextFieldIcon? = null,
+    leadingIcon: TextFieldIcon? = null,
+    trailingIcon: TextFieldIcon? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     onKeyboardAction: KeyboardActionHandler? = null,
     inputTransformation: InputTransformation? = null,
 ) {
     Column(modifier = modifier) {
-        AyanTextFieldInput(
+        TextFieldInput(
             state = state,
             label = label,
             style = style,
@@ -75,7 +75,7 @@ fun AyanTextField(
 )
 @Preview(name = "TextField – Large text RTL", widthDp = 320, heightDp = 1000, locale = "fa", fontScale = 1.8f)
 @Composable
-private fun AyanTextFieldPreview() {
+private fun TextFieldPreview() {
     AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
         val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         val label = if (isRtl) {
@@ -95,9 +95,9 @@ private fun AyanTextFieldPreview() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            for (size in AyanTextFieldSize.entries) {
-                for (style in AyanTextFieldStyle.entries) {
-                    AyanTextField(
+            for (size in TextFieldSize.entries) {
+                for (style in TextFieldStyle.entries) {
+                    TextField(
                         state = rememberTextFieldState(),
                         label = label,
                         size = size,
@@ -105,18 +105,18 @@ private fun AyanTextFieldPreview() {
                     )
                 }
             }
-            AyanTextField(
+            TextField(
                 state = rememberTextFieldState(value),
                 label = label,
-                mode = AyanTextFieldMode.ReadOnly,
+                mode = TextFieldMode.ReadOnly,
             )
-            AyanTextField(
+            TextField(
                 state = rememberTextFieldState(value),
                 label = label,
-                mode = AyanTextFieldMode.Disabled,
+                mode = TextFieldMode.Disabled,
             )
-            for (validation in listOf(AyanTextFieldValidation.Error, AyanTextFieldValidation.Success)) {
-                AyanTextField(
+            for (validation in listOf(TextFieldValidation.Error, TextFieldValidation.Success)) {
+                TextField(
                     state = rememberTextFieldState(value),
                     label = label,
                     validation = validation,

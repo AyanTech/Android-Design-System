@@ -37,17 +37,17 @@ internal enum class TextFieldInteraction {
 }
 
 @Composable
-internal fun AyanTextFieldInput(
+internal fun TextFieldInput(
     modifier: Modifier = Modifier,
     state: TextFieldState,
     label: String,
-    style: AyanTextFieldStyle,
-    size: AyanTextFieldSize,
-    mode: AyanTextFieldMode,
-    validation: AyanTextFieldValidation,
+    style: TextFieldStyle,
+    size: TextFieldSize,
+    mode: TextFieldMode,
+    validation: TextFieldValidation,
     supportingText: String?,
-    leadingIcon: AyanTextFieldIcon? = null,
-    trailingIcon: AyanTextFieldIcon? = null,
+    leadingIcon: TextFieldIcon? = null,
+    trailingIcon: TextFieldIcon? = null,
     unit: String? = null,
     textAlign: TextAlign = TextAlign.Start,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
@@ -77,7 +77,7 @@ internal fun AyanTextFieldInput(
         layoutDirection = layoutDirection,
     )
     val labelFloats = focused || state.text.isNotEmpty()
-    val editable = mode == AyanTextFieldMode.Editable
+    val editable = mode == TextFieldMode.Editable
     val typography = AyanTheme.typography
     val labelStyle = typography.text7Medium.copy(
         color = appearance.label,
@@ -92,8 +92,8 @@ internal fun AyanTextFieldInput(
             .fillMaxWidth()
             .hoverable(interactionSource = interactions, enabled = editable)
             .textFieldSemantics(label, editable, validation, supportingText),
-        enabled = mode != AyanTextFieldMode.Disabled && interactionOverride == null,
-        readOnly = mode == AyanTextFieldMode.ReadOnly,
+        enabled = mode != TextFieldMode.Disabled && interactionOverride == null,
+        readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
         lineLimits = TextFieldLineLimits.SingleLine,
         interactionSource = interactions,
@@ -124,15 +124,15 @@ internal fun AyanTextFieldInput(
 private fun Modifier.textFieldSemantics(
     label: String,
     editable: Boolean,
-    validation: AyanTextFieldValidation,
+    validation: TextFieldValidation,
     supportingText: String?,
 ): Modifier {
-    val errorMessage = if (editable && validation == AyanTextFieldValidation.Error) {
+    val errorMessage = if (editable && validation == TextFieldValidation.Error) {
         supportingText ?: stringResource(R.string.ayan_text_field_error)
     } else {
         null
     }
-    val successMessage = if (editable && validation == AyanTextFieldValidation.Success) {
+    val successMessage = if (editable && validation == TextFieldValidation.Success) {
         supportingText ?: stringResource(R.string.ayan_text_field_success)
     } else {
         null

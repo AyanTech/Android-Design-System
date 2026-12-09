@@ -19,14 +19,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.textfield.AyanNumberField
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextField
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldAction
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldIcon
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldMode
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldSize
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldStyle
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldValidation
+import ir.ayantech.designsystem.compose.component.textfield.NumberField
+import ir.ayantech.designsystem.compose.component.textfield.TextField
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldAction
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldValidation
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.R as DesignSystemR
 
@@ -48,24 +48,24 @@ internal fun TextFieldSamples() {
             horizontalArrangement = Arrangement.spacedBy(fieldGap),
             verticalArrangement = Arrangement.spacedBy(fieldGap),
         ) {
-            AyanTextField(
+            TextField(
                 state = name,
                 label = stringResource(R.string.text_field_name),
                 modifier = Modifier.weight(3f).widthIn(min = 144.dp),
                 supportingText = stringResource(R.string.text_field_name_helper),
-                leadingIcon = AyanTextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_search)),
+                leadingIcon = TextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_search)),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             )
             Row(
                 modifier = Modifier.weight(2f).widthIn(min = 152.dp),
                 horizontalArrangement = Arrangement.spacedBy(fieldGap),
             ) {
-                AyanTextField(
+                TextField(
                     state = category,
                     label = stringResource(R.string.text_field_category),
                     modifier = Modifier.weight(1f),
                 )
-                AyanTextFieldAction(
+                TextFieldAction(
                     icon = painterResource(R.drawable.sample_clear_fields),
                     contentDescription = stringResource(R.string.text_field_clear),
                     enabled = name.text.isNotEmpty() || category.text.isNotEmpty(),
@@ -76,11 +76,11 @@ internal fun TextFieldSamples() {
                 )
             }
         }
-        AyanNumberField(
+        NumberField(
             state = quantity,
             label = stringResource(R.string.text_field_quantity),
-            style = AyanTextFieldStyle.Outlined,
-            size = AyanTextFieldSize.Large,
+            style = TextFieldStyle.Outlined,
+            size = TextFieldSize.Large,
             unit = stringResource(R.string.text_field_quantity_unit),
             onIncrement = {
                 changeSampleQuantity(quantity, step = 1)
@@ -93,30 +93,30 @@ internal fun TextFieldSamples() {
                 null
             },
         )
-        AyanTextField(
+        TextField(
             state = disabled,
             label = stringResource(R.string.text_field_disabled),
-            size = AyanTextFieldSize.Small,
-            mode = AyanTextFieldMode.Disabled,
+            size = TextFieldSize.Small,
+            mode = TextFieldMode.Disabled,
         )
-        AyanTextField(
+        TextField(
             state = accountType,
             label = stringResource(R.string.text_field_read_only),
-            mode = AyanTextFieldMode.ReadOnly,
-            style = AyanTextFieldStyle.Outlined,
-            trailingIcon = AyanTextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_eye)),
+            mode = TextFieldMode.ReadOnly,
+            style = TextFieldStyle.Outlined,
+            trailingIcon = TextFieldIcon(painterResource(DesignSystemR.drawable.ds_text_field_eye)),
         )
-        AyanTextField(
+        TextField(
             state = email,
             label = stringResource(R.string.text_field_email),
-            validation = AyanTextFieldValidation.Error,
+            validation = TextFieldValidation.Error,
             supportingText = stringResource(R.string.text_field_email_error),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
         )
-        AyanTextField(
+        TextField(
             state = reference,
             label = stringResource(R.string.text_field_reference),
-            validation = AyanTextFieldValidation.Success,
+            validation = TextFieldValidation.Success,
             supportingText = stringResource(R.string.text_field_reference_success),
         )
     }

@@ -20,10 +20,10 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 @Composable
 internal fun TextFieldSupport(
     text: String?,
-    style: AyanTextFieldStyle,
-    size: AyanTextFieldSize,
-    mode: AyanTextFieldMode,
-    validation: AyanTextFieldValidation,
+    style: TextFieldStyle,
+    size: TextFieldSize,
+    mode: TextFieldMode,
+    validation: TextFieldValidation,
     topSpacing: Dp = AyanTheme.spacing.spaceSmall,
 ) {
     if (text == null) {
@@ -32,10 +32,10 @@ internal fun TextFieldSupport(
 
     val spacing = AyanTheme.spacing
     val colors = AyanTheme.colors
-    val activeValidation = mode == AyanTextFieldMode.Editable &&
-        validation != AyanTextFieldValidation.None
-    val subdued = mode != AyanTextFieldMode.Editable &&
-        style == AyanTextFieldStyle.Filled && size == AyanTextFieldSize.Small
+    val activeValidation = mode == TextFieldMode.Editable &&
+        validation != TextFieldValidation.None
+    val subdued = mode != TextFieldMode.Editable &&
+        style == TextFieldStyle.Filled && size == TextFieldSize.Small
     val textColor = when {
         subdued && LocalLayoutDirection.current == LayoutDirection.Rtl -> {
             colors.text.disabled
@@ -45,7 +45,7 @@ internal fun TextFieldSupport(
             colors.text.helperText
         }
 
-        validation == AyanTextFieldValidation.Error -> {
+        validation == TextFieldValidation.Error -> {
             colors.text.error
         }
 
@@ -62,7 +62,7 @@ internal fun TextFieldSupport(
             colors.icon.gray1
         }
 
-        validation == AyanTextFieldValidation.Error -> {
+        validation == TextFieldValidation.Error -> {
             colors.icon.error
         }
 

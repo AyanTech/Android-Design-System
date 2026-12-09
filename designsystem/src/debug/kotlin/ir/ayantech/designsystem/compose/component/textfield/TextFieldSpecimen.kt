@@ -17,18 +17,18 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /** The eight appearances documented by the Figma Conditions table. */
 enum class TextFieldSpecimenState(
     internal val populated: Boolean = false,
-    internal val mode: AyanTextFieldMode = AyanTextFieldMode.Editable,
-    internal val validation: AyanTextFieldValidation = AyanTextFieldValidation.None,
+    internal val mode: TextFieldMode = TextFieldMode.Editable,
+    internal val validation: TextFieldValidation = TextFieldValidation.None,
     internal val interaction: TextFieldInteraction = TextFieldInteraction.Idle,
 ) {
     Default,
     Hovered(interaction = TextFieldInteraction.Hovered),
     FocusedEmpty(interaction = TextFieldInteraction.Focused),
     FocusedPopulated(populated = true, interaction = TextFieldInteraction.Focused),
-    Disabled(mode = AyanTextFieldMode.Disabled),
-    ReadOnly(populated = true, mode = AyanTextFieldMode.ReadOnly),
-    Error(populated = true, validation = AyanTextFieldValidation.Error),
-    Success(populated = true, validation = AyanTextFieldValidation.Success),
+    Disabled(mode = TextFieldMode.Disabled),
+    ReadOnly(populated = true, mode = TextFieldMode.ReadOnly),
+    Error(populated = true, validation = TextFieldValidation.Error),
+    Success(populated = true, validation = TextFieldValidation.Success),
 }
 
 /** Renders the Text specimen with its adjacent field, icons and helper using production drawing. */
@@ -37,8 +37,8 @@ fun TextFieldSpecimen(
     label: String,
     value: String,
     supportingText: String,
-    size: AyanTextFieldSize,
-    style: AyanTextFieldStyle,
+    size: TextFieldSize,
+    style: TextFieldStyle,
     appearance: TextFieldSpecimenState,
     modifier: Modifier = Modifier,
 ) {
@@ -59,7 +59,7 @@ fun TextFieldSpecimen(
             if (!isRtl) {
                 SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
             }
-            AyanTextFieldInput(
+            TextFieldInput(
                 state = mainState,
                 label = label,
                 modifier = Modifier.weight(1f),
@@ -68,8 +68,8 @@ fun TextFieldSpecimen(
                 mode = appearance.mode,
                 validation = appearance.validation,
                 supportingText = supportingText,
-                leadingIcon = AyanTextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
-                trailingIcon = AyanTextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
+                leadingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
+                trailingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
                 interactionOverride = appearance.interaction,
             )
             if (isRtl) {
@@ -81,7 +81,7 @@ fun TextFieldSpecimen(
                 iconColor = AyanTheme.colors.icon.primary,
                 style = style,
                 size = size,
-                onClick = if (appearance.mode == AyanTextFieldMode.Editable) {
+                onClick = if (appearance.mode == TextFieldMode.Editable) {
                     {}
                 } else {
                     null
@@ -96,19 +96,19 @@ fun TextFieldSpecimen(
 @Composable
 private fun SecondaryTextFieldSpecimen(
     label: String,
-    size: AyanTextFieldSize,
-    style: AyanTextFieldStyle,
-    mode: AyanTextFieldMode,
+    size: TextFieldSize,
+    style: TextFieldStyle,
+    mode: TextFieldMode,
     interaction: TextFieldInteraction,
 ) {
-    AyanTextFieldInput(
+    TextFieldInput(
         state = rememberTextFieldState(),
         label = label,
         modifier = Modifier.width(96.dp),
         style = style,
         size = size,
         mode = mode,
-        validation = AyanTextFieldValidation.None,
+        validation = TextFieldValidation.None,
         supportingText = null,
         interactionOverride = interaction,
     )

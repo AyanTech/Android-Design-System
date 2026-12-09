@@ -2,7 +2,7 @@
 
 Checked on 2026-12-08 using the running API 37 emulator at 1344 × 2992 pixels.
 The baseline APK was built from an isolated copy using the working-tree
-`AyanTextField.kt` saved immediately before the file split. Other component,
+`TextField.kt` saved immediately before the file split. Other component,
 resource, theme, and sample sources were kept identical.
 
 ## Visual comparison
@@ -24,7 +24,7 @@ This verifies equivalence to the pre-split renderer, not a new Figma parity audi
 
 ## Component previews
 
-`AyanTextField.kt` includes Light LTR, Dark RTL, and enlarged RTL previews.
+`TextField.kt` includes Light LTR, Dark RTL, and enlarged RTL previews.
 They use the library default font and the production composable. The sample
 continues to use its app-supplied font. Preview declarations compile; Android
 Studio's Preview panel was not used for this runtime comparison.

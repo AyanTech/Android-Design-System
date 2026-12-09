@@ -15,19 +15,19 @@ internal data class TextFieldAppearance(
 
 internal fun resolveTextFieldAppearance(
     colors: AyanColors,
-    style: AyanTextFieldStyle,
-    mode: AyanTextFieldMode,
-    validation: AyanTextFieldValidation,
+    style: TextFieldStyle,
+    mode: TextFieldMode,
+    validation: TextFieldValidation,
     focused: Boolean,
     hovered: Boolean,
     layoutDirection: LayoutDirection = LayoutDirection.Ltr,
 ): TextFieldAppearance {
     val container = when (style) {
-        AyanTextFieldStyle.Filled -> {
+        TextFieldStyle.Filled -> {
             colors.layer.level2
         }
 
-        AyanTextFieldStyle.Outlined -> {
+        TextFieldStyle.Outlined -> {
             Color.Transparent
         }
     }
@@ -40,13 +40,13 @@ internal fun resolveTextFieldAppearance(
         cursor = colors.text.primary,
     )
     return when {
-        mode != AyanTextFieldMode.Editable -> {
+        mode != TextFieldMode.Editable -> {
             val textColor = when {
                 layoutDirection == LayoutDirection.Ltr -> {
                     colors.text.gray3
                 }
 
-                mode == AyanTextFieldMode.ReadOnly -> {
+                mode == TextFieldMode.ReadOnly -> {
                     colors.text.onDisabled
                 }
 
@@ -62,11 +62,11 @@ internal fun resolveTextFieldAppearance(
             )
         }
 
-        validation == AyanTextFieldValidation.Error -> {
+        validation == TextFieldValidation.Error -> {
             defaultAppearance.copy(border = colors.border.error, label = colors.text.error)
         }
 
-        validation == AyanTextFieldValidation.Success -> {
+        validation == TextFieldValidation.Success -> {
             defaultAppearance.copy(border = colors.border.success, label = colors.text.success)
         }
 

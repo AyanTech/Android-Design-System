@@ -26,7 +26,10 @@ internal fun SampleLanguageControls(onLanguageChanged: (String) -> Unit) {
         modifier = Modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceSmall),
     ) {
-        for ((tag, label) in listOf("en" to R.string.sample_language_english, "fa" to R.string.sample_language_persian)) {
+        for ((tag, label) in listOf(
+            "en" to R.string.sample_language_english,
+            "fa" to R.string.sample_language_persian
+        )) {
             Box(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
@@ -43,7 +46,7 @@ internal fun SampleLanguageControls(onLanguageChanged: (String) -> Unit) {
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                GalleryLabel(stringResource(label))
+                GalleryLabel(text = stringResource(label))
             }
         }
     }

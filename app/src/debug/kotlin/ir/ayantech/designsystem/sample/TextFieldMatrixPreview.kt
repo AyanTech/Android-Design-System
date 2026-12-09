@@ -22,11 +22,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.textfield.AyanNumberField
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldSize
-import ir.ayantech.designsystem.compose.component.textfield.AyanTextFieldStyle
+import ir.ayantech.designsystem.compose.component.textfield.NumberField
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimen
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimenState
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 
@@ -74,8 +74,8 @@ private fun TextFieldMatrix(direction: LayoutDirection, darkTheme: Boolean) {
                 .padding(horizontal = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            for (size in AyanTextFieldSize.entries) {
-                for (style in AyanTextFieldStyle.entries) {
+            for (size in TextFieldSize.entries) {
+                for (style in TextFieldStyle.entries) {
                     for (appearance in TextFieldSpecimenState.entries) {
                         TextFieldSpecimen(label, value, helper, size, style, appearance)
                     }
@@ -98,9 +98,9 @@ private fun NumberFieldMatrix(direction: LayoutDirection) {
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.space3XLarge),
         ) {
-            for (size in AyanTextFieldSize.entries) {
-                for (style in AyanTextFieldStyle.entries) {
-                    AyanNumberField(
+            for (size in TextFieldSize.entries) {
+                for (style in TextFieldStyle.entries) {
+                    NumberField(
                         state = rememberTextFieldState(),
                         label = label,
                         size = size,

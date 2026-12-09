@@ -21,7 +21,7 @@ class TextFieldAppearanceTest {
     fun darkOutlinedRemainsTransparent() {
         val colors = AyanColors(darkTheme = true)
 
-        val appearance = appearance(colors, style = AyanTextFieldStyle.Outlined)
+        val appearance = appearance(colors, style = TextFieldStyle.Outlined)
 
         assertEquals(Color.Transparent, appearance.container)
     }
@@ -49,7 +49,7 @@ class TextFieldAppearanceTest {
     fun focusedErrorRetainsTheValidationColors() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, validation = AyanTextFieldValidation.Error, focused = true)
+        val appearance = appearance(colors, validation = TextFieldValidation.Error, focused = true)
 
         assertEquals(colors.border.error, appearance.border)
         assertEquals(colors.text.error, appearance.label)
@@ -59,7 +59,7 @@ class TextFieldAppearanceTest {
     fun successUsesTheSuccessRole() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, validation = AyanTextFieldValidation.Success)
+        val appearance = appearance(colors, validation = TextFieldValidation.Success)
 
         assertEquals(colors.border.success, appearance.border)
         assertEquals(colors.text.success, appearance.label)
@@ -71,7 +71,7 @@ class TextFieldAppearanceTest {
 
         val appearance = appearance(
             colors,
-            mode = AyanTextFieldMode.ReadOnly,
+            mode = TextFieldMode.ReadOnly,
             focused = true,
             layoutDirection = LayoutDirection.Rtl,
         )
@@ -86,8 +86,8 @@ class TextFieldAppearanceTest {
 
         val appearance = appearance(
             colors = colors,
-            mode = AyanTextFieldMode.Disabled,
-            validation = AyanTextFieldValidation.Error,
+            mode = TextFieldMode.Disabled,
+            validation = TextFieldValidation.Error,
             focused = true,
             hovered = true,
             layoutDirection = LayoutDirection.Rtl,
@@ -101,7 +101,7 @@ class TextFieldAppearanceTest {
     fun ltrDisabledKeepsTheNeutralTextRole() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, mode = AyanTextFieldMode.Disabled)
+        val appearance = appearance(colors, mode = TextFieldMode.Disabled)
 
         assertEquals(colors.text.gray3, appearance.label)
         assertEquals(colors.icon.disabled, appearance.icon)
@@ -109,9 +109,9 @@ class TextFieldAppearanceTest {
 
     private fun appearance(
         colors: AyanColors,
-        style: AyanTextFieldStyle = AyanTextFieldStyle.Filled,
-        mode: AyanTextFieldMode = AyanTextFieldMode.Editable,
-        validation: AyanTextFieldValidation = AyanTextFieldValidation.None,
+        style: TextFieldStyle = TextFieldStyle.Filled,
+        mode: TextFieldMode = TextFieldMode.Editable,
+        validation: TextFieldValidation = TextFieldValidation.None,
         focused: Boolean = false,
         hovered: Boolean = false,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,

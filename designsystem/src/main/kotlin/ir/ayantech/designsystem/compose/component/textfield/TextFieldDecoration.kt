@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,31 +19,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
 internal fun TextFieldDecoration(
     label: String,
-    size: AyanTextFieldSize,
+    size: TextFieldSize,
     appearance: TextFieldAppearance,
     focused: Boolean,
     editable: Boolean,
-    validation: AyanTextFieldValidation,
+    validation: TextFieldValidation,
     labelFloats: Boolean,
     labelStyle: TextStyle,
-    leadingIcon: AyanTextFieldIcon?,
-    trailingIcon: AyanTextFieldIcon?,
+    leadingIcon: TextFieldIcon?,
+    trailingIcon: TextFieldIcon?,
     unit: String?,
     innerTextField: @Composable () -> Unit,
 ) {
     val spacing = AyanTheme.spacing
     val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
-    val borderWidth = if (focused && (!editable || validation != AyanTextFieldValidation.None)) {
+    val borderWidth = if (focused && (!editable || validation != TextFieldValidation.None)) {
         2.dp
     } else {
         1.dp
@@ -72,29 +69,14 @@ internal fun TextFieldDecoration(
         if (leadingIcon != null) {
             TextFieldInlineIcon(leadingIcon, appearance.icon, editable)
         }
-        TextFieldValueLayout(
+        AnimatedTextFieldValue(
             modifier = Modifier.weight(1f),
             size = size,
+            label = label,
             labelFloats = labelFloats,
-        ) {
-            Box(modifier = Modifier.fillMaxWidth(), propagateMinConstraints = true) {
-                innerTextField.invoke()
-                if (!labelFloats) {
-                    BasicText(
-                        text = label,
-                        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-                        style = labelStyle,
-                    )
-                }
-            }
-            if (labelFloats) {
-                BasicText(
-                    text = label,
-                    modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-                    style = labelStyle.copy(lineHeight = 16.sp),
-                )
-            }
-        }
+            labelStyle = labelStyle,
+            innerTextField = innerTextField,
+        )
         if (unit != null) {
             BasicText(
                 text = unit,
@@ -109,7 +91,7 @@ internal fun TextFieldDecoration(
 }
 
 @Composable
-private fun TextFieldInlineIcon(icon: AyanTextFieldIcon, tint: Color, enabled: Boolean) {
+private fun TextFieldInlineIcon(icon: TextFieldIcon, tint: Color, enabled: Boolean) {
     val action = icon.onClick
     val actionModifier = if (action == null) {
         Modifier
