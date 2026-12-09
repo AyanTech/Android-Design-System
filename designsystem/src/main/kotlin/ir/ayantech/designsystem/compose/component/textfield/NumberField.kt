@@ -16,8 +16,10 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,7 +48,10 @@ internal val wholeNumberInput = InputTransformation {
  * An empty value is allowed. The caller supplies the localized [label], optional [unit], and
  * step callbacks. Each callback updates [state] using the caller's step and bounds. Passing null
  * for a callback disables its control. Supply digit-only text for programmatic updates.
+ * [incrementIcon] and [decrementIcon] customize the artwork without changing the actions.
  * The increment control is at logical start and the decrement control is at logical end.
+ * Each enabled control invokes its corresponding caller callback once per click; the component
+ * does not update the numeric value itself. Read-only and disabled modes block both callbacks.
  */
 @Composable
 fun NumberField(
@@ -63,6 +68,8 @@ fun NumberField(
     unit: String? = null,
     imeAction: ImeAction = ImeAction.Default,
     onKeyboardAction: KeyboardActionHandler? = null,
+    incrementIcon: Painter = painterResource(R.drawable.ds_text_field_increment),
+    decrementIcon: Painter = painterResource(R.drawable.ds_text_field_decrement),
 ) {
     Column(modifier = modifier) {
         val iconColor = AyanTheme.colors.icon.gray1
@@ -72,7 +79,7 @@ fun NumberField(
         ) {
             val editable = mode == TextFieldMode.Editable
             TextFieldControl(
-                icon = painterResource(R.drawable.ds_text_field_increment),
+                icon = incrementIcon,
                 iconColor = iconColor,
                 defaultBorder = AyanTheme.colors.border.gray1,
                 description = stringResource(R.string.ayan_text_field_increment, label),
@@ -100,7 +107,7 @@ fun NumberField(
                 inputTransformation = wholeNumberInput,
             )
             TextFieldControl(
-                icon = painterResource(R.drawable.ds_text_field_decrement),
+                icon = decrementIcon,
                 iconColor = iconColor,
                 defaultBorder = AyanTheme.colors.border.gray1,
                 description = stringResource(R.string.ayan_text_field_decrement, label),
@@ -124,6 +131,11 @@ fun NumberField(
 }
 
 @Preview(name = "NumberField – Light LTR", widthDp = 360, heightDp = 780, locale = "en")
+@Composable
+private fun NumberFieldLightPreview() {
+    NumberFieldPreview(LayoutDirection.Ltr)
+}
+
 @Preview(
     name = "NumberField – Dark RTL",
     widthDp = 360,
@@ -131,49 +143,61 @@ fun NumberField(
     locale = "fa",
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
+@Composable
+private fun NumberFieldDarkPreview() {
+    NumberFieldPreview(LayoutDirection.Rtl)
+}
+
 @Preview(name = "NumberField – Large text RTL", widthDp = 320, heightDp = 1000, locale = "fa", fontScale = 1.8f)
 @Composable
-private fun NumberFieldPreview() {
-    AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
-        val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        val label = if (isRtl) {
-            "تعداد"
-        } else {
-            "Quantity"
-        }
-        val unit = if (isRtl) {
-            "عدد"
-        } else {
-            "items"
-        }
-        Column(
-            modifier = Modifier
-                .background(AyanTheme.colors.background.alt)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            for (size in TextFieldSize.entries) {
-                for (style in TextFieldStyle.entries) {
-                    val state = rememberTextFieldState("2")
-                    val quantity = state.text.toString().toIntOrNull() ?: 0
-                    NumberField(
-                        state = state,
-                        label = label,
-                        unit = unit,
-                        size = size,
-                        style = style,
-                        onIncrement = {
-                            state.setTextAndPlaceCursorAtEnd((quantity.toLong() + 1).coerceAtMost(99).toString())
-                        },
-                        onDecrement = if (quantity > 0) {
-                            {
-                                state.setTextAndPlaceCursorAtEnd((quantity - 1).toString())
-                            }
-                        } else {
-                            null
-                        },
-                    )
+private fun NumberFieldLargeTextPreview() {
+    NumberFieldPreview(LayoutDirection.Rtl)
+}
+
+@Composable
+private fun NumberFieldPreview(direction: LayoutDirection) {
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
+            val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val label = if (isRtl) {
+                "تعداد"
+            } else {
+                "Quantity"
+            }
+            val unit = if (isRtl) {
+                "عدد"
+            } else {
+                "items"
+            }
+            Column(
+                modifier = Modifier
+                    .background(AyanTheme.colors.background.alt)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                for (size in TextFieldSize.entries) {
+                    for (style in TextFieldStyle.entries) {
+                        val state = rememberTextFieldState("2")
+                        val quantity = state.text.toString().toIntOrNull() ?: 0
+                        NumberField(
+                            state = state,
+                            label = label,
+                            unit = unit,
+                            size = size,
+                            style = style,
+                            onIncrement = {
+                                state.setTextAndPlaceCursorAtEnd((quantity.toLong() + 1).coerceAtMost(99).toString())
+                            },
+                            onDecrement = if (quantity > 0) {
+                                {
+                                    state.setTextAndPlaceCursorAtEnd((quantity - 1).toString())
+                                }
+                            } else {
+                                null
+                            },
+                        )
+                    }
                 }
             }
         }

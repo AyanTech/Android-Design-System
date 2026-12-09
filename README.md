@@ -136,6 +136,35 @@ library provides the same component name.
 previously passed `modifier` first and recompile consumers. Named calls retain
 the same argument names.
 
+## Number field controls
+
+`NumberField` accepts `incrementIcon` and `decrementIcon` painters. Defaults use
+plus and minus artwork. These controls occupy logical start and end, respectively,
+so their physical sides follow the layout direction. Changing the artwork preserves
+the localized increment/decrement accessibility labels and action semantics.
+
+`onIncrement` and `onDecrement` are caller-owned click callbacks: update the value,
+enforce bounds, or observe the action there. The component does not change the value
+automatically. A null callback disables its control; ReadOnly and Disabled modes
+block both callbacks.
+
+```kotlin
+NumberField(
+    state = quantityState,
+    label = quantityLabel,
+    onIncrement = {
+        onIncreaseQuantity()
+    },
+    onDecrement = {
+        onDecreaseQuantity()
+    },
+    incrementIcon = painterResource(R.drawable.custom_increment),
+    decrementIcon = painterResource(R.drawable.custom_decrement),
+)
+```
+
+The example's painters and callbacks are supplied by the consuming app.
+
 ## Text field label motion
 
 Text and number fields animate their label and input positions over 180 ms when
