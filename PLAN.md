@@ -60,8 +60,10 @@ uses the shared Compose renderer for both input types. [Text Fields](https://www
 - LTR Disabled and ReadOnly use Gray 3 text. RTL uses Disabled text for
   Disabled and On Disabled text for ReadOnly. Both directions use the Disabled
   border and inline icon roles. The subdued helper icon is specific to the
-  40 dp Filled Disabled and ReadOnly variants. Their RTL helper text also uses
-  Disabled. The other disabled/read-only helpers keep their regular roles.
+  40 dp Filled Disabled and ReadOnly variants. The exported RTL helper text uses
+  Disabled, but the Android decision on 2026-12-09 intentionally uses Helper Text
+  for both Disabled and ReadOnly in both layout directions. Helper text color
+  does not depend on layout direction; the helper icon rules remain unchanged.
 - Number uses Gray 1 borders on the ready step controls and a 4 dp horizontal
   gap. Its helper starts 4 dp below the field in English and 8 dp below it in
   Persian. The caller owns text, validation, step callbacks, and limits.

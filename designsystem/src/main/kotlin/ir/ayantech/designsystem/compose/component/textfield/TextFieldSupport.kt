@@ -1,21 +1,31 @@
 package ir.ayantech.designsystem.compose.component.textfield
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
+import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
 @Composable
 internal fun TextFieldSupport(
@@ -30,18 +40,30 @@ internal fun TextFieldSupport(
         return
     }
 
-    val spacing = AyanTheme.spacing
     val colors = AyanTheme.colors
     val activeValidation = mode == TextFieldMode.Editable &&
         validation != TextFieldValidation.None
+
     val subdued = mode != TextFieldMode.Editable &&
         style == TextFieldStyle.Filled && size == TextFieldSize.Small
-    val textColor = when {
-        subdued && LocalLayoutDirection.current == LayoutDirection.Rtl -> {
-            colors.text.disabled
-        }
 
-        !activeValidation -> {
+    val textColor = resolveTextFieldSupportTextColor(colors, mode, validation)
+    val iconColor = supportIconColor(colors, activeValidation, subdued, validation)
+    val semantics = if (activeValidation) {
+        Modifier.clearAndSetSemantics {}
+    } else {
+        Modifier
+    }
+    TextFieldSupportContent(text, textColor, iconColor, semantics.padding(top = topSpacing))
+}
+
+internal fun resolveTextFieldSupportTextColor(
+    colors: AyanColors,
+    mode: TextFieldMode,
+    validation: TextFieldValidation,
+): Color {
+    return when {
+        mode != TextFieldMode.Editable || validation == TextFieldValidation.None -> {
             colors.text.helperText
         }
 
@@ -53,7 +75,15 @@ internal fun TextFieldSupport(
             colors.text.success
         }
     }
-    val iconColor = when {
+}
+
+private fun supportIconColor(
+    colors: AyanColors,
+    activeValidation: Boolean,
+    subdued: Boolean,
+    validation: TextFieldValidation,
+): Color {
+    return when {
         subdued -> {
             colors.icon.disabled
         }
@@ -70,13 +100,18 @@ internal fun TextFieldSupport(
             colors.icon.success
         }
     }
-    val semantics = if (activeValidation) {
-        Modifier.clearAndSetSemantics {}
-    } else {
-        Modifier
-    }
+}
+
+@Composable
+private fun TextFieldSupportContent(
+    text: String,
+    textColor: Color,
+    iconColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    val spacing = AyanTheme.spacing
     Row(
-        modifier = semantics.padding(top = topSpacing),
+        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -89,6 +124,91 @@ internal fun TextFieldSupport(
         BasicText(
             text = text,
             style = AyanTheme.typography.text8Medium.copy(color = textColor),
+        )
+    }
+}
+
+@Preview(name = "Support – Light LTR", widthDp = 360, heightDp = 640, locale = "en")
+@Composable
+private fun TextFieldSupportLightLtrPreview() {
+    TextFieldSupportPreview(LayoutDirection.Ltr, darkTheme = false)
+}
+
+@Preview(name = "Support – Light RTL", widthDp = 360, heightDp = 640, locale = "fa")
+@Composable
+private fun TextFieldSupportLightRtlPreview() {
+    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = false)
+}
+
+@Preview(name = "Support – Dark LTR", widthDp = 360, heightDp = 640, locale = "en")
+@Composable
+private fun TextFieldSupportDarkLtrPreview() {
+    TextFieldSupportPreview(LayoutDirection.Ltr, darkTheme = true)
+}
+
+@Preview(name = "Support – Dark RTL", widthDp = 360, heightDp = 640, locale = "fa")
+@Composable
+private fun TextFieldSupportDarkRtlPreview() {
+    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = true)
+}
+
+@Preview(name = "Support – Large text RTL", widthDp = 320, heightDp = 640, locale = "fa", fontScale = 1.8f)
+@Composable
+private fun TextFieldSupportLargeTextPreview() {
+    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = false)
+}
+
+@Composable
+private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boolean) {
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        AyanTheme(theme = AyanTheme(darkTheme = darkTheme)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(AyanTheme.colors.background.alt)
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                for (style in TextFieldStyle.entries) {
+                    for (mode in TextFieldMode.entries) {
+                        val validations = if (mode == TextFieldMode.Editable) {
+                            TextFieldValidation.entries
+                        } else {
+                            listOf(TextFieldValidation.None)
+                        }
+                        for (validation in validations) {
+                            TextFieldSupportPreviewSample(style, mode, validation, direction)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TextFieldSupportPreviewSample(
+    style: TextFieldStyle,
+    mode: TextFieldMode,
+    validation: TextFieldValidation,
+    direction: LayoutDirection,
+) {
+    Column {
+        BasicText(
+            text = "$style / Small / $mode / $validation",
+            style = AyanTheme.typography.text8Medium.copy(color = AyanTheme.colors.text.helperText),
+        )
+        TextFieldSupport(
+            text = if (direction == LayoutDirection.Rtl) {
+                "متن راهنمای ورودی برای بررسی رنگ و خوانایی"
+            } else {
+                "Supporting text for checking color and readability"
+            },
+            style = style,
+            size = TextFieldSize.Small,
+            mode = mode,
+            validation = validation,
         )
     }
 }
