@@ -64,7 +64,7 @@ fun TextField(
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
         )
-        TextFieldSupport(helperText, style, size, mode, status)
+        TextFieldHelperText(helperText, style, size, mode, status)
     }
 }
 

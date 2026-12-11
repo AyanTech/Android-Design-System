@@ -6,85 +6,85 @@ import ir.ayantech.designsystem.compose.theme.color.AyanColors
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class TextFieldAppearanceTest {
+class TextFieldColorsTest {
     @Test
     fun defaultFilledUsesTheLayerAndDefaultBorderRoles() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors)
+        val fieldColors = resolveColors(colors)
 
-        assertEquals(colors.layer.level2, appearance.container)
-        assertEquals(colors.border.gray2, appearance.border)
+        assertEquals(colors.layer.level2, fieldColors.container)
+        assertEquals(colors.border.gray2, fieldColors.border)
     }
 
     @Test
     fun darkOutlinedRemainsTransparent() {
         val colors = AyanColors(darkTheme = true)
 
-        val appearance = appearance(colors, style = TextFieldStyle.Outlined)
+        val fieldColors = resolveColors(colors, style = TextFieldStyle.Outlined)
 
-        assertEquals(Color.Transparent, appearance.container)
+        assertEquals(Color.Transparent, fieldColors.container)
     }
 
     @Test
     fun hoverEmphasizesTheNeutralBorder() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, hovered = true)
+        val fieldColors = resolveColors(colors, hovered = true)
 
-        assertEquals(colors.border.gray1, appearance.border)
+        assertEquals(colors.border.gray1, fieldColors.border)
     }
 
     @Test
     fun focusWinsOverHover() {
         val colors = AyanColors(darkTheme = true)
 
-        val appearance = appearance(colors, focused = true, hovered = true)
+        val fieldColors = resolveColors(colors, focused = true, hovered = true)
 
-        assertEquals(colors.border.primary, appearance.border)
-        assertEquals(colors.text.primary, appearance.label)
+        assertEquals(colors.border.primary, fieldColors.border)
+        assertEquals(colors.text.primary, fieldColors.label)
     }
 
     @Test
     fun focusedErrorRetainsTheStatusColors() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, status = TextFieldStatus.Error, focused = true)
+        val fieldColors = resolveColors(colors, status = TextFieldStatus.Error, focused = true)
 
-        assertEquals(colors.border.error, appearance.border)
-        assertEquals(colors.text.error, appearance.label)
+        assertEquals(colors.border.error, fieldColors.border)
+        assertEquals(colors.text.error, fieldColors.label)
     }
 
     @Test
     fun successUsesTheSuccessRole() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, status = TextFieldStatus.Success)
+        val fieldColors = resolveColors(colors, status = TextFieldStatus.Success)
 
-        assertEquals(colors.border.success, appearance.border)
-        assertEquals(colors.text.success, appearance.label)
+        assertEquals(colors.border.success, fieldColors.border)
+        assertEquals(colors.text.success, fieldColors.label)
     }
 
     @Test
     fun readOnlyPreservesADistinctPopulatedAppearance() {
         val colors = AyanColors()
 
-        val appearance = appearance(
+        val fieldColors = resolveColors(
             colors,
             mode = TextFieldMode.ReadOnly,
             focused = true,
             layoutDirection = LayoutDirection.Rtl,
         )
 
-        assertEquals(colors.border.disabled, appearance.border)
-        assertEquals(colors.text.onDisabled, appearance.value)
+        assertEquals(colors.border.disabled, fieldColors.border)
+        assertEquals(colors.text.onDisabled, fieldColors.value)
     }
 
     @Test
     fun disabledAppearanceWinsOverStatusAndInteractions() {
         val colors = AyanColors()
 
-        val appearance = appearance(
+        val fieldColors = resolveColors(
             colors = colors,
             mode = TextFieldMode.Disabled,
             status = TextFieldStatus.Error,
@@ -93,21 +93,21 @@ class TextFieldAppearanceTest {
             layoutDirection = LayoutDirection.Rtl,
         )
 
-        assertEquals(colors.border.disabled, appearance.border)
-        assertEquals(colors.text.disabled, appearance.value)
+        assertEquals(colors.border.disabled, fieldColors.border)
+        assertEquals(colors.text.disabled, fieldColors.value)
     }
 
     @Test
     fun ltrDisabledKeepsTheNeutralTextRole() {
         val colors = AyanColors()
 
-        val appearance = appearance(colors, mode = TextFieldMode.Disabled)
+        val fieldColors = resolveColors(colors, mode = TextFieldMode.Disabled)
 
-        assertEquals(colors.text.gray3, appearance.label)
-        assertEquals(colors.icon.disabled, appearance.icon)
+        assertEquals(colors.text.gray3, fieldColors.label)
+        assertEquals(colors.icon.disabled, fieldColors.icon)
     }
 
-    private fun appearance(
+    private fun resolveColors(
         colors: AyanColors,
         style: TextFieldStyle = TextFieldStyle.Filled,
         mode: TextFieldMode = TextFieldMode.Editable,
@@ -115,7 +115,7 @@ class TextFieldAppearanceTest {
         focused: Boolean = false,
         hovered: Boolean = false,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
-    ): TextFieldAppearance {
-        return resolveTextFieldAppearance(colors, style, mode, status, focused, hovered, layoutDirection)
+    ): TextFieldColors {
+        return resolveTextFieldColors(colors, style, mode, status, focused, hovered, layoutDirection)
     }
 }

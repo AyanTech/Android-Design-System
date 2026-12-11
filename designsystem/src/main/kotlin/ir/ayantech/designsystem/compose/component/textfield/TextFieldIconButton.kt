@@ -26,62 +26,34 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * Displays the optional square action next to one or more text fields.
  *
  * Match [style] and [size] to the adjacent field. Supply a localized [contentDescription] that
- * names [onClick]. The caller controls availability with [enabled].
+ * names [onClick]. The caller controls availability with [enabled]. A null callback
+ * also disables the button. [interactionSource] supports observing interactions.
+ * [iconColor] and [defaultBorder] customize enabled colors. Inactive colors come from the theme.
  */
 @Composable
-fun TextFieldAction(
+fun TextFieldIconButton(
     icon: Painter,
-    contentDescription: String,
-    onClick: () -> Unit,
+    contentDescription: String?,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     style: TextFieldStyle = TextFieldStyle.Filled,
     size: TextFieldSize = TextFieldSize.Medium,
     enabled: Boolean = true,
-) {
-    TextFieldControl(
-        icon = icon,
-        description = contentDescription,
-        iconColor = AyanTheme.colors.icon.primary,
-        style = style,
-        size = size,
-        modifier = modifier,
-        onClick = if (enabled) {
-            onClick
-        } else {
-            null
-        },
-    )
-}
-
-@Composable
-internal fun TextFieldControl(
-    icon: Painter,
-    description: String?,
-    iconColor: Color,
-    style: TextFieldStyle,
-    size: TextFieldSize,
-    onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier,
+    iconColor: Color = AyanTheme.colors.icon.primary,
     defaultBorder: Color = AyanTheme.colors.border.gray2,
-    interactionOverride: TextFieldInteraction? = null,
-) {
-    val interactions = remember {
+    interactionSource: MutableInteractionSource = remember {
         MutableInteractionSource()
-    }
-    val hasFocus by interactions.collectIsFocusedAsState()
-    val isHovered by interactions.collectIsHoveredAsState()
-    val focused = interactionOverride?.let { interaction ->
-        interaction == TextFieldInteraction.Focused
-    } ?: hasFocus
-    val hovered = interactionOverride?.let { interaction ->
-        interaction == TextFieldInteraction.Hovered
-    } ?: isHovered
-    val mode = if (onClick == null) {
-        TextFieldMode.Disabled
-    } else {
+    },
+) {
+    val focused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val active = enabled && onClick != null
+    val mode = if (active) {
         TextFieldMode.Editable
+    } else {
+        TextFieldMode.Disabled
     }
-    val appearance = resolveTextFieldAppearance(
+    val fieldColors = resolveTextFieldColors(
         colors = AyanTheme.colors,
         style = style,
         mode = mode,
@@ -92,19 +64,19 @@ internal fun TextFieldControl(
     val border = if (mode == TextFieldMode.Editable && !focused && !hovered) {
         defaultBorder
     } else {
-        appearance.border
+        fieldColors.border
     }
     val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
     Box(
         modifier = modifier
             .size(size.heightDp.dp)
             .clip(shape)
-            .background(appearance.container)
+            .background(fieldColors.container)
             .border(1.dp, border, shape)
             .clickable(
-                enabled = onClick != null && interactionOverride == null,
+                enabled = active,
                 role = Role.Button,
-                interactionSource = interactions,
+                interactionSource = interactionSource,
                 indication = null,
             ) {
                 onClick?.invoke()
@@ -113,10 +85,10 @@ internal fun TextFieldControl(
     ) {
         Icon(
             painter = icon,
-            contentDescription = description,
+            contentDescription = contentDescription,
             modifier = Modifier.size(AyanTheme.spacing.space2XLarge),
-            tint = if (onClick == null) {
-                appearance.icon
+            tint = if (!active) {
+                fieldColors.icon
             } else {
                 iconColor
             },

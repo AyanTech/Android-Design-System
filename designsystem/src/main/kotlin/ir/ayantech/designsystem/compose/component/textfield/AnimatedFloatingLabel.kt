@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 private const val LABEL_ANIMATION_DURATION_MILLIS = 180
 
 @Composable
-internal fun AnimatedTextFieldValue(
+internal fun AnimatedFloatingLabel(
     modifier: Modifier,
     size: TextFieldSize,
     label: String,
@@ -32,7 +32,7 @@ internal fun AnimatedTextFieldValue(
         animationSpec = tween(durationMillis = LABEL_ANIMATION_DURATION_MILLIS),
         label = "Text field floating label",
     )
-    TextFieldValueLayout(
+    FloatingLabelLayout(
         modifier = modifier,
         size = size,
         labelProgress = {

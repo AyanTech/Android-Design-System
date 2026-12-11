@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
-internal data class TextFieldAppearance(
+internal data class TextFieldColors(
     val container: Color,
     val border: Color,
     val label: Color,
@@ -13,7 +13,7 @@ internal data class TextFieldAppearance(
     val cursor: Color,
 )
 
-internal fun resolveTextFieldAppearance(
+internal fun resolveTextFieldColors(
     colors: AyanColors,
     style: TextFieldStyle,
     mode: TextFieldMode,
@@ -21,7 +21,7 @@ internal fun resolveTextFieldAppearance(
     focused: Boolean,
     hovered: Boolean,
     layoutDirection: LayoutDirection = LayoutDirection.Ltr,
-): TextFieldAppearance {
+): TextFieldColors {
     val container = when (style) {
         TextFieldStyle.Filled -> {
             colors.layer.level2
@@ -31,7 +31,7 @@ internal fun resolveTextFieldAppearance(
             Color.Transparent
         }
     }
-    val defaultAppearance = TextFieldAppearance(
+    val defaultColors = TextFieldColors(
         container = container,
         border = colors.border.gray2,
         label = colors.text.gray3,
@@ -54,7 +54,7 @@ internal fun resolveTextFieldAppearance(
                     colors.text.disabled
                 }
             }
-            defaultAppearance.copy(
+            defaultColors.copy(
                 border = colors.border.disabled,
                 label = textColor,
                 value = textColor,
@@ -63,23 +63,23 @@ internal fun resolveTextFieldAppearance(
         }
 
         status == TextFieldStatus.Error -> {
-            defaultAppearance.copy(border = colors.border.error, label = colors.text.error)
+            defaultColors.copy(border = colors.border.error, label = colors.text.error)
         }
 
         status == TextFieldStatus.Success -> {
-            defaultAppearance.copy(border = colors.border.success, label = colors.text.success)
+            defaultColors.copy(border = colors.border.success, label = colors.text.success)
         }
 
         focused -> {
-            defaultAppearance.copy(border = colors.border.primary, label = colors.text.primary)
+            defaultColors.copy(border = colors.border.primary, label = colors.text.primary)
         }
 
         hovered -> {
-            defaultAppearance.copy(border = colors.border.gray1)
+            defaultColors.copy(border = colors.border.gray1)
         }
 
         else -> {
-            defaultAppearance
+            defaultColors
         }
     }
 }

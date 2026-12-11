@@ -3,12 +3,12 @@ package ir.ayantech.designsystem.compose.component.textfield
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class NumberFieldInputTest {
+class NumberFieldValidationTest {
     @Test
     fun keepsPersianAndLatinDigitsInTheirOriginalScript() {
         val events = mutableListOf<String>()
 
-        dispatchNumberFieldValueChange("12۳۴", events::add)
+        validateAndDispatchNumberFieldValueChange("12۳۴", events::add)
 
         assertEquals(listOf("12۳۴"), events)
     }
@@ -18,7 +18,7 @@ class NumberFieldInputTest {
         val events = mutableListOf<String>()
         var value = "12"
 
-        dispatchNumberFieldValueChange("۳a") { proposedValue ->
+        validateAndDispatchNumberFieldValueChange("۳a") { proposedValue ->
             value = proposedValue
             events.add(proposedValue)
         }
@@ -31,7 +31,7 @@ class NumberFieldInputTest {
     fun clearingTheNumberKeepsAnEmptyValue() {
         val events = mutableListOf<String>()
 
-        dispatchNumberFieldValueChange("", events::add)
+        validateAndDispatchNumberFieldValueChange("", events::add)
 
         assertEquals(listOf(""), events)
     }
@@ -40,7 +40,7 @@ class NumberFieldInputTest {
     fun rejectsNegativeNumbers() {
         val events = mutableListOf<String>()
 
-        dispatchNumberFieldValueChange("-12", events::add)
+        validateAndDispatchNumberFieldValueChange("-12", events::add)
 
         assertEquals(emptyList<String>(), events)
     }
@@ -49,7 +49,7 @@ class NumberFieldInputTest {
     fun rejectsDecimalNumbers() {
         val events = mutableListOf<String>()
 
-        dispatchNumberFieldValueChange("12.5", events::add)
+        validateAndDispatchNumberFieldValueChange("12.5", events::add)
 
         assertEquals(emptyList<String>(), events)
     }

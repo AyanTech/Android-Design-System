@@ -28,7 +28,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
 @Composable
-internal fun TextFieldSupport(
+internal fun TextFieldHelperText(
     text: String?,
     style: TextFieldStyle,
     size: TextFieldSize,
@@ -47,17 +47,17 @@ internal fun TextFieldSupport(
     val subdued = mode != TextFieldMode.Editable &&
         style == TextFieldStyle.Filled && size == TextFieldSize.Small
 
-    val textColor = resolveTextFieldSupportTextColor(colors, mode, status)
-    val iconColor = supportIconColor(colors, activeStatus, subdued, status)
+    val textColor = resolveTextFieldHelperTextColor(colors, mode, status)
+    val iconColor = helperIconColor(colors, activeStatus, subdued, status)
     val semantics = if (activeStatus) {
         Modifier.clearAndSetSemantics {}
     } else {
         Modifier
     }
-    TextFieldSupportContent(text, textColor, iconColor, semantics.padding(top = topSpacing))
+    TextFieldHelperTextContent(text, textColor, iconColor, semantics.padding(top = topSpacing))
 }
 
-internal fun resolveTextFieldSupportTextColor(
+internal fun resolveTextFieldHelperTextColor(
     colors: AyanColors,
     mode: TextFieldMode,
     status: TextFieldStatus,
@@ -77,7 +77,7 @@ internal fun resolveTextFieldSupportTextColor(
     }
 }
 
-private fun supportIconColor(
+private fun helperIconColor(
     colors: AyanColors,
     activeStatus: Boolean,
     subdued: Boolean,
@@ -103,7 +103,7 @@ private fun supportIconColor(
 }
 
 @Composable
-private fun TextFieldSupportContent(
+private fun TextFieldHelperTextContent(
     text: String,
     textColor: Color,
     iconColor: Color,
@@ -130,36 +130,36 @@ private fun TextFieldSupportContent(
 
 @Preview(name = "Support – Light LTR", widthDp = 360, heightDp = 640, locale = "en")
 @Composable
-private fun TextFieldSupportLightLtrPreview() {
-    TextFieldSupportPreview(LayoutDirection.Ltr, darkTheme = false)
+private fun TextFieldHelperTextLightLtrPreview() {
+    TextFieldHelperTextPreview(LayoutDirection.Ltr, darkTheme = false)
 }
 
 @Preview(name = "Support – Light RTL", widthDp = 360, heightDp = 640, locale = "fa")
 @Composable
-private fun TextFieldSupportLightRtlPreview() {
-    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = false)
+private fun TextFieldHelperTextLightRtlPreview() {
+    TextFieldHelperTextPreview(LayoutDirection.Rtl, darkTheme = false)
 }
 
 @Preview(name = "Support – Dark LTR", widthDp = 360, heightDp = 640, locale = "en")
 @Composable
-private fun TextFieldSupportDarkLtrPreview() {
-    TextFieldSupportPreview(LayoutDirection.Ltr, darkTheme = true)
+private fun TextFieldHelperTextDarkLtrPreview() {
+    TextFieldHelperTextPreview(LayoutDirection.Ltr, darkTheme = true)
 }
 
 @Preview(name = "Support – Dark RTL", widthDp = 360, heightDp = 640, locale = "fa")
 @Composable
-private fun TextFieldSupportDarkRtlPreview() {
-    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = true)
+private fun TextFieldHelperTextDarkRtlPreview() {
+    TextFieldHelperTextPreview(LayoutDirection.Rtl, darkTheme = true)
 }
 
 @Preview(name = "Support – Large text RTL", widthDp = 320, heightDp = 640, locale = "fa", fontScale = 1.8f)
 @Composable
-private fun TextFieldSupportLargeTextPreview() {
-    TextFieldSupportPreview(LayoutDirection.Rtl, darkTheme = false)
+private fun TextFieldHelperTextLargeTextPreview() {
+    TextFieldHelperTextPreview(LayoutDirection.Rtl, darkTheme = false)
 }
 
 @Composable
-private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boolean) {
+private fun TextFieldHelperTextPreview(direction: LayoutDirection, darkTheme: Boolean) {
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         AyanTheme(theme = AyanTheme(darkTheme = darkTheme)) {
             Column(
@@ -178,7 +178,7 @@ private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boole
                             listOf(TextFieldStatus.None)
                         }
                         for (status in statuses) {
-                            TextFieldSupportPreviewSample(style, mode, status, direction)
+                            TextFieldHelperTextPreviewSample(style, mode, status, direction)
                         }
                     }
                 }
@@ -188,7 +188,7 @@ private fun TextFieldSupportPreview(direction: LayoutDirection, darkTheme: Boole
 }
 
 @Composable
-private fun TextFieldSupportPreviewSample(
+private fun TextFieldHelperTextPreviewSample(
     style: TextFieldStyle,
     mode: TextFieldMode,
     status: TextFieldStatus,
@@ -199,7 +199,7 @@ private fun TextFieldSupportPreviewSample(
             text = "$style / Small / $mode / $status",
             style = AyanTheme.typography.text8Medium.copy(color = AyanTheme.colors.text.helperText),
         )
-        TextFieldSupport(
+        TextFieldHelperText(
             text = if (direction == LayoutDirection.Rtl) {
                 "متن راهنمای ورودی برای بررسی رنگ و خوانایی"
             } else {

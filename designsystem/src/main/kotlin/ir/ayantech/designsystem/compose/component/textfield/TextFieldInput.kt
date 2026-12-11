@@ -64,7 +64,7 @@ internal fun TextFieldInput(
         interaction == TextFieldInteraction.Hovered
     } ?: isHovered
     val layoutDirection = LocalLayoutDirection.current
-    val appearance = resolveTextFieldAppearance(
+    val fieldColors = resolveTextFieldColors(
         colors = AyanTheme.colors,
         style = style,
         mode = mode,
@@ -77,11 +77,11 @@ internal fun TextFieldInput(
     val editable = mode == TextFieldMode.Editable
     val typography = AyanTheme.typography
     val labelStyle = typography.text7Medium.copy(
-        color = appearance.label,
+        color = fieldColors.label,
         lineHeight = 20.sp,
         textAlign = textAlign,
     )
-    val inputStyle = textFieldInputStyle(appearance, textAlign, layoutDirection)
+    val inputStyle = textFieldInputStyle(fieldColors, textAlign, layoutDirection)
 
     BasicTextField(
         value = value,
@@ -90,19 +90,19 @@ internal fun TextFieldInput(
             .fillMaxWidth()
             .hoverable(interactionSource = interactions, enabled = editable)
             .textFieldSemantics(label, editable, status, helperText),
-        enabled = mode != TextFieldMode.Disabled && interactionOverride == null,
+        enabled = mode != TextFieldMode.Disabled,
         readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
         singleLine = true,
         interactionSource = interactions,
-        cursorBrush = SolidColor(appearance.cursor),
+        cursorBrush = SolidColor(fieldColors.cursor),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         decorationBox = { innerTextField ->
             TextFieldDecoration(
                 label = label,
                 size = size,
-                appearance = appearance,
+                fieldColors = fieldColors,
                 focused = focused,
                 editable = editable,
                 status = status,
@@ -147,28 +147,20 @@ private fun Modifier.textFieldSemantics(
 
 @Composable
 private fun textFieldInputStyle(
-    appearance: TextFieldAppearance,
+    fieldColors: TextFieldColors,
     textAlign: TextAlign,
     layoutDirection: LayoutDirection,
 ): TextStyle {
-    val typography = AyanTheme.typography
-    val valueAlignment = when {
-        textAlign != TextAlign.Start -> {
-            textAlign
-        }
-
-        layoutDirection == LayoutDirection.Rtl -> {
-            TextAlign.Right
-        }
-
-        else -> {
-            TextAlign.Left
-        }
+    val resolvedAlignment = when {
+        textAlign != TextAlign.Start -> textAlign
+        layoutDirection == LayoutDirection.Rtl -> TextAlign.Right
+        else -> TextAlign.Left
     }
-    return typography.text7Medium.copy(
-        color = appearance.value,
+
+    return AyanTheme.typography.text7Medium.copy(
+        color = fieldColors.value,
         lineHeight = 20.sp,
-        textAlign = valueAlignment,
+        textAlign = resolvedAlignment,
         textDirection = TextDirection.Content,
     )
 }

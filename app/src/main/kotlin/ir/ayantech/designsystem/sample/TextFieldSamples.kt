@@ -21,7 +21,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.compose.component.textfield.NumberField
 import ir.ayantech.designsystem.compose.component.textfield.TextField
-import ir.ayantech.designsystem.compose.component.textfield.TextFieldAction
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldIconButton
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
@@ -83,7 +83,7 @@ internal fun TextFieldSamples() {
                     label = stringResource(R.string.text_field_category),
                     modifier = Modifier.weight(1f),
                 )
-                TextFieldAction(
+                TextFieldIconButton(
                     icon = painterResource(R.drawable.sample_clear_fields),
                     contentDescription = stringResource(R.string.text_field_clear),
                     enabled = name.isNotEmpty() || category.isNotEmpty(),

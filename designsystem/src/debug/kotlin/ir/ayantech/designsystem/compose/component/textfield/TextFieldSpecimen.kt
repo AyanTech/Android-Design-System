@@ -74,9 +74,9 @@ fun TextFieldSpecimen(
             if (isRtl) {
                 SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
             }
-            TextFieldControl(
+            TextFieldIconButton(
                 icon = painterResource(R.drawable.ds_text_field_camera),
-                description = null,
+                contentDescription = null,
                 iconColor = AyanTheme.colors.icon.primary,
                 style = style,
                 size = size,
@@ -85,10 +85,9 @@ fun TextFieldSpecimen(
                 } else {
                     null
                 },
-                interactionOverride = accessoryInteraction,
             )
         }
-        TextFieldSupport(helperText, style, size, appearance.mode, appearance.status)
+        TextFieldHelperText(helperText, style, size, appearance.mode, appearance.status)
     }
 }
 

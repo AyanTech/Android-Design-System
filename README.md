@@ -125,16 +125,19 @@ kept inactive.
 ## Text field API names
 
 Text field APIs use the `ir.ayantech.designsystem.compose.component.textfield`
-package without the `Ayan` prefix: `TextField`, `NumberField`, `TextFieldAction`,
+package without the `Ayan` prefix: `TextField`, `NumberField`, `TextFieldIconButton`,
 `TextFieldIcon`, `TextFieldStyle`, `TextFieldSize`, `TextFieldMode`, and
 `TextFieldStatus`. Update previous `Ayan`-prefixed imports and usages when
 upgrading, and recompile consumers. Select this package explicitly when another
 library provides the same component name.
 
-`TextField`, `NumberField`, and `TextFieldAction` place required parameters before
+`TextField`, `NumberField`, and `TextFieldIconButton` place required parameters before
 `modifier`, which is their first optional parameter. Update positional calls that
 previously passed `modifier` first and recompile consumers. Named calls retain
 the same argument names.
+
+`TextFieldIconButton` replaces the previous `TextFieldAction` name. Update imports
+and calls when upgrading.
 
 ## Number field controls
 

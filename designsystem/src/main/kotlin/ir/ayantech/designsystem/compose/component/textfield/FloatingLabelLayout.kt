@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 @Composable
-internal fun TextFieldValueLayout(
+internal fun FloatingLabelLayout(
     modifier: Modifier,
     size: TextFieldSize,
     labelProgress: () -> Float,

@@ -75,11 +75,11 @@ fun NumberField(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val editable = mode == TextFieldMode.Editable
-            TextFieldControl(
+            TextFieldIconButton(
                 icon = incrementIcon,
                 iconColor = iconColor,
                 defaultBorder = AyanTheme.colors.border.gray1,
-                description = stringResource(R.string.ayan_text_field_increment, label),
+                contentDescription = stringResource(R.string.ayan_text_field_increment, label),
                 style = style,
                 size = size,
                 onClick = if (editable) {
@@ -91,7 +91,7 @@ fun NumberField(
             TextFieldInput(
                 value = value,
                 onValueChange = { proposedValue ->
-                    dispatchNumberFieldValueChange(proposedValue, onValueChange)
+                    validateAndDispatchNumberFieldValueChange(proposedValue, onValueChange)
                 },
                 label = label,
                 modifier = Modifier.weight(1f),
@@ -108,11 +108,11 @@ fun NumberField(
                 ),
                 keyboardActions = keyboardActions,
             )
-            TextFieldControl(
+            TextFieldIconButton(
                 icon = decrementIcon,
                 iconColor = iconColor,
                 defaultBorder = AyanTheme.colors.border.gray1,
-                description = stringResource(R.string.ayan_text_field_decrement, label),
+                contentDescription = stringResource(R.string.ayan_text_field_decrement, label),
                 style = style,
                 size = size,
                 onClick = if (editable) {
@@ -124,7 +124,7 @@ fun NumberField(
         }
         val spacing = AyanTheme.spacing
 
-        TextFieldSupport(helperText, style, size, mode, status, topSpacing = spacing.spaceSmall)
+        TextFieldHelperText(helperText, style, size, mode, status, topSpacing = spacing.spaceSmall)
     }
 }
 
