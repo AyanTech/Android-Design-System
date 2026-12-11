@@ -3,6 +3,7 @@ package ir.ayantech.designsystem.compose.component.textfield
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -45,22 +46,12 @@ internal fun TextFieldDecoration(
             .heightIn(min = size.heightDp.dp)
             .background(fieldColors.container, shape)
             .border(borderWidth, fieldColors.border, shape)
-            .padding(
-                start = if (leadingIcon == null) {
-                    spacing.spaceXLarge
-                } else {
-                    spacing.spaceSmall
-                },
-                end = if (trailingIcon == null) {
-                    spacing.spaceXLarge
-                } else {
-                    spacing.spaceSmall
-                },
-            ),
+            .padding(horizontal = spacing.spaceXLarge),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingIcon != null) {
             TextFieldInlineIcon(leadingIcon, fieldColors.icon, editable)
+            Spacer(Modifier.width(spacing.spaceLarge))
         }
         AnimatedFloatingLabel(
             modifier = Modifier.weight(1f),
@@ -78,6 +69,7 @@ internal fun TextFieldDecoration(
             )
         }
         if (trailingIcon != null) {
+            Spacer(Modifier.width(spacing.spaceLarge))
             TextFieldInlineIcon(trailingIcon, fieldColors.icon, editable)
         }
     }
