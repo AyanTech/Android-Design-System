@@ -4,6 +4,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.HoverInteraction
+import androidx.compose.foundation.interaction.FocusInteraction
+import androidx.compose.foundation.interaction.Interaction
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.emptyFlow
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -12,6 +20,12 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
+
+internal enum class TextFieldInteraction {
+    Idle,
+    Hovered,
+    Focused,
+}
 
 /** The eight appearances documented by the Figma Conditions table. */
 enum class TextFieldSpecimenState(
@@ -69,7 +83,7 @@ fun TextFieldSpecimen(
                 helperText = helperText,
                 leadingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
                 trailingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
-                interactionOverride = appearance.interaction,
+                interactionSource = rememberSpecimenInteractions(appearance.interaction),
             )
             if (isRtl) {
                 SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
@@ -85,6 +99,7 @@ fun TextFieldSpecimen(
                 } else {
                     null
                 },
+                interactionSource = rememberSpecimenInteractions(accessoryInteraction),
             )
         }
         TextFieldHelperText(helperText, style, size, appearance.mode, appearance.status)
@@ -109,6 +124,33 @@ private fun SecondaryTextFieldSpecimen(
         mode = mode,
         status = TextFieldStatus.None,
         helperText = null,
-        interactionOverride = interaction,
+        interactionSource = rememberSpecimenInteractions(interaction),
     )
+}
+
+@Composable
+private fun rememberSpecimenInteractions(interaction: TextFieldInteraction): MutableInteractionSource {
+    return remember(interaction) {
+        object : MutableInteractionSource {
+            override val interactions: Flow<Interaction> = when (interaction) {
+                TextFieldInteraction.Focused -> {
+                    flowOf(FocusInteraction.Focus())
+                }
+
+                TextFieldInteraction.Hovered -> {
+                    flowOf(HoverInteraction.Enter())
+                }
+
+                TextFieldInteraction.Idle -> {
+                    emptyFlow()
+                }
+            }
+
+            override suspend fun emit(interaction: Interaction) {}
+
+            override fun tryEmit(interaction: Interaction): Boolean {
+                return true
+            }
+        }
+    }
 }

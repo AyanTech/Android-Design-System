@@ -27,12 +27,6 @@ import androidx.compose.ui.unit.sp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
-internal enum class TextFieldInteraction {
-    Idle,
-    Hovered,
-    Focused,
-}
-
 @Composable
 internal fun TextFieldInput(
     value: String,
@@ -50,19 +44,12 @@ internal fun TextFieldInput(
     textAlign: TextAlign = TextAlign.Start,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    interactionOverride: TextFieldInteraction? = null,
-) {
-    val interactions = remember {
+    interactionSource: MutableInteractionSource = remember {
         MutableInteractionSource()
-    }
-    val hasFocus by interactions.collectIsFocusedAsState()
-    val isHovered by interactions.collectIsHoveredAsState()
-    val focused = interactionOverride?.let { interaction ->
-        interaction == TextFieldInteraction.Focused
-    } ?: hasFocus
-    val hovered = interactionOverride?.let { interaction ->
-        interaction == TextFieldInteraction.Hovered
-    } ?: isHovered
+    },
+) {
+    val focused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
     val layoutDirection = LocalLayoutDirection.current
     val fieldColors = resolveTextFieldColors(
         colors = AyanTheme.colors,
@@ -88,13 +75,13 @@ internal fun TextFieldInput(
         onValueChange = onValueChange,
         modifier = modifier
             .fillMaxWidth()
-            .hoverable(interactionSource = interactions, enabled = editable)
+            .hoverable(interactionSource = interactionSource, enabled = editable)
             .textFieldSemantics(label, editable, status, helperText),
         enabled = mode != TextFieldMode.Disabled,
         readOnly = mode == TextFieldMode.ReadOnly,
         textStyle = inputStyle,
         singleLine = true,
-        interactionSource = interactions,
+        interactionSource = interactionSource,
         cursorBrush = SolidColor(fieldColors.cursor),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
