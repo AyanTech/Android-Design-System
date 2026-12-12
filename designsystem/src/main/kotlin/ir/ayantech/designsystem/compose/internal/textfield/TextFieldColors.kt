@@ -1,7 +1,10 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
 internal data class TextFieldColors(

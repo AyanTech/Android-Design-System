@@ -4,40 +4,31 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.HoverInteraction
-import androidx.compose.foundation.interaction.FocusInteraction
-import androidx.compose.foundation.interaction.Interaction
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.emptyFlow
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.internal.textfield.TextFieldHelperText
+import ir.ayantech.designsystem.compose.internal.textfield.TextFieldInput
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
-internal enum class TextFieldInteraction {
-    Idle,
-    Hovered,
-    Focused,
-}
-
-/** The eight appearances documented by the Figma Conditions table. */
+/** Figma condition scenarios; focus and hover activate through actual input. */
 enum class TextFieldSpecimenState(
     internal val populated: Boolean = false,
     internal val mode: TextFieldMode = TextFieldMode.Editable,
     internal val status: TextFieldStatus = TextFieldStatus.None,
-    internal val interaction: TextFieldInteraction = TextFieldInteraction.Idle,
 ) {
     Default,
-    Hovered(interaction = TextFieldInteraction.Hovered),
-    FocusedEmpty(interaction = TextFieldInteraction.Focused),
-    FocusedPopulated(populated = true, interaction = TextFieldInteraction.Focused),
+    Hovered,
+    FocusedEmpty,
+    FocusedPopulated(populated = true),
     Disabled(mode = TextFieldMode.Disabled),
     ReadOnly(populated = true, mode = TextFieldMode.ReadOnly),
     Error(populated = true, status = TextFieldStatus.Error),
@@ -55,25 +46,26 @@ fun TextFieldSpecimen(
     appearance: TextFieldSpecimenState,
     modifier: Modifier = Modifier,
 ) {
-    val initialText = if (appearance.populated) {
-        value
-    } else {
-        ""
-    }
-    val accessoryInteraction = if (appearance.interaction == TextFieldInteraction.Hovered) {
-        TextFieldInteraction.Hovered
-    } else {
-        TextFieldInteraction.Idle
+    var initialText by remember(appearance, value) {
+        mutableStateOf(
+            if (appearance.populated) {
+                value
+            } else {
+                ""
+            },
+        )
     }
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(modifier = modifier) {
         Row(horizontalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceMedium)) {
             if (!isRtl) {
-                SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
+                SecondaryTextFieldSpecimen(label, size, style, appearance.mode)
             }
             TextFieldInput(
                 value = initialText,
-                onValueChange = {},
+                onValueChange = { input ->
+                    initialText = input
+                },
                 label = label,
                 modifier = Modifier.weight(1f),
                 style = style,
@@ -83,10 +75,9 @@ fun TextFieldSpecimen(
                 helperText = helperText,
                 leadingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_search)),
                 trailingIcon = TextFieldIcon(painterResource(R.drawable.ds_text_field_eye)),
-                interactionSource = rememberSpecimenInteractions(appearance.interaction),
             )
             if (isRtl) {
-                SecondaryTextFieldSpecimen(label, size, style, appearance.mode, accessoryInteraction)
+                SecondaryTextFieldSpecimen(label, size, style, appearance.mode)
             }
             TextFieldIconButton(
                 icon = painterResource(R.drawable.ds_text_field_camera),
@@ -99,7 +90,6 @@ fun TextFieldSpecimen(
                 } else {
                     null
                 },
-                interactionSource = rememberSpecimenInteractions(accessoryInteraction),
             )
         }
         TextFieldHelperText(helperText, style, size, appearance.mode, appearance.status)
@@ -112,11 +102,15 @@ private fun SecondaryTextFieldSpecimen(
     size: TextFieldSize,
     style: TextFieldStyle,
     mode: TextFieldMode,
-    interaction: TextFieldInteraction,
 ) {
+    var value by remember {
+        mutableStateOf("")
+    }
     TextFieldInput(
-        value = "",
-        onValueChange = {},
+        value = value,
+        onValueChange = { input ->
+            value = input
+        },
         label = label,
         modifier = Modifier.width(96.dp),
         style = style,
@@ -124,33 +118,5 @@ private fun SecondaryTextFieldSpecimen(
         mode = mode,
         status = TextFieldStatus.None,
         helperText = null,
-        interactionSource = rememberSpecimenInteractions(interaction),
     )
-}
-
-@Composable
-private fun rememberSpecimenInteractions(interaction: TextFieldInteraction): MutableInteractionSource {
-    return remember(interaction) {
-        object : MutableInteractionSource {
-            override val interactions: Flow<Interaction> = when (interaction) {
-                TextFieldInteraction.Focused -> {
-                    flowOf(FocusInteraction.Focus())
-                }
-
-                TextFieldInteraction.Hovered -> {
-                    flowOf(HoverInteraction.Enter())
-                }
-
-                TextFieldInteraction.Idle -> {
-                    emptyFlow()
-                }
-            }
-
-            override suspend fun emit(interaction: Interaction) {}
-
-            override fun tryEmit(interaction: Interaction): Boolean {
-                return true
-            }
-        }
-    }
 }

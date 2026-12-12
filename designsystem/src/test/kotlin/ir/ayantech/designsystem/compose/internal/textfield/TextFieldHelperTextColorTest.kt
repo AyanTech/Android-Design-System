@@ -1,5 +1,7 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 import org.junit.Assert.assertEquals
 import org.junit.Test

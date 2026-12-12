@@ -1,4 +1,4 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

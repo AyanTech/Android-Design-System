@@ -1,4 +1,4 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable

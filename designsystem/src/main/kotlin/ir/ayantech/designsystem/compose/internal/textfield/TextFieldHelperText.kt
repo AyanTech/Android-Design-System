@@ -1,4 +1,4 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +24,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.color.AyanColors
 
@@ -103,7 +107,7 @@ private fun helperIconColor(
 }
 
 @Composable
-private fun TextFieldHelperTextContent(
+internal fun TextFieldHelperTextContent(
     text: String,
     textColor: Color,
     iconColor: Color,

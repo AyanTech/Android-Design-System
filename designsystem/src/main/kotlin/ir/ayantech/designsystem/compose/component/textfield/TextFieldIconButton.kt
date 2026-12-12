@@ -1,18 +1,18 @@
 package ir.ayantech.designsystem.compose.component.textfield
 
 import android.content.res.Configuration
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -26,10 +26,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import ir.ayantech.designsystem.R
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.internal.textfield.resolveTextFieldColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 /**
@@ -37,7 +38,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  *
  * Match [style] and [size] to the adjacent field. Supply a localized [contentDescription] that
  * names [onClick]. The caller controls availability with [enabled]. A null callback
- * also disables the button. [interactionSource] supports observing interactions.
+ * also disables the button.
  * [iconColor] and [defaultBorder] customize enabled colors. Inactive colors come from the theme.
  */
 @Composable
@@ -51,10 +52,10 @@ fun TextFieldIconButton(
     enabled: Boolean = true,
     iconColor: Color = AyanTheme.colors.icon.primary,
     defaultBorder: Color = AyanTheme.colors.border.gray2,
-    interactionSource: MutableInteractionSource = remember {
-        MutableInteractionSource()
-    },
 ) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val active = enabled && onClick != null

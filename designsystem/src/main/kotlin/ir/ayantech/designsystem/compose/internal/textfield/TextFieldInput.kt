@@ -1,4 +1,4 @@
-package ir.ayantech.designsystem.compose.component.textfield
+package ir.ayantech.designsystem.compose.internal.textfield
 
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,6 +25,11 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
@@ -44,10 +49,10 @@ internal fun TextFieldInput(
     textAlign: TextAlign = TextAlign.Start,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    interactionSource: MutableInteractionSource = remember {
-        MutableInteractionSource()
-    },
 ) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val layoutDirection = LocalLayoutDirection.current
