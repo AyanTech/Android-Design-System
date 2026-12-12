@@ -4,4 +4,10 @@
     <string name="ayan_text_field_success">ورودی معتبر</string>
     <string name="ayan_text_field_increment">افزایش %1$s</string>
     <string name="ayan_text_field_decrement">کاهش %1$s</string>
+    <string name="ayan_plate_car_prefix">دو رقم اول پلاک خودرو</string>
+    <string name="ayan_plate_car_letter">حرف پلاک خودرو</string>
+    <string name="ayan_plate_car_serial">سه رقم میانی پلاک خودرو</string>
+    <string name="ayan_plate_car_region">دو رقم کد منطقهٔ پلاک خودرو</string>
+    <string name="ayan_plate_motorcycle_prefix">سه رقم اول پلاک موتور</string>
+    <string name="ayan_plate_motorcycle_serial">پنج رقم دوم پلاک موتور</string>
 </resources>
