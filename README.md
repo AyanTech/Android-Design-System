@@ -168,6 +168,82 @@ NumberField(
 
 The example's painters and callbacks are supplied by the consuming app.
 
+## Vehicle plate fields
+
+Use `CarPlateField` with `CarPlateValue` or `MotorcyclePlateField` with
+`MotorcyclePlateValue` from the `compose.component.platefield` package. Both fields
+are controlled through `value` and `onValueChange`.
+
+| Field | Physical order from left to right |
+| --- | --- |
+| Car | Iran badge, two digits, letter selector, three digits, two-digit region code |
+| Motorcycle | Iran badge, three digits, five digits |
+
+`letterOptions` is retained for the future selector; clicking the letter currently
+performs no action and does not change the supplied value. Each numeric
+group supports entry and paste of Persian, Arabic, and Latin digits, preserves
+leading zeroes, and emits Latin digits to the caller. An edit that exceeds the
+group length or includes a non-digit is rejected. Display digits are always Persian
+and the country mark is always «ایران».
+The plate has one physical arrangement in every locale and layout direction;
+only surrounding helper text and accessibility labels follow the host locale.
+The caller owns plate validation and provides `status` and localized `helperText`.
+A null `helperText` hides the helper row.
+
+Car numeric groups reserve measured space for their full digit counts, empty
+markers, padding, and native cursor. The region also reserves the measured
+vertical country label. Extra width keeps numeric groups equal where possible.
+When space is insufficient, the non-read-only input row scrolls horizontally
+beside the badge rather than reducing groups below their content minimums.
+
+Both fields support Filled and Outlined in 40, 48, and 56 dp sizes.
+Hover applies to the whole plate; focus follows the active segment. Live numeric segments retain
+the native text caret; debug specimens do not draw an artificial caret. Disabled
+blocks input and letter selection. ReadOnly keeps a single outer plate border, without individual focus borders, and lets users select
+and copy numeric groups. Error and Success apply their border and helper colors
+across editable segments. The fields use the
+[car plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-1915)
+and [motorcycle plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-3460)
+components.
+
+See the [spacing audit](docs/PLATE_FIELDS_AUDIT.md#completed-spacing-audit--2026-12-12)
+for verified motorcycle and 56 dp car measurements and Android font-scaling adaptations.
+
+Open [CarPlateField.kt](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/component/platefield/CarPlateField.kt)
+and [MotorcyclePlateField.kt](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/component/platefield/MotorcyclePlateField.kt)
+for local previews covering all sizes and styles in Light LTR, Dark RTL, and
+180% font scale. Each file contains its public composable, value model, and previews.
+Shared text field implementation lives in `compose.internal.textfield`; plate
+composition, layout, segments, and input normalization live in `compose.internal.platefield`.
+The internal plate implementation reuses text field colors and helper rendering.
+`CarPlateWidths.kt` owns width measurement and allocation;
+`CarPlateInputLayout.kt` owns the scrollable car input layout.
+`PlateDigitSegment.kt` and `PlateLetterSegment.kt` own their respective inputs;
+`PlateSegmentAppearance.kt` holds their shared color and surface rules.
+
+Open [PlateFieldsPreview.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/PlateFieldsPreview.kt)
+in Split or Design mode for separate car and motorcycle matrices. Each includes
+all three sizes, both styles, and eight states, with Light, Dark,
+and a narrow preview at 180% font scale. Scroll in Interactive Mode
+to inspect the full matrix, including in the narrow preview.
+
+Open [PlateFieldsGallery.kt](app/src/debug/kotlin/ir/ayantech/designsystem/sample/PlateFieldsGallery.kt)
+for Light and Dark previews, plus a narrow preview at 180% font scale.
+In Interactive Mode, switch size, style and helper text
+to inspect the eight state specimens. With the Debug app installed, open **Plate
+fields** from the launcher or run:
+
+```sh
+adb shell am start -n ir.ayantech.designsystem.sample/.PlateFieldsGalleryActivity
+```
+
+The gallery includes editable car and motorcycle examples and previews of all
+states. Language controls change the gallery and helper text; the plate itself
+keeps its fixed arrangement, Persian digits, country mark, and sample font.
+Enlarged text adapts segment widths while preserving that same physical order.
+See the [runtime design audit](docs/PLATE_FIELDS_AUDIT.md) for verification and
+recorded Figma discrepancies.
+
 ## Text field label motion
 
 Text and number fields animate their label and input positions over 180 ms when
@@ -637,3 +713,12 @@ library's Debug source set and are absent from Release.
 resources available in both Debug and Release. Both automatically mirror in RTL.
 Consumers can load it with `painterResource` and supply the appropriate localized
 action description to `AyanIconButton`.
+
+### Text field and plate gallery interactions
+
+Text Field and plate specimens use actual focus and hover interactions and retain local
+edits. Focus activates through touch or keyboard navigation; hover requires a
+compatible pointer. Static previews no longer pin these appearances. Disabled,
+ReadOnly, Error, and Success remain caller-owned modes/statuses.
+`TextFieldIconButton` now owns its interaction source; remove the previous
+optional `interactionSource` argument from callers. Button, Icon Button, and FAB galleries retain their existing interaction specimens.

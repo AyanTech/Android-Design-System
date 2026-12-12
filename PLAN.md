@@ -1,5 +1,13 @@
 # Android Design System Roadmap
 
+## Plate spacing completion · 2026-12-12
+
+Checked all 48 motorcycle variants and all 16 car 56 px variants against live
+Figma layer properties. Corrected motorcycle numeric padding, country-mark
+line height and Readonly text boxes, and letter-arrow geometry. Retained
+documented font-scaling adaptations. See the [completed spacing audit](docs/PLATE_FIELDS_AUDIT.md#completed-spacing-audit--2026-12-12)
+for source nodes, measurements, decisions, and verification.
+
 ## Goal and scope
 
 Build and verify a shared Compose theme against the Central Design System in Figma before completing individual components. The theme covers every shared foundation defined by the design, including colors, typography, shapes, spacing, layout, and effects. The theme audit determines which additional families belong in scope. A theme preview in the existing sample app will exercise the foundations directly. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=67-1118) · [Repository guidance](AGENTS.md) · [Team architecture guide](docs/team/Mobile-Team-Architecture.md) · [Custom design systems in Compose](https://developer.android.com/develop/ui/compose/designsystems/custom)
@@ -661,3 +669,143 @@ refactor.
   2 → 3 → 2, and non-digit typing left the numeric value unchanged. Invalid paste
   and Persian digits are tested as proposed edit strings, not real clipboard/IME input.
   No new UI test suite was introduced; framework editing metadata is not reimplemented.
+
+## Vehicle plate fields · 2026-12-11
+
+The plate fields start from `feature/mj/textField` at `c620cf1` in a
+separate worktree. They reuse the text field's size, style, mode, status, color
+resolver and helper row. The car and motorcycle Compose APIs use controlled
+values and keep the physical plate order in both layout directions.
+
+1. Inspect the [car plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-1915)
+   and [motorcycle plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-3460)
+   variants. Match the three sizes, both styles, eight states, helper visibility
+   and read-only plate shapes. Use the exported 28 × 40, 34 × 48, and 39 × 56
+   badge artwork as Android vectors.
+2. Implement bounded numeric groups, fixed Persian display digits, and a
+   caller-provided car letter menu. Preserve zeroes and normalize edited digits
+   to Latin digits. The design includes a three-digit example in the focused
+   car prefix and four-digit samples in the motorcycle serial. The two- and
+   five-dash placeholders set the car prefix and motorcycle serial limits.
+   The consuming screen owns validation and the allowed letters.
+3. Provide a debug gallery with eight states, live editable fields, size and
+   style selectors, helper visibility, and the same plate layout
+   in Light and Dark under either host language. Add a narrow preview at 180% font scale.
+
+All 75 library unit tests passed, including seven plate tests for
+input normalization, edit bounds, deletion and display digits. Debug assemble
+and lint passed for both modules. On Pixel 6a, the gallery accepted the car letter
+selection, rejected invalid and excess input, preserved a zero-prefixed
+motorcycle group and kept the entered values when switching to Persian.
+The three field heights and the helper visibility toggle passed the emulator
+check. The Persian small field kept its vertical region mark inside the
+border at 320 dp wide and 180% font scale.
+Compared the Filled and Outlined shapes, badge geometry, localized helper
+alignment, and status colors with the Figma variants. Actual TalkBack phrasing
+and physical pointer hover were outside this emulator check.
+
+
+## Vehicle plate runtime audit · 2026-12-12
+
+Compared both Figma component sets and their 96 source variants with the debug
+gallery on Pixel 6a / Android 17 (API 37). Reviewed the 192 Light/Dark runtime
+combinations and exercised numeric entry, limits, deletion, letter selection,
+leading zeroes, helper visibility, disabled input, and read-only selection.
+Applied the requested single plate presentation across host locales and corrected
+hover scope, helper colors, separators, placeholders, read-only typography and
+spacing. Populated plate crops stayed pixel-identical when the host language
+changed. Enlarged text uses measured group widths and intrinsic letter width.
+See [the plate audit](docs/PLATE_FIELDS_AUDIT.md) for exact verification,
+Figma inconsistencies and remaining manual verification gaps.
+
+
+## Plate fields synchronized into the current checkout · 2026-12-12
+
+Copied the uncommitted plate files and merged their resources, debug launcher,
+README and audit notes into the main project checkout on `feature/mj/textField`
+at `b4d19ac`. Preserved the three newer text-field commits. Plate rendering now
+uses `TextFieldColors`, `resolveTextFieldColors`, and `TextFieldHelperTextContent`.
+Debug fixtures reuse `rememberSpecimenInteractions`; forced state enums and the
+sample cursor stay in the Debug source set. No commit, branch change or push was
+performed. The original plate worktree remains available as the source copy.
+
+Transfer verification passed: Debug and Release library assembly, Debug app
+assembly, Debug lint for both modules, and all 76 library unit tests. The APK
+built from the main checkout ran on the connected emulator; numeric entry and
+the plate state gallery passed a focused smoke check. `git diff --check` passed.
+
+
+## Text field package organization · 2026-12-12
+
+Separated public plate APIs into `compose.component.platefield`. Each plate file
+contains its composable, value model, and local previews. Public text and number
+fields remain in `compose.component.textfield`. Shared implementation now lives
+in `compose.internal.textfield`; plate composition, layout, segments, and input
+normalization live in `compose.internal.platefield`. Combined floating-label
+animation and measurement into `TextFieldLabel.kt`, separated inline icon rendering
+from its public model, and moved tests and debug plate fixtures to matching packages.
+Updated sample imports and README links. Component parameters and rendering are unchanged;
+plate callers use the new package. No compatibility aliases were added because
+there are no external consumers.
+
+Verification: Debug and Release library assembly, Debug app assembly, both Debug
+lint tasks, library unit tests, and `git diff --check` passed. Compared all 36
+original non-preview function declarations with the pre-refactor snapshot; they
+are unchanged. No runtime or Android Studio preview rendering check was performed
+for this structural refactor.
+
+## Text field and plate gallery interactions · 2026-12-12
+
+Removed forced focus/hover injection from Text Field and plate specimens and
+text-field icon actions. Production nodes own their interaction sources; enabled
+specimens retain local edits. Removed the optional public TextFieldIconButton
+interaction-source argument; migration is documented in README. Button,
+Icon Button, and FAB galleries retain their existing behavior.
+
+Verification: Debug/Release library assembly, Debug sample assembly, both Debug
+lint tasks, all 76 library tests, and `git diff --check` passed. On the existing
+emulator, Text Field matrix specimens accepted and retained `sample`; the Small
+Filled car plate specimen accepted `09` and displayed `۰۹`. Both used actual
+touch focus. Pointer hover and TalkBack speech were not exercised in this pass.
+
+## Single plate badge asset · 2026-12-12
+
+Consolidated the three badge vectors into `ds_plate_badge.xml`, using the Medium
+artwork for every size as requested. Rendering fills the existing 28 × 40,
+34 × 48, and 39 × 56 dp slots. Small/Large internal geometry scales from Medium;
+individual Figma artwork parity is no longer claimed for those sizes.
+
+## Content-based car plate widths · 2026-12-12
+
+Replaced font-scale-dependent numeric weights with measured minimum widths.
+Measure complete Persian digit groups and empty markers using the rendered
+typography, add actual padding/cursor space, and measure the country label's
+rotated width. Allocate equal numeric widths when possible and reserve larger
+minimums before distributing remaining space. Keep the existing letter field,
+dash, physical ordering, and ReadOnly layout. Below the required width, use a
+horizontally scrollable non-read-only input row beside the stationary badge.
+There is no font-scale threshold. The country mark renderer uses the same
+measured width policy as the region minimum.
+
+Acceptance: complete numeric groups and country mark fit their assigned widths;
+normal-scale numeric groups remain equal when space permits; narrow large-font
+inputs can scroll to the region; focus/editing and ReadOnly remain usable.
+Four deterministic allocation tests cover equal shares, an oversized region,
+insufficient width, and pixel remainder distribution.
+
+Verification: Debug and Release library assembly, Debug sample assembly, both
+Debug lint tasks, all 80 library unit tests (including four width-allocation
+tests), and `git diff --check` passed. Emulator checks covered the normal-scale
+48 dp Filled gallery and 40 dp Filled specimens at 320 dp width / 180% font
+scale. Horizontal swiping revealed the full region and country mark in the
+narrow viewport. Live entry retained 12 / 345 / 67 as Persian display digits.
+Temporary display and font settings were restored. ReadOnly code paths were
+preserved; this pass did not re-audit the complete visual matrix or TalkBack.
+
+## Deferred plate letter selector · 2026-12-12
+
+Removed the letter dropdown and its expanded state. Letter clicks currently do
+not open UI, clear numeric focus explicitly, or emit value changes. Retained
+letterOptions in the public API pending the modal/spinner design decision.
+Debug/Release library assembly, Debug sample assembly, both Debug lint tasks,
+all 80 library unit tests, and `git diff --check` passed.
