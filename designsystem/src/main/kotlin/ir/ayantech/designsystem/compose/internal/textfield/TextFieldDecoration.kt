@@ -46,7 +46,7 @@ internal fun TextFieldDecoration(
 
     Row(
         modifier = Modifier
-            .heightIn(min = size.heightDp.dp)
+            .heightIn(min = size.height)
             .background(fieldColors.container, shape)
             .border(borderWidth, fieldColors.border, shape)
             .padding(horizontal = spacing.spaceXLarge),

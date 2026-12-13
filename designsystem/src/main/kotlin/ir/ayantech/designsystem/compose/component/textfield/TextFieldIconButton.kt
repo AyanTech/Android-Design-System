@@ -80,7 +80,7 @@ fun TextFieldIconButton(
     val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
     Box(
         modifier = modifier
-            .size(size.heightDp.dp)
+            .size(size.height)
             .clip(shape)
             .background(fieldColors.container)
             .border(1.dp, border, shape)

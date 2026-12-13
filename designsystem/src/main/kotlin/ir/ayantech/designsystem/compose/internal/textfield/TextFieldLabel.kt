@@ -14,7 +14,6 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.constrainHeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import kotlin.math.roundToInt
@@ -67,7 +66,7 @@ internal fun FloatingLabelLayout(
     Layout(content = content, modifier = modifier) { measurables, constraints ->
         val contentConstraints = constraints.copy(minHeight = 0)
         val input = measurables[0].measure(contentConstraints)
-        val height = size.heightDp.dp.roundToPx()
+        val height = size.height.roundToPx()
         val title = measurables[1].measure(contentConstraints)
         val progress = labelProgress()
         val titleBaseline = title[FirstBaseline].takeUnless { baseline ->
@@ -76,10 +75,10 @@ internal fun FloatingLabelLayout(
         val inputBaseline = input[FirstBaseline].takeUnless { baseline ->
             baseline == AlignmentLine.Unspecified
         } ?: input.height
-        val titleTop = (size.floatingTitleBaselineDp.dp.roundToPx() - titleBaseline).coerceAtLeast(0)
+        val titleTop = (size.floatingTitleBaseline.roundToPx() - titleBaseline).coerceAtLeast(0)
         val inputTop = maxOf(
             titleTop + title.height,
-            height - size.valueBottomBaselineDp.dp.roundToPx() - inputBaseline,
+            height - size.valueBottomBaseline.roundToPx() - inputBaseline,
         )
         val floatingHeight = maxOf(height, inputTop + input.height)
         val restingHeight = maxOf(height, input.height, title.height)

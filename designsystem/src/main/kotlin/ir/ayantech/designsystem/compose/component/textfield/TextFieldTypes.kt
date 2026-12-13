@@ -1,18 +1,21 @@
 package ir.ayantech.designsystem.compose.component.textfield
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
 enum class TextFieldStyle {
     Filled,
     Outlined,
 }
 
 enum class TextFieldSize(
-    internal val heightDp: Int,
-    internal val floatingTitleBaselineDp: Int,
-    internal val valueBottomBaselineDp: Int,
+    internal val height: Dp,
+    internal val floatingTitleBaseline: Dp,
+    internal val valueBottomBaseline: Dp,
 ) {
-    Small(40, 13, 9),
-    Medium(48, 13, 9),
-    Large(56, 17, 13),
+    Small(40.dp, 13.dp, 9.dp),
+    Medium(48.dp, 13.dp, 9.dp),
+    Large(56.dp, 17.dp, 13.dp),
 }
 
 enum class TextFieldMode {

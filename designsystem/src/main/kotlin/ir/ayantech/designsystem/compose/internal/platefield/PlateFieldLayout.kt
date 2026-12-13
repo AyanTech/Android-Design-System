@@ -84,7 +84,7 @@ private fun PlateFieldRow(
     }
     val hovered by interactionSource.collectIsHoveredAsState()
     val readOnly = mode == TextFieldMode.ReadOnly
-    val minimumHeight = size.heightDp.dp * maxOf(1f, LocalDensity.current.fontScale)
+    val minimumHeight = size.height * maxOf(1f, LocalDensity.current.fontScale)
     val segmentSpacing = if (readOnly) {
         AyanTheme.spacing.spaceNone
     } else {
@@ -195,7 +195,7 @@ private fun PlateBadge(size: TextFieldSize, readOnly: Boolean) {
             painter = badge,
             contentScale = ContentScale.FillBounds,
             contentDescription = null,
-            modifier = Modifier.size(badgeWidth, size.heightDp.dp),
+            modifier = Modifier.size(badgeWidth, size.height),
         )
     }
 }
