@@ -100,7 +100,7 @@ uses the shared Compose renderer for both input types. [Text Fields](https://www
 #### T00 discovery baseline · 2026-11-29
 
 - Reviewed the signed-in Central Design System file on 2026-11-29. The visible foundation sources are Color and its brand boards, Typography, 4 Grid, Screens, Shadow, Icon, and Utility. The account has View and comment access. Dev Mode displays `Request access`. The approved library revision and the inventory of referenced variable collections and modes still need confirmation from the file owner. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=18-1205)
-- `AyanTheme` exposes `AyanColors`, `AyanTypography`, `AyanShapes`, `AyanSpacing`, and `AyanElevation`, with system or explicit mode and app overrides. The Material adapter maps the shared roles into Compose Material 3. Its repeated surface roles and its use of Success for Material tertiary are Android defaults pending semantic review. Current geometry covers 4/8/12/16 dp corners, 0/4/8/12/16 dp spacing and a 24 dp screen default. Android elevation defaults are 0/1/3/6 dp. [Theme sources](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/theme/) · [Consumer API and sample](README.md#use-the-library)
+- `AyanTheme` exposes `AyanColors`, `AyanTypography`, `AyanShapes`, `AyanSpacing`, and `AyanElevation`, with system or explicit mode and app overrides. The Material adapter maps the shared roles into Compose Material 3. Its repeated surface roles and its use of Success for Material tertiary are Android defaults pending semantic review. Current geometry covers 4/8/12/16 dp corners, 0/4/8/12/16 dp spacing and a 24 dp screen default. Android elevation defaults are 0/1/3/6 dp. [Theme sources](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/theme/) · [Consumer API and sample](docs/USAGE.md#use-the-library)
 - The library owns shared tokens and their Material mappings. The sample and Hooki supply app branding and fonts. Screen layout rules apply at app or screen level unless a shared Android role is agreed. Icon asset geometry and local component details, such as the Button spinner and interaction bindings, stay with their consuming component.
 
 ### T01 Audit and specify shared theme tokens from Figma
@@ -373,7 +373,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 
 ### Runnable sample app
 
-- The `:app` module consumes `:designsystem` through its public Compose API. It shows a counter with ready, disabled, and loading buttons and follows system light/dark mode. See the [sample run instructions](README.md#run-the-sample-app).
+- The `:app` module consumes `:designsystem` through its public Compose API. It shows a counter with ready, disabled, and loading buttons and follows system light/dark mode. See the [sample run instructions](docs/SAMPLE_APP.md#run-the-sample-app).
 - Debug and local release APK assembly, Debug lint for both modules, and all nine library unit tests passed. The existing Gradle Daemon configuration ran on JetBrains Runtime 25 with a JVM 17 compilation target.
 - The Debug APK installed and started on the Pixel 6a emulator (API 37). Touch checks confirmed the counter increments, the loading example leaves it unchanged, and the reset button clears it. The broader visual and accessibility checks in T05 remain open.
 
@@ -409,7 +409,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 
 - The theme and button originally shared the library's root package. Move the public theme API to `compose.theme` and the button API and implementation to `compose.component.button`. Match the package layout in previews and tests, and update sample imports and consumer documentation.
 - The button resolves its visual tokens from the shared theme values. The theme hosts shared roles and Material integration. The Material adapter maps foreground roles directly to palette tokens and uses the app-supplied Primary foreground as provided.
-- Acceptance covers a compiling sample, passing theme and button tests, and lint for both modules. The Android resource namespace continues to be `ir.ayantech.designsystem`. See the [package layout](README.md#package-layout) for where future components belong.
+- Acceptance covers a compiling sample, passing theme and button tests, and lint for both modules. The Android resource namespace continues to be `ir.ayantech.designsystem`. See the [package layout](docs/SAMPLE_APP.md#sample-app-source-guide) for where future components belong.
 - Debug assembly and lint passed for both modules, and all 83 library unit tests passed. The Debug AAR contains the public Compose APIs at their new package paths.
 
 ### Figma typography audit
