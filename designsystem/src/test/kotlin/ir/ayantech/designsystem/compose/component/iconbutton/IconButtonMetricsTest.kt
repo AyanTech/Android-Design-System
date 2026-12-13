@@ -42,6 +42,8 @@ class IconButtonMetricsTest {
         assertEquals(40.dp, metrics.size)
         assertEquals(12.dp, metrics.radius)
         assertEquals(24.dp, metrics.iconSize)
+        assertEquals(20.dp, metrics.spinnerSize)
+        assertEquals(2.dp, metrics.spinnerStroke)
     }
 
     @Test
@@ -53,6 +55,8 @@ class IconButtonMetricsTest {
         assertEquals(48.dp, metrics.size)
         assertEquals(12.dp, metrics.radius)
         assertEquals(24.dp, metrics.iconSize)
+        assertEquals(20.dp, metrics.spinnerSize)
+        assertEquals(2.dp, metrics.spinnerStroke)
     }
 
     @Test
@@ -65,5 +69,6 @@ class IconButtonMetricsTest {
         assertEquals(12.dp, metrics.radius)
         assertEquals(24.dp, metrics.iconSize)
         assertEquals(20.dp, metrics.spinnerSize)
+        assertEquals(2.dp, metrics.spinnerStroke)
     }
 }

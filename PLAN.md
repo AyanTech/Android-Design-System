@@ -575,3 +575,28 @@ function bodies, modifier order, dimensions, and rendering remain unchanged.
 Debug assembly and lint passed for both modules; all 50 library unit tests passed.
 `git diff --check` passed. No emulator or visual re-audit was run for this file-only
 refactor.
+
+
+## Icon Button metrics refactor verification · 2026-12-13
+
+- Replaced the early Small return and unreachable Small padding branch with one
+  exhaustive size selection and a shared helper for the four padded sizes.
+  All geometry and spinner values remain unchanged.
+- Reopened the live Figma Icon Button component set (`77:19435`). Inspected
+  Primary Filled variants: Medium 32 px / Small padding, Large 40 px / Medium
+  padding, X-Large 48 px / Large padding, and 2X-Large 56 px / X-large padding;
+  all use Large radius. Small Loading (`77:20086`) remains 24 by 24 px with
+  Medium radius, horizontal Small padding and vertical None.
+- Installed and launched Debug on the connected Android 15 device at 320 dpi.
+  Primary Filled surface bounds measured 48/64/80/96/112 pixels, corresponding
+  to 24/32/40/48/56 dp. Small's accessibility bounds were 96 by 96 pixels
+  (48 by 48 dp). Enabled activation changed the counter from 0 to 1;
+  Disabled and Primary Loading taps retained 1. Inspected Light English and
+  Dark Persian RTL rendering, including loading spinners.
+- Completed existing Large, ExtraLarge and DoubleExtraLarge regression cases
+  with explicit spinner-size/stroke expectations. All library unit tests,
+  both modules' Debug lint, Debug assembly and device installation passed.
+  `git diff --check` passed.
+- Scope: verification of the metrics refactor, not a fresh audit of every
+  tone/style/state combination. Independent Dark Figma parity and exact
+  platform spinner motion remain subject to the existing comparison limits.

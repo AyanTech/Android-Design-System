@@ -14,37 +14,36 @@ internal class IconButtonMetrics(
 )
 
 internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMetrics {
-    if (size == ButtonSize.Small) {
-        return IconButtonMetrics(
-            size = 24.dp,
-            radius = theme.radius.radiusMedium,
-            iconSize = 16.dp,
-            spinnerSize = 13.33.dp,
-            spinnerStroke = 1.5.dp,
-        )
-    }
-
-    val padding = when (size) {
+    return when (size) {
         ButtonSize.Small -> {
-            theme.spacing.spaceNone
+            IconButtonMetrics(
+                size = 24.dp,
+                radius = theme.radius.radiusMedium,
+                iconSize = 16.dp,
+                spinnerSize = 13.33.dp,
+                spinnerStroke = 1.5.dp,
+            )
         }
 
         ButtonSize.Medium -> {
-            theme.spacing.spaceSmall
+            paddedIconButtonMetrics(theme, theme.spacing.spaceSmall)
         }
 
         ButtonSize.Large -> {
-            theme.spacing.spaceMedium
+            paddedIconButtonMetrics(theme, theme.spacing.spaceMedium)
         }
 
         ButtonSize.ExtraLarge -> {
-            theme.spacing.spaceLarge
+            paddedIconButtonMetrics(theme, theme.spacing.spaceLarge)
         }
 
         ButtonSize.DoubleExtraLarge -> {
-            theme.spacing.spaceXLarge
+            paddedIconButtonMetrics(theme, theme.spacing.spaceXLarge)
         }
     }
+}
+
+private fun paddedIconButtonMetrics(theme: AyanTheme, padding: Dp): IconButtonMetrics {
     return IconButtonMetrics(
         size = 24.dp + padding * 2,
         radius = theme.radius.radiusLarge,
