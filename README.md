@@ -66,9 +66,9 @@ of Filled, Outlined, Text, Loading, and Disabled buttons. The public button enum
 live alongside it in `ButtonTypes.kt`. The sample previews below provide
 the full button matrix and usage examples.
 
-Open `AyanFab.kt` for separate Primary and Secondary previews in Light and Dark.
+Open `Fab.kt` for separate Primary and Secondary previews in Light and Dark.
 Each preview includes icon-only and Extended FABs in Small, Medium, and Large.
-The public API and previews stay in `AyanFab.kt`; `FabContent.kt` owns internal
+The public API and previews stay in `Fab.kt`; `FabContent.kt` owns internal
 content and interaction handling, and `FabSurface.kt` owns surface modifiers,
 focus outlines, shadows, and pressed effects.
 
@@ -343,7 +343,7 @@ design decisions and verification status.
 
 ### Floating action buttons
 
-Use `AyanFab` for an icon-only action and `AyanExtendedFab` for a labeled
+Use `Fab` for an icon-only action and `ExtendedFab` for a labeled
 action with a decorative trailing icon. Both live in
 `ir.ayantech.designsystem.compose.component.fab` and use the active `AyanTheme`.
 The caller supplies the painter, placement, and click callback. Icon-only FAB
@@ -353,17 +353,17 @@ Supply a localized description to expose it. Extended FAB uses its localized
 label as the accessible name; a decorative icon does not need a description.
 
 ```kotlin
-AyanFab(
+Fab(
     icon = addIcon,
     contentDescription = addItemLabel,
     onClick = onAddItem,
 )
-AyanExtendedFab(
+ExtendedFab(
     label = addItemLabel,
     icon = addIcon,
     onClick = onAddItem,
-    tone = AyanFabTone.Secondary,
-    size = AyanFabSize.Large,
+    tone = FabTone.Secondary,
+    size = FabSize.Large,
 )
 ```
 

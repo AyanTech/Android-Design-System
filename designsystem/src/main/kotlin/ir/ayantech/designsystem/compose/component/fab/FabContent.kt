@@ -33,14 +33,14 @@ import ir.ayantech.designsystem.compose.internal.button.ButtonColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
-internal fun AyanFabContent(
+internal fun FabContent(
     modifier: Modifier = Modifier,
     icon: Painter,
     label: String?,
     description: String?,
     onClick: () -> Unit,
-    tone: AyanFabTone,
-    size: AyanFabSize,
+    tone: FabTone,
+    size: FabSize,
     previewState: ButtonState? = null,
 ) {
     val theme = AyanTheme.current
@@ -95,13 +95,13 @@ internal fun AyanFabContent(
     }
 }
 
-private fun AyanFabTone.toButtonTone(): ButtonTone {
+private fun FabTone.toButtonTone(): ButtonTone {
     return when (this) {
-        AyanFabTone.Primary -> {
+        FabTone.Primary -> {
             ButtonTone.Primary
         }
 
-        AyanFabTone.Secondary -> {
+        FabTone.Secondary -> {
             ButtonTone.Secondary
         }
     }

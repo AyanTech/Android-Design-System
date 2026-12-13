@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
-import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
+import ir.ayantech.designsystem.compose.component.fab.FabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 import java.util.Locale
@@ -126,7 +126,7 @@ private fun ButtonGallery(
         mutableStateOf(ButtonGalleryComponent.Text)
     }
     var fabTone by rememberSaveable {
-        mutableStateOf(AyanFabTone.Primary)
+        mutableStateOf(FabTone.Primary)
     }
     var fabState by rememberSaveable {
         mutableStateOf(ButtonSpecimenState.Enabled)
@@ -191,7 +191,7 @@ private fun ButtonGallery(
             }
             if (component == ButtonGalleryComponent.Fab) {
                 ButtonGalleryOptions(
-                    options = AyanFabTone.entries,
+                    options = FabTone.entries,
                     selected = fabTone,
                     label = { option ->
                         stringResource(option.galleryLabel())

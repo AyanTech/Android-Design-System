@@ -566,7 +566,7 @@ device; installation succeeded after starting the existing emulator.
 
 ### FAB file separation · 2026-12-08
 
-Kept public FAB composables and Primary/Secondary previews in `AyanFab.kt`.
+Kept public FAB composables and Primary/Secondary previews in `Fab.kt`.
 Moved internal content, interaction resolution, semantics, and label/icon helpers
 to `FabContent.kt`. Moved `fabContainer` to `FabSurface.kt` alongside the existing
 shadow and pressed rendering, widening only that helper from private to internal.

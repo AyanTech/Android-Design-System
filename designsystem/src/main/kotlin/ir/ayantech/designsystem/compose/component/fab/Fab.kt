@@ -29,15 +29,15 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * [tone] selects the Primary or Secondary roles from the active theme.
  */
 @Composable
-fun AyanFab(
+fun Fab(
     modifier: Modifier = Modifier,
     icon: Painter,
     contentDescription: String? = null,
     onClick: () -> Unit,
-    tone: AyanFabTone = AyanFabTone.Primary,
-    size: AyanFabSize = AyanFabSize.Medium,
+    tone: FabTone = FabTone.Primary,
+    size: FabSize = FabSize.Medium,
 ) {
-    AyanFabContent(
+    FabContent(
         modifier = modifier,
         icon = icon,
         label = null,
@@ -58,15 +58,15 @@ fun AyanFab(
  * or Secondary roles from the active theme. [onClick] runs when the action is activated.
  */
 @Composable
-fun AyanExtendedFab(
+fun ExtendedFab(
     modifier: Modifier = Modifier,
     label: String,
     icon: Painter,
     onClick: () -> Unit,
-    tone: AyanFabTone = AyanFabTone.Primary,
-    size: AyanFabSize = AyanFabSize.Medium,
+    tone: FabTone = FabTone.Primary,
+    size: FabSize = FabSize.Medium,
 ) {
-    AyanFabContent(
+    FabContent(
         modifier = modifier,
         icon = icon,
         label = label,
@@ -84,8 +84,8 @@ fun AyanExtendedFab(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-private fun AyanPrimaryFabPreview() {
-    AyanFabPreview(tone = AyanFabTone.Primary)
+private fun PrimaryFabPreview() {
+    FabPreview(tone = FabTone.Primary)
 }
 
 @Preview(name = "Secondary FAB - Light", showBackground = true)
@@ -95,12 +95,12 @@ private fun AyanPrimaryFabPreview() {
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-private fun AyanSecondaryFabPreview() {
-    AyanFabPreview(tone = AyanFabTone.Secondary)
+private fun SecondaryFabPreview() {
+    FabPreview(tone = FabTone.Secondary)
 }
 
 @Composable
-private fun AyanFabPreview(tone: AyanFabTone) {
+private fun FabPreview(tone: FabTone) {
     val theme = AyanTheme(darkTheme = isSystemInDarkTheme())
     AyanTheme(theme = theme) {
         Column(
@@ -109,20 +109,20 @@ private fun AyanFabPreview(tone: AyanFabTone) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            for (size in AyanFabSize.entries) {
+            for (size in FabSize.entries) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val icon = painterResource(R.drawable.ds_chevron_end)
-                    AyanFab(
+                    Fab(
                         icon = icon,
                         contentDescription = "Continue",
                         onClick = {},
                         tone = tone,
                         size = size,
                     )
-                    AyanExtendedFab(
+                    ExtendedFab(
                         label = "Continue",
                         icon = icon,
                         onClick = {},

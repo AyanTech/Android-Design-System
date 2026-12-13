@@ -10,8 +10,8 @@ from the active theme, including custom action palettes.
 | --- | --- | --- | --- |
 | `Button` | A labeled action, optionally with leading/trailing icons | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
 | `IconButton` | An action represented by an icon | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
-| `AyanFab` | An icon-only floating action | Primary or Secondary; three sizes | Always interactive |
-| `AyanExtendedFab` | A floating action with a label and trailing icon | Primary or Secondary; three sizes | Always interactive |
+| `Fab` | An icon-only floating action | Primary or Secondary; three sizes | Always interactive |
+| `ExtendedFab` | A floating action with a label and trailing icon | Primary or Secondary; three sizes | Always interactive |
 
 Text and Icon Button tones are Primary, Secondary, Error, Warning, and Success.
 `PrimaryButton`, `SecondaryButton`, and `ErrorButton` provide text button presets.

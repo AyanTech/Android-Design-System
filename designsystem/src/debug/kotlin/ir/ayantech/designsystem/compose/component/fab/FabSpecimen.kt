@@ -7,16 +7,16 @@ import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 
 /** Pins a design state for visual comparison in the debug gallery. */
 @Composable
-fun AyanFabSpecimen(
+fun FabSpecimen(
     icon: Painter,
     label: String?,
     contentDescription: String? = null,
     onClick: () -> Unit,
-    tone: AyanFabTone,
-    size: AyanFabSize,
+    tone: FabTone,
+    size: FabSize,
     state: ButtonSpecimenState,
 ) {
-    AyanFabContent(
+    FabContent(
         icon = icon,
         label = label,
         description = contentDescription,
