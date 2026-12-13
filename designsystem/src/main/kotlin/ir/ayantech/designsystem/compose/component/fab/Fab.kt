@@ -37,7 +37,7 @@ fun Fab(
     tone: FabTone = FabTone.Primary,
     size: FabSize = FabSize.Medium,
 ) {
-    FabContent(
+    FabInteractiveContent(
         modifier = modifier,
         icon = icon,
         label = null,
@@ -66,7 +66,7 @@ fun ExtendedFab(
     tone: FabTone = FabTone.Primary,
     size: FabSize = FabSize.Medium,
 ) {
-    FabContent(
+    FabInteractiveContent(
         modifier = modifier,
         icon = icon,
         label = label,

@@ -33,6 +33,44 @@ import ir.ayantech.designsystem.compose.internal.button.ButtonColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
+internal fun FabInteractiveContent(
+    modifier: Modifier = Modifier,
+    icon: Painter,
+    label: String?,
+    description: String?,
+    onClick: () -> Unit,
+    tone: FabTone,
+    size: FabSize,
+) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val buttonTone = tone.toButtonTone()
+    val state = resolveButtonState(
+        ButtonStatus.Ready,
+        buttonTone,
+        pressed,
+        focused,
+        hovered,
+    )
+    FabContent(
+        modifier = modifier,
+        icon = icon,
+        label = label,
+        description = description,
+        onClick = onClick,
+        tone = tone,
+        size = size,
+        state = state,
+        focused = focused,
+        interactionSource = interactionSource,
+    )
+}
+
+@Composable
 internal fun FabContent(
     modifier: Modifier = Modifier,
     icon: Painter,
@@ -41,23 +79,12 @@ internal fun FabContent(
     onClick: () -> Unit,
     tone: FabTone,
     size: FabSize,
-    previewState: ButtonState? = null,
+    state: ButtonState,
+    focused: Boolean,
+    interactionSource: MutableInteractionSource,
 ) {
     val theme = AyanTheme.current
-    val interactionSource = remember {
-        MutableInteractionSource()
-    }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
-    val hovered by interactionSource.collectIsHoveredAsState()
     val buttonTone = tone.toButtonTone()
-    val state = previewState ?: resolveButtonState(
-        ButtonStatus.Ready,
-        buttonTone,
-        pressed,
-        focused,
-        hovered,
-    )
     val appearance = remember(theme, buttonTone, state) {
         resolveFabAppearance(theme, buttonTone, state)
     }
