@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.AlignmentLine
 import androidx.compose.ui.layout.FirstBaseline
@@ -29,7 +29,7 @@ internal fun AnimatedFloatingLabel(
     labelStyle: TextStyle,
     innerTextField: @Composable () -> Unit,
 ) {
-    val labelProgress by animateFloatAsState(
+    val labelProgress = animateFloatAsState(
         targetValue = if (labelFloats) {
             1f
         } else {
@@ -42,18 +42,31 @@ internal fun AnimatedFloatingLabel(
         modifier = modifier,
         size = size,
         labelProgress = {
-            labelProgress
+            labelProgress.value
         },
     ) {
         Box(modifier = Modifier.fillMaxWidth(), propagateMinConstraints = true) {
             innerTextField.invoke()
         }
-        BasicText(
-            text = label,
-            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-            style = labelStyle.copy(lineHeight = (20f - 4f * labelProgress).sp),
+        FloatingLabelText(
+            label = label,
+            labelStyle = labelStyle,
+            labelProgress = labelProgress,
         )
     }
+}
+
+@Composable
+private fun FloatingLabelText(
+    label: String,
+    labelStyle: TextStyle,
+    labelProgress: State<Float>,
+) {
+    BasicText(
+        text = label,
+        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+        style = labelStyle.copy(lineHeight = (20f - 4f * labelProgress.value).sp),
+    )
 }
 
 @Composable
