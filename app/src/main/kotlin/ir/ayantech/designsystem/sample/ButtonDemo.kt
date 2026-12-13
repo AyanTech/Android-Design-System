@@ -20,11 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import ir.ayantech.designsystem.compose.component.button.AyanButton
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.Button
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ErrorButton
 import ir.ayantech.designsystem.compose.component.button.PrimaryButton
 import ir.ayantech.designsystem.compose.component.button.SecondaryButton
@@ -75,7 +75,7 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
             if (onBack != null) {
                 SecondaryButton(
                     label = stringResource(R.string.gallery_back_to_foundations),
-                    style = AyanButtonStyle.Text,
+                    style = ButtonStyle.Text,
                     onClick = onBack,
                 )
             }
@@ -85,7 +85,7 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
             PrimaryButton(
                 label = stringResource(R.string.add_small_tap),
                 onClick = addTap,
-                size = AyanButtonSize.Small,
+                size = ButtonSize.Small,
                 trailingIcon = painterResource(R.drawable.sample_chevron_end),
             )
             PrimaryButton(
@@ -95,7 +95,7 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
             )
             SecondaryButton(
                 label = stringResource(paletteToggleLabel),
-                style = AyanButtonStyle.Filled,
+                style = ButtonStyle.Filled,
                 onClick = {
                     useGasPalette = !useGasPalette
                 },
@@ -106,40 +106,40 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
                     tapCount = 0
                 },
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.gallery_warning),
                 onClick = addTap,
-                tone = AyanButtonTone.Warning,
+                tone = ButtonTone.Warning,
             )
             PrimaryButton(
                 label = stringResource(R.string.loading_example),
                 onClick = addTap,
-                style = AyanButtonStyle.Outlined,
-                size = AyanButtonSize.Large,
-                status = AyanButtonStatus.Loading,
+                style = ButtonStyle.Outlined,
+                size = ButtonSize.Large,
+                status = ButtonStatus.Loading,
                 trailingIcon = painterResource(R.drawable.sample_chevron_end),
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.loading_fallback),
                 onClick = addTap,
-                tone = AyanButtonTone.Warning,
-                size = AyanButtonSize.ExtraLarge,
-                status = AyanButtonStatus.Loading,
+                tone = ButtonTone.Warning,
+                size = ButtonSize.ExtraLarge,
+                status = ButtonStatus.Loading,
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.disabled_example),
                 onClick = addTap,
-                tone = AyanButtonTone.Success,
-                style = AyanButtonStyle.Outlined,
-                status = AyanButtonStatus.Disabled,
+                tone = ButtonTone.Success,
+                style = ButtonStyle.Outlined,
+                status = ButtonStatus.Disabled,
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.long_action),
                 onClick = addTap,
                 modifier = Modifier.fillMaxWidth(),
-                tone = AyanButtonTone.Success,
-                style = AyanButtonStyle.Text,
-                size = AyanButtonSize.DoubleExtraLarge,
+                tone = ButtonTone.Success,
+                style = ButtonStyle.Text,
+                size = ButtonSize.DoubleExtraLarge,
                 trailingIcon = painterResource(R.drawable.sample_chevron_end),
             )
         }

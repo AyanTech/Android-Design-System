@@ -4,14 +4,14 @@
 
 Build and verify a shared Compose theme against the Central Design System in Figma before completing individual components. The theme covers every shared foundation defined by the design, including colors, typography, shapes, spacing, layout, and effects. The theme audit determines which additional families belong in scope. A theme preview in the existing sample app will exercise the foundations directly. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=67-1118) · [Repository guidance](AGENTS.md) · [Team architecture guide](docs/team/Mobile-Team-Architecture.md) · [Custom design systems in Compose](https://developer.android.com/develop/ui/compose/designsystems/custom)
 
-After the theme is accepted, complete the text-labeled `AyanButton` as the first component. Then complete one separately scoped component at a time. Review the order of later components with design and consumers before assigning work. Icon Button and FAB have separate component definitions. Production screen integration, Android Views/XML components, and artifact publishing require their own scope. Start implementation when explicitly requested. Commit or push only when explicitly authorized. [Team Git conventions](docs/team/Ayan-Mobile-team-git-conventions.md) · [Team merge request conventions](docs/team/Ayan-Mobile-team-mr-convention.md)
+After the theme is accepted, complete the text-labeled `Button` as the first component. Then complete one separately scoped component at a time. Review the order of later components with design and consumers before assigning work. Icon Button and FAB have separate component definitions. Production screen integration, Android Views/XML components, and artifact publishing require their own scope. Start implementation when explicitly requested. Commit or push only when explicitly authorized. [Team Git conventions](docs/team/Ayan-Mobile-team-git-conventions.md) · [Team merge request conventions](docs/team/Ayan-Mobile-team-mr-convention.md)
 
 ## Current baseline
 
 - `:designsystem` exposes colors, typography, radius, and spacing through `AyanTheme`. The host supplies Ayan tokens and defaults for plain Material 3 `Text`. Ayan components use their tokens directly for styling. The theme supports Light and Dark, caller overrides, and an app-owned font.
 - The typography scale includes inspected Figma measurements. The sample uses four static IRANSansXFaNum faces. Their equivalence to Figma's IRANSansXVF and the distribution terms for the final Android asset still require confirmation. See the [typography audit](#figma-typography-audit).
 - The current defaults include provisional Dark semantic bindings and initial Android values in some shared roles. Keep those values identifiable as provisional while collecting evidence. Previous builds and emulator checks describe the implementation they tested. They do not close the theme audit.
-- The existing `AyanButton` and sample remain usable for regression checks. The button's variant inventory, inspected tokens, and open decisions are retained as [reference evidence](#button-proposal-baseline). Resume component-specific work after the theme acceptance gate.
+- The existing `Button` and sample remain usable for regression checks. The button's variant inventory, inspected tokens, and open decisions are retained as [reference evidence](#button-proposal-baseline). Resume component-specific work after the theme acceptance gate.
 - Hooki is the first consumer reference. Its Electricity module uses Compose, its catalog specifies API `21` and Compose BOM `2025.05.01`, and `HookDesignSystem` stores its primary color as a resource ID. Keep consumer compatibility visible during API design and verification. [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui)
 
 ## Implementation order
@@ -161,7 +161,7 @@ For future review fixtures, use Dark surface layers `#1C1C1C`, `#292929`, and `#
 
 ### T04 Complete the button against the accepted theme
 
-- [ ] Reconcile the existing `AyanButton` with the accepted theme roles. Confirm every supported Type, Style, Size, and State in Figma using the [historical button inventory](#t01-findings--2026-11-25). Record the exact per-variant references and component-local metrics, including content and stroke colors, icon slots, and progress geometry.
+- [ ] Reconcile the existing `Button` with the accepted theme roles. Confirm every supported Type, Style, Size, and State in Figma using the [historical button inventory](#t01-findings--2026-11-25). Record the exact per-variant references and component-local metrics, including content and stroke colors, icon slots, and progress geometry.
 - [ ] Compare representative Android variants in Light and Dark, then close gaps across the full matrix. Verify activation and disabled/loading fallback, focus and press precedence, icons and spinner placement, wrapping, RTL/LTR, scaling, and touch targets of at least `48 × 48 dp`. Use the existing implementation and previous checks as the starting point. [Compose interactions](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions) · [Compose accessibility defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
 
 ### T05 Accept the button and continue component by component
@@ -180,10 +180,10 @@ For future review fixtures, use Dark surface layers `#1C1C1C`, `#292929`, and `#
 
 | Figma property | Proposed Compose contract | Options |
 | --- | --- | --- |
-| `Type` | `AyanButtonStyle` | `Fill` → `Filled`, `Outline` → `Outlined`, `Text` → `Text` |
-| `Style` | `AyanButtonTone` | `Primary`, `Secondary`, `Error`, `Warning`, `Success` |
-| `Size` | `AyanButtonSize` | `Small`, `Medium`, `Large`, `X-Large`, `2X-Large` |
-| `State` | `AyanButtonStatus` and internal interaction state | Caller inputs `Ready`, `Disabled`, and `Loading`. Internal states include `Pressed`, `Focused`, and `Hovered`. |
+| `Type` | `ButtonStyle` | `Fill` → `Filled`, `Outline` → `Outlined`, `Text` → `Text` |
+| `Style` | `ButtonTone` | `Primary`, `Secondary`, `Error`, `Warning`, `Success` |
+| `Size` | `ButtonSize` | `Small`, `Medium`, `Large`, `X-Large`, `2X-Large` |
+| `State` | `ButtonStatus` and internal interaction state | Caller inputs `Ready`, `Disabled`, and `Loading`. Internal states include `Pressed`, `Focused`, and `Hovered`. |
 | Content | `label`, `leadingIcon`, `trailingIcon` | Localized text and independently optional icons at logical start and end |
 
 ### T01 findings · 2026-11-25
@@ -332,7 +332,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 ### Shared custom theme implementation
 
 - The shared API now exposes immutable colors, typography, shapes, spacing, and elevation through `AyanTheme`. All five semantic action palettes and background/surface, text, outline, and disabled roles are customizable for each mode.
-- `AyanButton` consumes the shared button text styles and corner shapes. The sample screen consumes the theme background, content colors, headings, body styles, and spacing. Its app-owned font family includes the four supplied IRANSansXFaNum weights.
+- `Button` consumes the shared button text styles and corner shapes. The sample screen consumes the theme background, content colors, headings, body styles, and spacing. Its app-owned font family includes the four supplied IRANSansXFaNum weights.
 - The host provides a matching Material theme. Nested providers restore parent values. Explicit legacy Primary/surface arguments override the corresponding values in an explicit color set, and an explicit typography overrides the fontFamily argument.
 - General typography, extra corner sizes, elevation, screen spacing, and surface roles have initial Android values. Exact Figma definitions remain open in T01. The audited button sizes and the temporarily accepted font continue to serve as the first component validation.
 
@@ -372,7 +372,7 @@ The app and previews select the mode, brand colors, and font when building the m
 the numbered Figma styles directly using Kotlin property names. For example, Figma's
 `Text 9_Medium` becomes `text9Medium`. The Material adapter assigns those properties to
 its semantic roles. Material `labelLarge` uses `text10Bold` and `labelSmall` uses
-`text8Medium`. AyanButton uses `text11Bold` for Small and `text10Bold` for the other
+`text8Medium`. Button uses `text11Bold` for Small and `text10Bold` for the other
 sizes by default. A caller can supply a resolved Figma text style via `labelTextStyle`.
 
 Debug assembly and lint passed in both modules, with existing lint warnings. All 85 library
@@ -412,7 +412,7 @@ The sample arrow uses a 7.4 by 12 viewport path in a 24 by 24 slot.
 
 ### Implementation and acceptance
 
-- Keep `AyanIconButton` and its metrics in `component/iconbutton`; reuse the
+- Keep `IconButton` and its metrics in `component/iconbutton`; reuse the
   existing public button enums and internal appearance/state resolution without
   changing text button rendering or introducing new dependencies.
 - `contentDescription` defaults to null, which hides Icon Button from accessibility

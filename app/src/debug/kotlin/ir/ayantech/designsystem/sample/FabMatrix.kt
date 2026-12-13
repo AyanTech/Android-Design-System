@@ -17,7 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 import ir.ayantech.designsystem.compose.component.fab.AyanFabSize
 import ir.ayantech.designsystem.compose.component.fab.AyanFabSpecimen
 import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
@@ -25,16 +25,16 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
 
 internal val fabGalleryStates = listOf(
-    AyanButtonSpecimenState.Enabled,
-    AyanButtonSpecimenState.Hovered,
-    AyanButtonSpecimenState.Focused,
-    AyanButtonSpecimenState.Pressed,
+    ButtonSpecimenState.Enabled,
+    ButtonSpecimenState.Hovered,
+    ButtonSpecimenState.Focused,
+    ButtonSpecimenState.Pressed,
 )
 
 @Composable
 internal fun FabMatrix(
     tone: AyanFabTone,
-    state: AyanButtonSpecimenState,
+    state: ButtonSpecimenState,
     onClick: () -> Unit,
 ) {
     val label = stringResource(R.string.fab_gallery_label)

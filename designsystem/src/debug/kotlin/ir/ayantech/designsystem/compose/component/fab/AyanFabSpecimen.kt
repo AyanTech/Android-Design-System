@@ -3,7 +3,7 @@ package ir.ayantech.designsystem.compose.component.fab
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 
 /** Pins a design state for visual comparison in the debug gallery. */
 @Composable
@@ -14,7 +14,7 @@ fun AyanFabSpecimen(
     onClick: () -> Unit,
     tone: AyanFabTone,
     size: AyanFabSize,
-    state: AyanButtonSpecimenState,
+    state: ButtonSpecimenState,
 ) {
     AyanFabContent(
         icon = icon,

@@ -2,7 +2,7 @@ package ir.ayantech.designsystem.compose.component.iconbutton
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 internal class IconButtonMetrics(
@@ -13,8 +13,8 @@ internal class IconButtonMetrics(
     val spinnerStroke: Dp,
 )
 
-internal fun iconButtonMetrics(theme: AyanTheme, size: AyanButtonSize): IconButtonMetrics {
-    if (size == AyanButtonSize.Small) {
+internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMetrics {
+    if (size == ButtonSize.Small) {
         return IconButtonMetrics(
             size = 24.dp,
             radius = theme.radius.radiusMedium,
@@ -25,23 +25,23 @@ internal fun iconButtonMetrics(theme: AyanTheme, size: AyanButtonSize): IconButt
     }
 
     val padding = when (size) {
-        AyanButtonSize.Small -> {
+        ButtonSize.Small -> {
             theme.spacing.spaceNone
         }
 
-        AyanButtonSize.Medium -> {
+        ButtonSize.Medium -> {
             theme.spacing.spaceSmall
         }
 
-        AyanButtonSize.Large -> {
+        ButtonSize.Large -> {
             theme.spacing.spaceMedium
         }
 
-        AyanButtonSize.ExtraLarge -> {
+        ButtonSize.ExtraLarge -> {
             theme.spacing.spaceLarge
         }
 
-        AyanButtonSize.DoubleExtraLarge -> {
+        ButtonSize.DoubleExtraLarge -> {
             theme.spacing.spaceXLarge
         }
     }

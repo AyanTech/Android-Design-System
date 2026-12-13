@@ -25,8 +25,8 @@ import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.component.button.resolveButtonState
 import ir.ayantech.designsystem.compose.internal.button.ButtonColors
@@ -52,7 +52,7 @@ internal fun AyanFabContent(
     val hovered by interactionSource.collectIsHoveredAsState()
     val buttonTone = tone.toButtonTone()
     val state = previewState ?: resolveButtonState(
-        AyanButtonStatus.Ready,
+        ButtonStatus.Ready,
         buttonTone,
         pressed,
         focused,
@@ -95,14 +95,14 @@ internal fun AyanFabContent(
     }
 }
 
-private fun AyanFabTone.toButtonTone(): AyanButtonTone {
+private fun AyanFabTone.toButtonTone(): ButtonTone {
     return when (this) {
         AyanFabTone.Primary -> {
-            AyanButtonTone.Primary
+            ButtonTone.Primary
         }
 
         AyanFabTone.Secondary -> {
-            AyanButtonTone.Secondary
+            ButtonTone.Secondary
         }
     }
 }

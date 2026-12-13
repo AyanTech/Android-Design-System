@@ -45,7 +45,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  *
  * [label] is localized by the caller and stays on one line, with ellipsis when width is limited.
  * [leadingIcon] and [trailingIcon] are decorative and placed at logical start and end. Use an auto-mirrored painter for directional
- * artwork. With [AyanButtonStatus.Loading], Primary shows a spinner in place of the leading
+ * artwork. With [ButtonStatus.Loading], Primary shows a spinner in place of the leading
  * icon and retains the trailing icon. Other tones use their disabled appearance. [onClick]
  * runs only when [status] is Ready.
  *
@@ -54,14 +54,14 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * its content and focus border.
  */
 @Composable
-fun AyanButton(
+fun Button(
     modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    style: AyanButtonStyle = AyanButtonStyle.Filled,
-    tone: AyanButtonTone = AyanButtonTone.Primary,
-    size: AyanButtonSize = AyanButtonSize.Medium,
-    status: AyanButtonStatus = AyanButtonStatus.Ready,
+    style: ButtonStyle = ButtonStyle.Filled,
+    tone: ButtonTone = ButtonTone.Primary,
+    size: ButtonSize = ButtonSize.Medium,
+    status: ButtonStatus = ButtonStatus.Ready,
     leadingIcon: Painter? = null,
     trailingIcon: Painter? = null,
 ) {
@@ -72,7 +72,7 @@ fun AyanButton(
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val state = resolveButtonState(status, tone, pressed, focused, hovered)
-    AyanButtonContent(
+    ButtonContent(
         label = label,
         onClick = onClick,
         modifier = modifier,
@@ -88,14 +88,14 @@ fun AyanButton(
 }
 
 @Composable
-internal fun AyanButtonContent(
+internal fun ButtonContent(
     modifier: Modifier = Modifier,
     label: String,
     onClick: () -> Unit,
-    style: AyanButtonStyle,
-    tone: AyanButtonTone,
-    size: AyanButtonSize,
-    status: AyanButtonStatus,
+    style: ButtonStyle,
+    tone: ButtonTone,
+    size: ButtonSize,
+    status: ButtonStatus,
     state: ButtonState,
     interactionSource: MutableInteractionSource,
     leadingIcon: Painter?,
@@ -133,7 +133,7 @@ internal fun AyanButtonContent(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                enabled = status == AyanButtonStatus.Ready,
+                enabled = status == ButtonStatus.Ready,
                 role = Role.Button,
                 onClick = onClick,
             )
@@ -188,7 +188,7 @@ internal fun AyanButtonContent(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-private fun AyanButtonPreview() {
+private fun ButtonPreview() {
     val theme = AyanTheme(darkTheme = isSystemInDarkTheme())
     AyanTheme(theme = theme) {
         Column(
@@ -197,31 +197,31 @@ private fun AyanButtonPreview() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            AyanButton(
+            Button(
                 label = "Continue",
                 onClick = {},
             )
-            AyanButton(
+            Button(
                 label = "Secondary action",
                 onClick = {},
-                style = AyanButtonStyle.Outlined,
-                tone = AyanButtonTone.Secondary,
+                style = ButtonStyle.Outlined,
+                tone = ButtonTone.Secondary,
             )
-            AyanButton(
+            Button(
                 label = "Cancel",
                 onClick = {},
-                style = AyanButtonStyle.Text,
-                size = AyanButtonSize.Small,
+                style = ButtonStyle.Text,
+                size = ButtonSize.Small,
             )
-            AyanButton(
+            Button(
                 label = "Continue",
                 onClick = {},
-                status = AyanButtonStatus.Loading,
+                status = ButtonStatus.Loading,
             )
-            AyanButton(
+            Button(
                 label = "Continue",
                 onClick = {},
-                status = AyanButtonStatus.Disabled,
+                status = ButtonStatus.Disabled,
             )
         }
     }

@@ -38,8 +38,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.AyanTypography
@@ -117,10 +117,10 @@ private fun ButtonGallery(
     onLanguageChanged: (Boolean) -> Unit,
 ) {
     var tone by rememberSaveable {
-        mutableStateOf(AyanButtonTone.Primary)
+        mutableStateOf(ButtonTone.Primary)
     }
     var state by rememberSaveable {
-        mutableStateOf(AyanButtonSpecimenState.Enabled)
+        mutableStateOf(ButtonSpecimenState.Enabled)
     }
     var component by rememberSaveable {
         mutableStateOf(ButtonGalleryComponent.Text)
@@ -129,7 +129,7 @@ private fun ButtonGallery(
         mutableStateOf(AyanFabTone.Primary)
     }
     var fabState by rememberSaveable {
-        mutableStateOf(AyanButtonSpecimenState.Enabled)
+        mutableStateOf(ButtonSpecimenState.Enabled)
     }
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)
@@ -213,7 +213,7 @@ private fun ButtonGallery(
                 FabMatrix(tone = fabTone, state = fabState, onClick = onClick)
             } else {
                 ButtonGalleryOptions(
-                    options = AyanButtonTone.entries,
+                    options = ButtonTone.entries,
                     selected = tone,
                     label = { option ->
                         stringResource(option.galleryLabel())
@@ -223,7 +223,7 @@ private fun ButtonGallery(
                     },
                 )
                 ButtonGalleryOptions(
-                    options = AyanButtonSpecimenState.entries,
+                    options = ButtonSpecimenState.entries,
                     selected = state,
                     label = { option ->
                         stringResource(option.galleryLabel())

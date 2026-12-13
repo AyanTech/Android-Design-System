@@ -15,35 +15,35 @@ import org.junit.Test
 class ButtonAppearanceTest {
     @Test
     fun `press takes precedence over focus and hover when ready`() {
-        val state = resolveButtonState(AyanButtonStatus.Ready, AyanButtonTone.Primary, true, true, true)
+        val state = resolveButtonState(ButtonStatus.Ready, ButtonTone.Primary, true, true, true)
 
         assertEquals(ButtonState.Pressed, state)
     }
 
     @Test
     fun `focus takes precedence over hover when ready`() {
-        val state = resolveButtonState(AyanButtonStatus.Ready, AyanButtonTone.Primary, false, true, true)
+        val state = resolveButtonState(ButtonStatus.Ready, ButtonTone.Primary, false, true, true)
 
         assertEquals(ButtonState.Focused, state)
     }
 
     @Test
     fun `disabled status takes precedence over active interactions`() {
-        val state = resolveButtonState(AyanButtonStatus.Disabled, AyanButtonTone.Primary, true, true, true)
+        val state = resolveButtonState(ButtonStatus.Disabled, ButtonTone.Primary, true, true, true)
 
         assertEquals(ButtonState.Disabled, state)
     }
 
     @Test
     fun `primary loading takes precedence over active interactions`() {
-        val state = resolveButtonState(AyanButtonStatus.Loading, AyanButtonTone.Primary, true, true, true)
+        val state = resolveButtonState(ButtonStatus.Loading, ButtonTone.Primary, true, true, true)
 
         assertEquals(ButtonState.Loading, state)
     }
 
     @Test
     fun `non-primary loading uses the disabled visual state`() {
-        val state = resolveButtonState(AyanButtonStatus.Loading, AyanButtonTone.Error, true, true, true)
+        val state = resolveButtonState(ButtonStatus.Loading, ButtonTone.Error, true, true, true)
 
         assertEquals(ButtonState.Disabled, state)
     }
@@ -51,10 +51,10 @@ class ButtonAppearanceTest {
     @Test
     fun `focused press uses the Figma pressed outline`() {
         val theme = AyanTheme()
-        val state = resolveButtonState(AyanButtonStatus.Ready, AyanButtonTone.Primary, true, true, false)
+        val state = resolveButtonState(ButtonStatus.Ready, ButtonTone.Primary, true, true, false)
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Outlined, AyanButtonTone.Primary, AyanButtonSize.DoubleExtraLarge,
+            theme, ButtonStyle.Outlined, ButtonTone.Primary, ButtonSize.DoubleExtraLarge,
             state,
         )
 
@@ -67,7 +67,7 @@ class ButtonAppearanceTest {
         val theme = AyanTheme()
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Primary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Primary, ButtonSize.Medium,
             ButtonState.Enabled,
         )
 
@@ -80,7 +80,7 @@ class ButtonAppearanceTest {
         val theme = AyanTheme()
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Primary, AyanButtonSize.DoubleExtraLarge,
+            theme, ButtonStyle.Filled, ButtonTone.Primary, ButtonSize.DoubleExtraLarge,
             ButtonState.Focused,
         )
 
@@ -93,7 +93,7 @@ class ButtonAppearanceTest {
         val theme = AyanTheme()
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Outlined, AyanButtonTone.Primary, AyanButtonSize.DoubleExtraLarge,
+            theme, ButtonStyle.Outlined, ButtonTone.Primary, ButtonSize.DoubleExtraLarge,
             ButtonState.Focused,
         )
 
@@ -105,7 +105,7 @@ class ButtonAppearanceTest {
         val theme = AyanTheme()
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Text, AyanButtonTone.Primary, AyanButtonSize.DoubleExtraLarge,
+            theme, ButtonStyle.Text, ButtonTone.Primary, ButtonSize.DoubleExtraLarge,
             ButtonState.Focused,
         )
 
@@ -133,7 +133,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Secondary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Secondary, ButtonSize.Medium,
             ButtonState.Focused,
         )
 
@@ -161,7 +161,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Warning, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Warning, ButtonSize.Medium,
             ButtonState.Enabled,
         )
 
@@ -180,7 +180,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Secondary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Secondary, ButtonSize.Medium,
             ButtonState.Enabled,
         )
 
@@ -198,7 +198,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Secondary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Secondary, ButtonSize.Medium,
             ButtonState.Enabled,
         )
 
@@ -225,7 +225,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Primary, AyanButtonSize.Small,
+            theme, ButtonStyle.Filled, ButtonTone.Primary, ButtonSize.Small,
             ButtonState.Loading,
         )
 
@@ -255,7 +255,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Outlined, AyanButtonTone.Primary, AyanButtonSize.Small,
+            theme, ButtonStyle.Outlined, ButtonTone.Primary, ButtonSize.Small,
             ButtonState.Pressed,
         )
 
@@ -271,7 +271,7 @@ class ButtonAppearanceTest {
         val theme = AyanTheme()
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Text, AyanButtonTone.Primary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Text, ButtonTone.Primary, ButtonSize.Medium,
             ButtonState.Loading,
         )
 
@@ -291,7 +291,7 @@ class ButtonAppearanceTest {
         )
 
         val appearance = resolveButtonAppearance(
-            theme, AyanButtonStyle.Filled, AyanButtonTone.Primary, AyanButtonSize.Medium,
+            theme, ButtonStyle.Filled, ButtonTone.Primary, ButtonSize.Medium,
             ButtonState.Disabled,
         )
 

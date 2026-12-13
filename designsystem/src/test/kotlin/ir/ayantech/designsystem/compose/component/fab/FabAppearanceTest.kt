@@ -1,7 +1,7 @@
 package ir.ayantech.designsystem.compose.component.fab
 
 import androidx.compose.ui.graphics.Color
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.theme.AyanActionColors
 import ir.ayantech.designsystem.compose.theme.AyanActionPalette
@@ -16,7 +16,7 @@ class FabAppearanceTest {
     fun pressedPrimaryUsesHoverFillAndIconColors() {
         val theme = AyanTheme()
 
-        val appearance = resolveFabAppearance(theme, AyanButtonTone.Primary, ButtonState.Pressed)
+        val appearance = resolveFabAppearance(theme, ButtonTone.Primary, ButtonState.Pressed)
 
         assertEquals(Color(0xFF358C4A), appearance.container)
         assertEquals(Color.White, appearance.icon)
@@ -26,7 +26,7 @@ class FabAppearanceTest {
     fun focusedPrimaryKeepsItsOwnFill() {
         val theme = AyanTheme()
 
-        val appearance = resolveFabAppearance(theme, AyanButtonTone.Primary, ButtonState.Focused)
+        val appearance = resolveFabAppearance(theme, ButtonTone.Primary, ButtonState.Focused)
 
         assertEquals(Color(0xFF15421F), appearance.container)
     }
@@ -50,7 +50,7 @@ class FabAppearanceTest {
             ),
         )
 
-        val appearance = resolveFabAppearance(theme, AyanButtonTone.Secondary, ButtonState.Pressed)
+        val appearance = resolveFabAppearance(theme, ButtonTone.Secondary, ButtonState.Pressed)
 
         assertEquals(Color.Blue, appearance.container)
         assertEquals(Color.Yellow, appearance.label)

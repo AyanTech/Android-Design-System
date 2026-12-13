@@ -1,8 +1,8 @@
 package ir.ayantech.designsystem.compose.internal.button
 
 import androidx.compose.ui.graphics.Color
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.theme.AyanActionColors
 import ir.ayantech.designsystem.compose.theme.AyanActionPalette
@@ -19,8 +19,8 @@ internal class ButtonColors(
 
 internal fun resolveButtonColors(
     theme: AyanTheme,
-    style: AyanButtonStyle,
-    tone: AyanButtonTone,
+    style: ButtonStyle,
+    tone: ButtonTone,
     state: ButtonState,
 ): ButtonColors {
     val colors = theme.colors
@@ -37,37 +37,37 @@ internal fun resolveButtonColors(
     } else {
         brandAction?.container
     }
-    val borderColor = if (style == AyanButtonStyle.Filled) {
+    val borderColor = if (style == ButtonStyle.Filled) {
         colors.border.white
     } else {
         brandForeground ?: stateColors.border
     }
-    return if (style == AyanButtonStyle.Filled) {
+    return if (style == ButtonStyle.Filled) {
         filledColors(colors, stateColors, brandAction, borderColor)
     } else {
         unfilledColors(palette, stateColors, brand, brandForeground, state, borderColor)
     }
 }
 
-private fun resolveActionPalette(theme: AyanTheme, tone: AyanButtonTone): AyanActionPalette? {
+private fun resolveActionPalette(theme: AyanTheme, tone: ButtonTone): AyanActionPalette? {
     return when (tone) {
-        AyanButtonTone.Primary -> {
+        ButtonTone.Primary -> {
             theme.resolvedPrimaryActionPalette
         }
 
-        AyanButtonTone.Secondary -> {
+        ButtonTone.Secondary -> {
             theme.resolvedSecondaryActionPalette
         }
 
-        AyanButtonTone.Error -> {
+        ButtonTone.Error -> {
             theme.resolvedErrorActionPalette
         }
 
-        AyanButtonTone.Warning -> {
+        ButtonTone.Warning -> {
             theme.resolvedWarningActionPalette
         }
 
-        AyanButtonTone.Success -> {
+        ButtonTone.Success -> {
             theme.resolvedSuccessActionPalette
         }
     }
@@ -150,9 +150,9 @@ private fun unfilledColors(
     )
 }
 
-private fun disabledColors(colors: AyanColors, style: AyanButtonStyle): ButtonColors {
+private fun disabledColors(colors: AyanColors, style: ButtonStyle): ButtonColors {
     return when (style) {
-        AyanButtonStyle.Filled -> {
+        ButtonStyle.Filled -> {
             ButtonColors(
                 container = colors.action.disabled,
                 label = colors.text.onDisabled,
@@ -162,7 +162,7 @@ private fun disabledColors(colors: AyanColors, style: AyanButtonStyle): ButtonCo
             )
         }
 
-        AyanButtonStyle.Outlined -> {
+        ButtonStyle.Outlined -> {
             ButtonColors(
                 container = Color.Transparent,
                 label = colors.text.disabled,
@@ -172,7 +172,7 @@ private fun disabledColors(colors: AyanColors, style: AyanButtonStyle): ButtonCo
             )
         }
 
-        AyanButtonStyle.Text -> {
+        ButtonStyle.Text -> {
             ButtonColors(
                 container = Color.Transparent,
                 label = colors.text.disabled,
@@ -197,9 +197,9 @@ private class ButtonPalette(
     val pressedSubtle: Color,
 )
 
-private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalette {
+private fun buttonPalette(colors: AyanColors, tone: ButtonTone): ButtonPalette {
     return when (tone) {
-        AyanButtonTone.Primary -> {
+        ButtonTone.Primary -> {
             ButtonPalette(
                 enabled = ButtonStateColors(
                     action = colors.action.primary,
@@ -223,7 +223,7 @@ private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalet
             )
         }
 
-        AyanButtonTone.Secondary -> {
+        ButtonTone.Secondary -> {
             ButtonPalette(
                 enabled = ButtonStateColors(
                     action = colors.action.secondary,
@@ -247,7 +247,7 @@ private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalet
             )
         }
 
-        AyanButtonTone.Error -> {
+        ButtonTone.Error -> {
             ButtonPalette(
                 enabled = ButtonStateColors(
                     action = colors.action.error,
@@ -271,7 +271,7 @@ private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalet
             )
         }
 
-        AyanButtonTone.Warning -> {
+        ButtonTone.Warning -> {
             ButtonPalette(
                 enabled = ButtonStateColors(
                     action = colors.action.warning,
@@ -295,7 +295,7 @@ private fun buttonPalette(colors: AyanColors, tone: AyanButtonTone): ButtonPalet
             )
         }
 
-        AyanButtonTone.Success -> {
+        ButtonTone.Success -> {
             ButtonPalette(
                 enabled = ButtonStateColors(
                     action = colors.action.success,

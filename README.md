@@ -61,9 +61,9 @@ Functions that accept a `modifier` declare `modifier: Modifier = Modifier` first
 Use named arguments for labels and other content parameters. Consumers using
 the previous positional argument order must update their calls when upgrading.
 
-Open `AyanButton.kt` in Split or Design mode for local Light and Dark previews
+Open `Button.kt` in Split or Design mode for local Light and Dark previews
 of Filled, Outlined, Text, Loading, and Disabled buttons. The public button enums
-live alongside it in `AyanButtonTypes.kt`. The sample previews below provide
+live alongside it in `ButtonTypes.kt`. The sample previews below provide
 the full button matrix and usage examples.
 
 Open `AyanFab.kt` for separate Primary and Secondary previews in Light and Dark.
@@ -249,7 +249,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
 import ir.ayantech.designsystem.compose.component.button.PrimaryButton
 import ir.ayantech.designsystem.compose.component.button.SecondaryButton
 
@@ -264,15 +264,15 @@ fun CheckoutButtons(
 ) {
     val status = when {
         isSubmitting -> {
-            AyanButtonStatus.Loading
+            ButtonStatus.Loading
         }
 
         !canContinue -> {
-            AyanButtonStatus.Disabled
+            ButtonStatus.Disabled
         }
 
         else -> {
-            AyanButtonStatus.Ready
+            ButtonStatus.Ready
         }
     }
 
@@ -289,26 +289,26 @@ fun CheckoutButtons(
 ```
 
 Use `ErrorButton(label = removeLabel, onClick = onRemove)` for a destructive
-action. Use `AyanButton` to choose the style and tone independently. Both are
+action. Use `Button` to choose the style and tone independently. Both are
 in `ir.ayantech.designsystem.compose.component.button`.
 
 ```kotlin
-import ir.ayantech.designsystem.compose.component.button.AyanButton
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.Button
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 
-AyanButton(
+Button(
     label = retryLabel,
     onClick = onRetry,
-    style = AyanButtonStyle.Text,
-    tone = AyanButtonTone.Warning,
-    size = AyanButtonSize.Large,
+    style = ButtonStyle.Text,
+    tone = ButtonTone.Warning,
+    size = ButtonSize.Large,
     trailingIcon = retryIcon,
 )
 ```
 
-| `AyanButton` parameter | Options |
+| `Button` parameter | Options |
 | --- | --- |
 | `label` | Required localized button text |
 | `onClick` | Required callback for activation |
@@ -536,18 +536,18 @@ audit in that document records design findings and remaining verification gaps.
 
 ## Icon buttons
 
-`AyanIconButton` lives in `compose.component.iconbutton`. It reuses `AyanButtonStyle`,
-`AyanButtonTone`, `AyanButtonSize`, and `AyanButtonStatus` so the action vocabulary
+`IconButton` lives in `compose.component.iconbutton`. It reuses `ButtonStyle`,
+`ButtonTone`, `ButtonSize`, and `ButtonStatus` so the action vocabulary
 and app-provided action palettes stay consistent with text buttons.
 
 ```kotlin
-AyanIconButton(
+IconButton(
     icon = painterResource(R.drawable.ic_continue),
     contentDescription = stringResource(R.string.continue_action),
     onClick = onContinue,
-    style = AyanButtonStyle.Outlined,
-    tone = AyanButtonTone.Primary,
-    size = AyanButtonSize.DoubleExtraLarge,
+    style = ButtonStyle.Outlined,
+    tone = ButtonTone.Primary,
+    size = ButtonSize.DoubleExtraLarge,
 )
 ```
 
@@ -567,7 +567,7 @@ AyanIconButton(
   and spinner do not create separate accessibility announcements. Supply an
   auto-mirrored painter when the artwork should follow RTL.
 
-Open `AyanIconButton.kt` for local Light and Dark previews. In the Debug app's
+Open `IconButton.kt` for local Light and Dark previews. In the Debug app's
 **Button gallery**, select **Icon buttons** to use the existing theme, language,
 tone, and six-state controls. Each style groups its five sizes vertically.
 `IconButtonMatrix.kt` also provides Light and Dark Persian RTL previews of the
@@ -580,4 +580,4 @@ library's Debug source set and are absent from Release.
 `ir.ayantech.designsystem.R.drawable.ds_chevron_end` are shared 24 dp vector
 resources available in both Debug and Release. Both automatically mirror in RTL.
 Consumers can load it with `painterResource` and supply the appropriate localized
-action description to `AyanIconButton`.
+action description to `IconButton`.

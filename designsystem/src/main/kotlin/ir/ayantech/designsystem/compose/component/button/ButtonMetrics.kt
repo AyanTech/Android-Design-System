@@ -17,10 +17,10 @@ internal class ButtonMetrics(
     val spinnerStroke: Dp,
 )
 
-internal fun buttonMetrics(theme: AyanTheme, size: AyanButtonSize): ButtonMetrics {
+internal fun buttonMetrics(theme: AyanTheme, size: ButtonSize): ButtonMetrics {
     val spacing = theme.spacing
     val verticalPadding = when (size) {
-        AyanButtonSize.Small -> {
+        ButtonSize.Small -> {
             return ButtonMetrics(
                 height = 24.dp,
                 radius = theme.radius.radiusMedium,
@@ -34,19 +34,19 @@ internal fun buttonMetrics(theme: AyanTheme, size: AyanButtonSize): ButtonMetric
             )
         }
 
-        AyanButtonSize.Medium -> {
+        ButtonSize.Medium -> {
             spacing.spaceSmall
         }
 
-        AyanButtonSize.Large -> {
+        ButtonSize.Large -> {
             spacing.spaceMedium
         }
 
-        AyanButtonSize.ExtraLarge -> {
+        ButtonSize.ExtraLarge -> {
             spacing.spaceLarge
         }
 
-        AyanButtonSize.DoubleExtraLarge -> {
+        ButtonSize.DoubleExtraLarge -> {
             spacing.spaceXLarge
         }
     }

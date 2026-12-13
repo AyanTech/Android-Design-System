@@ -1,46 +1,54 @@
-package ir.ayantech.designsystem.compose.component.iconbutton
+package ir.ayantech.designsystem.compose.component.button
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
 
-/** Holds a visual interaction state for the debug gallery; Enabled uses real interactions. */
+enum class ButtonSpecimenState(
+    internal val status: ButtonStatus,
+    internal val appearance: ButtonState?,
+) {
+    Enabled(ButtonStatus.Ready, null),
+    Hovered(ButtonStatus.Ready, ButtonState.Hovered),
+    Focused(ButtonStatus.Ready, ButtonState.Focused),
+    Pressed(ButtonStatus.Ready, ButtonState.Pressed),
+    Disabled(ButtonStatus.Disabled, null),
+    Loading(ButtonStatus.Loading, null),
+}
+
 @Composable
-fun AyanIconButtonSpecimen(
+fun ButtonSpecimen(
     modifier: Modifier = Modifier,
-    icon: Painter,
-    contentDescription: String? = null,
+    label: String,
     onClick: () -> Unit,
-    style: AyanButtonStyle,
-    tone: AyanButtonTone,
-    size: AyanButtonSize,
-    state: AyanButtonSpecimenState,
+    style: ButtonStyle,
+    tone: ButtonTone,
+    size: ButtonSize,
+    state: ButtonSpecimenState,
+    leadingIcon: Painter? = null,
+    trailingIcon: Painter? = null,
 ) {
     val appearance = state.appearance
     if (appearance == null) {
-        AyanIconButton(
-            icon = icon,
-            contentDescription = contentDescription,
+        Button(
+            label = label,
             onClick = onClick,
             modifier = modifier,
             style = style,
             tone = tone,
             size = size,
             status = state.status,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
         )
     } else {
         val interactionSource = remember {
             MutableInteractionSource()
         }
-        AyanIconButtonContent(
-            icon = icon,
-            description = contentDescription,
+        ButtonContent(
+            label = label,
             onClick = onClick,
             modifier = modifier,
             style = style,
@@ -48,8 +56,9 @@ fun AyanIconButtonSpecimen(
             size = size,
             status = state.status,
             state = appearance,
-            focused = state == AyanButtonSpecimenState.Focused,
             interactionSource = interactionSource,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
         )
     }
 }

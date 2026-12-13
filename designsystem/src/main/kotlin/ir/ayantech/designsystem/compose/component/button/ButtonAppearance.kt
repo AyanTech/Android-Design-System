@@ -24,18 +24,18 @@ internal class ButtonAppearance(
 )
 
 internal fun resolveButtonState(
-    status: AyanButtonStatus,
-    tone: AyanButtonTone,
+    status: ButtonStatus,
+    tone: ButtonTone,
     pressed: Boolean,
     focused: Boolean,
     hovered: Boolean,
 ): ButtonState {
     return when {
-        status == AyanButtonStatus.Loading && tone == AyanButtonTone.Primary -> {
+        status == ButtonStatus.Loading && tone == ButtonTone.Primary -> {
             ButtonState.Loading
         }
 
-        status != AyanButtonStatus.Ready -> {
+        status != ButtonStatus.Ready -> {
             ButtonState.Disabled
         }
 
@@ -59,9 +59,9 @@ internal fun resolveButtonState(
 
 internal fun resolveButtonAppearance(
     theme: AyanTheme,
-    style: AyanButtonStyle,
-    tone: AyanButtonTone,
-    size: AyanButtonSize,
+    style: ButtonStyle,
+    tone: ButtonTone,
+    size: ButtonSize,
     state: ButtonState,
 ): ButtonAppearance {
     val colors = resolveButtonColors(theme, style, tone, state)
@@ -76,8 +76,8 @@ internal fun resolveButtonAppearance(
 }
 
 private fun resolveButtonBorder(
-    style: AyanButtonStyle,
-    size: AyanButtonSize,
+    style: ButtonStyle,
+    size: ButtonSize,
     state: ButtonState,
     color: Color?,
 ): BorderStroke? {
@@ -89,16 +89,16 @@ private fun resolveButtonBorder(
     }
 
     val pressedOrLoading = state == ButtonState.Pressed || state == ButtonState.Loading
-    val thickBorderWidth = if (size == AyanButtonSize.Small) {
+    val thickBorderWidth = if (size == ButtonSize.Small) {
         1.dp
     } else {
         2.dp
     }
     return when (style) {
-        AyanButtonStyle.Filled if pressedOrLoading -> {
+        ButtonStyle.Filled if pressedOrLoading -> {
             BorderStroke(thickBorderWidth, color)
         }
-        AyanButtonStyle.Outlined -> {
+        ButtonStyle.Outlined -> {
             val width = when {
                 state == ButtonState.Focused -> {
                     2.dp
