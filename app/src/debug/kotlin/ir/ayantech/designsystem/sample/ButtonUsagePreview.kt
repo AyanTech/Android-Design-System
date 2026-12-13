@@ -31,7 +31,7 @@ import ir.ayantech.designsystem.compose.component.button.ErrorButton
 import ir.ayantech.designsystem.compose.component.button.PrimaryButton
 import ir.ayantech.designsystem.compose.component.button.SecondaryButton
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Preview(name = "Button usage – Light", widthDp = 390, heightDp = 800, locale = "en")
 @Preview(
@@ -52,7 +52,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTypography
 internal fun ButtonUsagePreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)

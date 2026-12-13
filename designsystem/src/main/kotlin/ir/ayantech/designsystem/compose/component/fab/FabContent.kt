@@ -161,7 +161,7 @@ private fun RowScope.FabIconAndLabel(
             text = label,
             modifier = Modifier
                 .weight(1f, fill = false)
-                .padding(start = theme.spacing.spaceMedium, end = theme.spacing.spaceXLarge),
+                .padding(start = theme.space.medium, end = theme.space.xLarge),
             style = theme.typography.text10Bold.copy(color = appearance.label),
             maxLines = 1,
             softWrap = false,

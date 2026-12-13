@@ -18,7 +18,7 @@ internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMe
         ButtonSize.Small -> {
             IconButtonMetrics(
                 size = 24.dp,
-                radius = theme.radius.radiusMedium,
+                radius = theme.radius.medium,
                 iconSize = 16.dp,
                 spinnerSize = 13.33.dp,
                 spinnerStroke = 1.5.dp,
@@ -26,19 +26,19 @@ internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMe
         }
 
         ButtonSize.Medium -> {
-            paddedIconButtonMetrics(theme, theme.spacing.spaceSmall)
+            paddedIconButtonMetrics(theme, theme.space.small)
         }
 
         ButtonSize.Large -> {
-            paddedIconButtonMetrics(theme, theme.spacing.spaceMedium)
+            paddedIconButtonMetrics(theme, theme.space.medium)
         }
 
         ButtonSize.ExtraLarge -> {
-            paddedIconButtonMetrics(theme, theme.spacing.spaceLarge)
+            paddedIconButtonMetrics(theme, theme.space.large)
         }
 
         ButtonSize.DoubleExtraLarge -> {
-            paddedIconButtonMetrics(theme, theme.spacing.spaceXLarge)
+            paddedIconButtonMetrics(theme, theme.space.xLarge)
         }
     }
 }
@@ -46,7 +46,7 @@ internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMe
 private fun paddedIconButtonMetrics(theme: AyanTheme, padding: Dp): IconButtonMetrics {
     return IconButtonMetrics(
         size = 24.dp + padding * 2,
-        radius = theme.radius.radiusLarge,
+        radius = theme.radius.large,
         iconSize = 24.dp,
         spinnerSize = 20.dp,
         spinnerStroke = 2.dp,

@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 internal class ButtonTonePreviewProvider : PreviewParameterProvider<ButtonTone> {
     override val values: Sequence<ButtonTone> = ButtonTone.entries.asSequence()
@@ -73,7 +73,7 @@ private fun DarkPersianButtonMatrixPreview(
 @Composable
 private fun ButtonStatePreviews(tone: ButtonTone, dark: Boolean, persian: Boolean) {
     val theme = remember(dark) {
-        AyanTheme(darkTheme = dark, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = dark, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         if (LocalInspectionMode.current) {

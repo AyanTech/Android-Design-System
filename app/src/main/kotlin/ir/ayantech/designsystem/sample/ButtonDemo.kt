@@ -28,12 +28,12 @@ import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ErrorButton
 import ir.ayantech.designsystem.compose.component.button.PrimaryButton
 import ir.ayantech.designsystem.compose.component.button.SecondaryButton
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Composable
 internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
@@ -46,11 +46,11 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
     val theme = remember(darkTheme, useGasPalette) {
         AyanTheme(
             darkTheme = darkTheme,
-            typography = AyanTypography(SampleFont),
+            typography = Typography(SampleFont),
             actionPalettes = if (useGasPalette) {
                 GasActionPalettes
             } else {
-                AyanActionPalettes()
+                ActionPalettes()
             },
         )
     }
@@ -69,8 +69,8 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
                 .background(theme.colors.background.default)
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(theme.spacing.space2XLarge),
-            verticalArrangement = Arrangement.spacedBy(theme.spacing.spaceSmall),
+                .padding(theme.space.x2Large),
+            verticalArrangement = Arrangement.spacedBy(theme.space.small),
         ) {
             if (onBack != null) {
                 SecondaryButton(
@@ -146,24 +146,24 @@ internal fun ButtonDemo(darkTheme: Boolean, onBack: (() -> Unit)? = null) {
     }
 }
 
-private val GasLightSecondaryPalette = AyanActionPalette(
-    enabled = AyanActionColors(Color(0xFFFFAA33), Color(0xFF0D0D0D)),
-    hovered = AyanActionColors(Color(0xFFA46000), Color.White),
-    focused = AyanActionColors(Color(0xFF331E00), Color.White),
-    pressed = AyanActionColors(Color(0xFFFFAA33), Color(0xFF0D0D0D)),
+private val GasLightSecondaryPalette = ActionPalette(
+    enabled = ActionColors(Color(0xFFFFAA33), Color(0xFF0D0D0D)),
+    hovered = ActionColors(Color(0xFFA46000), Color.White),
+    focused = ActionColors(Color(0xFF331E00), Color.White),
+    pressed = ActionColors(Color(0xFFFFAA33), Color(0xFF0D0D0D)),
     pressedSubtleContainer = Color(0xFFFFFAF2),
 )
 
-private val GasDarkSecondaryPalette = AyanActionPalette(
-    enabled = AyanActionColors(Color(0xFFFFEACC), Color(0xFF0D0D0D)),
-    hovered = AyanActionColors(Color(0xFFFFF3E2), Color(0xFF0D0D0D)),
-    focused = AyanActionColors(Color(0xFFFFFEFC), Color(0xFF0D0D0D)),
-    pressed = AyanActionColors(Color(0xFFFFEACC), Color(0xFF0D0D0D)),
+private val GasDarkSecondaryPalette = ActionPalette(
+    enabled = ActionColors(Color(0xFFFFEACC), Color(0xFF0D0D0D)),
+    hovered = ActionColors(Color(0xFFFFF3E2), Color(0xFF0D0D0D)),
+    focused = ActionColors(Color(0xFFFFFEFC), Color(0xFF0D0D0D)),
+    pressed = ActionColors(Color(0xFFFFEACC), Color(0xFF0D0D0D)),
     pressedSubtleContainer = Color(0xFF4F2E00),
 )
 
-private val GasActionPalettes = AyanActionPalettes(
-    secondary = AyanActionPaletteSet(
+private val GasActionPalettes = ActionPalettes(
+    secondary = ActionPaletteSet(
         light = GasLightSecondaryPalette,
         dark = GasDarkSecondaryPalette,
     ),

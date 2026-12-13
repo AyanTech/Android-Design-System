@@ -4,10 +4,10 @@ import androidx.compose.ui.graphics.Color
 import ir.ayantech.designsystem.compose.component.button.ButtonStyle
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -268,8 +268,8 @@ class ButtonColorsTest {
 
     @Test
     fun darkSecondaryUsesItsConfiguredPalette() {
-        val action = AyanActionColors(Color.Blue, Color.Yellow)
-        val palette = AyanActionPalette(
+        val action = ActionColors(Color.Blue, Color.Yellow)
+        val palette = ActionPalette(
             enabled = action,
             hovered = action,
             focused = action,
@@ -278,8 +278,8 @@ class ButtonColorsTest {
         )
         val theme = AyanTheme(
             darkTheme = true,
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(dark = palette),
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(dark = palette),
             ),
         )
 
@@ -298,18 +298,18 @@ class ButtonColorsTest {
     }
 
     private fun customTheme(darkTheme: Boolean = false): AyanTheme {
-        val palette = AyanActionPalette(
-            enabled = AyanActionColors(Color.Red, Color.White),
-            hovered = AyanActionColors(Color.Green, Color.Black),
-            focused = AyanActionColors(Color.Blue, Color.Yellow),
-            pressed = AyanActionColors(Color.Cyan, Color.Red),
-            loading = AyanActionColors(Color.Magenta, Color.Green),
+        val palette = ActionPalette(
+            enabled = ActionColors(Color.Red, Color.White),
+            hovered = ActionColors(Color.Green, Color.Black),
+            focused = ActionColors(Color.Blue, Color.Yellow),
+            pressed = ActionColors(Color.Cyan, Color.Red),
+            loading = ActionColors(Color.Magenta, Color.Green),
             pressedSubtleContainer = Color.Yellow,
         )
         return AyanTheme(
             darkTheme = darkTheme,
-            actionPalettes = AyanActionPalettes(
-                primary = AyanActionPaletteSet(light = palette),
+            actionPalettes = ActionPalettes(
+                primary = ActionPaletteSet(light = palette),
             ),
         )
     }

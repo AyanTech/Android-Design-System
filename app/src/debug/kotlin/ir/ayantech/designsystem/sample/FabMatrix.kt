@@ -22,7 +22,7 @@ import ir.ayantech.designsystem.compose.component.fab.FabSize
 import ir.ayantech.designsystem.compose.component.fab.FabSpecimen
 import ir.ayantech.designsystem.compose.component.fab.FabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 internal val fabGalleryStates = listOf(
     ButtonSpecimenState.Enabled,
@@ -114,7 +114,7 @@ private fun FabSize.galleryLabel(): Int {
 private fun FabMatrixPreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     AyanTheme(theme = theme) {
         Column(

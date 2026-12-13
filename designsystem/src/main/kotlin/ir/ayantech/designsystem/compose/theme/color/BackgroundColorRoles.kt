@@ -3,7 +3,7 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 
 @Immutable
-class AyanBackgroundColorRoles internal constructor(palette: AyanColorPalette) {
+class BackgroundColorRoles internal constructor(palette: ColorPalette) {
     val default = palette.neutral01
 
     val alt = palette.neutral02

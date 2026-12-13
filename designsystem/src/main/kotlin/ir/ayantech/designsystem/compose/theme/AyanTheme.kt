@@ -7,40 +7,40 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.Colors
 
 
 @Immutable
-data class AyanActionColors(val container: Color, val content: Color)
+data class ActionColors(val container: Color, val content: Color)
 
 
 @Immutable
-data class AyanPrimaryActionPalette(
-    val enabled: AyanActionColors,
-    val hovered: AyanActionColors,
-    val focused: AyanActionColors,
-    val pressed: AyanActionColors,
-    val loading: AyanActionColors = pressed,
+data class PrimaryActionPalette(
+    val enabled: ActionColors,
+    val hovered: ActionColors,
+    val focused: ActionColors,
+    val pressed: ActionColors,
+    val loading: ActionColors = pressed,
     val pressedSubtleContainer: Color,
 )
 
 /** App-provided action colors for any supported button tone. */
-typealias AyanActionPalette = AyanPrimaryActionPalette
+typealias ActionPalette = PrimaryActionPalette
 
 @Immutable
-data class AyanActionPaletteSet(
-    val light: AyanActionPalette? = null,
-    val dark: AyanActionPalette? = null,
+data class ActionPaletteSet(
+    val light: ActionPalette? = null,
+    val dark: ActionPalette? = null,
 )
 
 /** App-provided action palettes indexed by tone. */
 @Immutable
-data class AyanActionPalettes(
-    val primary: AyanActionPaletteSet? = null,
-    val secondary: AyanActionPaletteSet? = null,
-    val error: AyanActionPaletteSet? = null,
-    val warning: AyanActionPaletteSet? = null,
-    val success: AyanActionPaletteSet? = null,
+data class ActionPalettes(
+    val primary: ActionPaletteSet? = null,
+    val secondary: ActionPaletteSet? = null,
+    val error: ActionPaletteSet? = null,
+    val warning: ActionPaletteSet? = null,
+    val success: ActionPaletteSet? = null,
 )
 
 @Composable
@@ -62,14 +62,14 @@ fun AyanTheme(theme: AyanTheme, content: @Composable () -> Unit) {
 @Immutable
 data class AyanTheme(
     val darkTheme: Boolean = false,
-    val typography: AyanTypography = AyanTypography(),
-    val actionPalettes: AyanActionPalettes = AyanActionPalettes(),
+    val typography: Typography = Typography(),
+    val actionPalettes: ActionPalettes = ActionPalettes(),
 ) {
-    val colors: AyanColors = AyanColors(darkTheme)
+    val colors: Colors = Colors(darkTheme)
 
-    val radius: AyanRadius = AyanRadius
+    val radius: Radius = Radius
 
-    val spacing: AyanSpacing = AyanSpacing
+    val space: Space = Space
 
     internal val resolvedPrimaryActionPalette = resolvePalette(actionPalettes.primary)
 
@@ -81,7 +81,7 @@ data class AyanTheme(
 
     internal val resolvedSuccessActionPalette = resolvePalette(actionPalettes.success)
 
-    private fun resolvePalette(paletteSet: AyanActionPaletteSet?): AyanActionPalette? {
+    private fun resolvePalette(paletteSet: ActionPaletteSet?): ActionPalette? {
         return if (darkTheme) {
             paletteSet?.dark
         } else {
@@ -96,24 +96,24 @@ data class AyanTheme(
                 return LocalAyanTheme.current
             }
 
-        val colors: AyanColors
+        val colors: Colors
             @Composable get() {
                 return current.colors
             }
 
-        val typography: AyanTypography
+        val typography: Typography
             @Composable get() {
                 return current.typography
             }
 
-        val radius: AyanRadius
+        val radius: Radius
             @Composable get() {
                 return current.radius
             }
 
-        val spacing: AyanSpacing
+        val space: Space
             @Composable get() {
-                return current.spacing
+                return current.space
             }
 
     }

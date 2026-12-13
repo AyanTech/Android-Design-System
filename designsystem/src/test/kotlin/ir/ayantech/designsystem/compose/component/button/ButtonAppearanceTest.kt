@@ -3,10 +3,10 @@ package ir.ayantech.designsystem.compose.component.button
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -116,12 +116,12 @@ class ButtonAppearanceTest {
 
     @Test
     fun `Secondary uses its own configured focus colors`() {
-        val enabled = AyanActionColors(Color(0xFF3250B0), Color.White)
-        val focused = AyanActionColors(Color(0xFFFFAA33), Color.Black)
+        val enabled = ActionColors(Color(0xFF3250B0), Color.White)
+        val focused = ActionColors(Color(0xFFFFAA33), Color.Black)
         val theme = AyanTheme(
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(
-                    light = AyanActionPalette(
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(
+                    light = ActionPalette(
                         enabled = enabled,
                         hovered = enabled,
                         focused = focused,
@@ -144,12 +144,12 @@ class ButtonAppearanceTest {
 
     @Test
     fun `Warning uses its dark default when only Secondary is customized`() {
-        val custom = AyanActionColors(Color(0xFF3250B0), Color.White)
+        val custom = ActionColors(Color(0xFF3250B0), Color.White)
         val theme = AyanTheme(
             darkTheme = true,
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(
-                    dark = AyanActionPalette(
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(
+                    dark = ActionPalette(
                         enabled = custom,
                         hovered = custom,
                         focused = custom,
@@ -174,8 +174,8 @@ class ButtonAppearanceTest {
         val dark = actionPalette(Color(0xFFFFEACC))
         val theme = AyanTheme(
             darkTheme = true,
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(light = light, dark = dark),
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(light = light, dark = dark),
             ),
         )
 
@@ -192,8 +192,8 @@ class ButtonAppearanceTest {
         val light = actionPalette(Color(0xFFFFAA33))
         val theme = AyanTheme(
             darkTheme = true,
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(light = light),
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(light = light),
             ),
         )
 
@@ -207,12 +207,12 @@ class ButtonAppearanceTest {
 
     @Test
     fun `small branded loading uses the pressed-width stroke and loading action colors`() {
-        val enabled = AyanActionColors(Color(0xFF3250B0), Color.White)
-        val loading = AyanActionColors(Color(0xFF20357D), Color.White)
+        val enabled = ActionColors(Color(0xFF3250B0), Color.White)
+        val loading = ActionColors(Color(0xFF20357D), Color.White)
         val theme = AyanTheme(
-            actionPalettes = AyanActionPalettes(
-                primary = AyanActionPaletteSet(
-                    light = AyanActionPalette(
+            actionPalettes = ActionPalettes(
+                primary = ActionPaletteSet(
+                    light = ActionPalette(
                         enabled = enabled,
                         hovered = enabled,
                         focused = enabled,
@@ -238,12 +238,12 @@ class ButtonAppearanceTest {
 
     @Test
     fun pressedBrandedOutlineUsesEnabledInkAndSubtleContainer() {
-        val enabled = AyanActionColors(Color(0xFF3250B0), Color.White)
-        val pressed = AyanActionColors(Color(0xFF20357D), Color.Black)
+        val enabled = ActionColors(Color(0xFF3250B0), Color.White)
+        val pressed = ActionColors(Color(0xFF20357D), Color.Black)
         val theme = AyanTheme(
-            actionPalettes = AyanActionPalettes(
-                primary = AyanActionPaletteSet(
-                    light = AyanActionPalette(
+            actionPalettes = ActionPalettes(
+                primary = ActionPaletteSet(
+                    light = ActionPalette(
                         enabled = enabled,
                         hovered = enabled,
                         focused = enabled,
@@ -285,8 +285,8 @@ class ButtonAppearanceTest {
     @Test
     fun disabledFilledIgnoresBrandPalette() {
         val theme = AyanTheme(
-            actionPalettes = AyanActionPalettes(
-                primary = AyanActionPaletteSet(light = actionPalette(Color.Magenta)),
+            actionPalettes = ActionPalettes(
+                primary = ActionPaletteSet(light = actionPalette(Color.Magenta)),
             ),
         )
 
@@ -301,9 +301,9 @@ class ButtonAppearanceTest {
         assertEquals(BorderStroke(1.dp, Color(0xFFB6B6B6)), appearance.border)
     }
 
-    private fun actionPalette(container: Color): AyanActionPalette {
-        val colors = AyanActionColors(container, Color.Black)
-        return AyanActionPalette(
+    private fun actionPalette(container: Color): ActionPalette {
+        val colors = ActionColors(container, Color.Black)
+        return ActionPalette(
             enabled = colors,
             hovered = colors,
             focused = colors,

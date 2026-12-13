@@ -61,19 +61,19 @@ internal fun GalleryTypography() {
 
 @Composable
 private fun TypeGroup(@StringRes label: Int, styles: List<TextStyle>) {
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     val colors = AyanTheme.colors
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, colors.palette.neutral05, RoundedCornerShape(AyanTheme.radius.radiusLarge))
-            .padding(spacing.spaceLarge),
-        verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
+            .border(1.dp, colors.palette.neutral05, RoundedCornerShape(AyanTheme.radius.large))
+            .padding(space.large),
+        verticalArrangement = Arrangement.spacedBy(space.medium),
     ) {
         GalleryLabel(text = stringResource(label))
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(spacing.spaceLarge),
-            verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
+            horizontalArrangement = Arrangement.spacedBy(space.large),
+            verticalArrangement = Arrangement.spacedBy(space.medium),
         ) {
             for (style in styles) {
                 Column {
@@ -99,23 +99,23 @@ private fun TypeGroup(@StringRes label: Int, styles: List<TextStyle>) {
 internal fun GalleryCorners() {
     val colors = AyanTheme.colors
     val radii = AyanTheme.radius
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     val stroke = colors.palette.primary08
     val corners = listOf(
-        radii.radiusNone,
-        radii.radiusSmall,
-        radii.radiusMedium,
-        radii.radiusLarge,
-        radii.radiusXLarge,
-        radii.radius2XLarge,
-        radii.radius3XLarge,
-        radii.radius4XLarge,
-        radii.radius5XLarge,
-        radii.radius6XLarge,
+        radii.none,
+        radii.small,
+        radii.medium,
+        radii.large,
+        radii.xLarge,
+        radii.x2Large,
+        radii.x3Large,
+        radii.x4Large,
+        radii.x5Large,
+        radii.x6Large,
     )
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing.spaceLarge),
-        verticalArrangement = Arrangement.spacedBy(spacing.spaceLarge),
+        horizontalArrangement = Arrangement.spacedBy(space.large),
+        verticalArrangement = Arrangement.spacedBy(space.large),
     ) {
         for (radius in corners) {
             val shape = RoundedCornerShape(radius)
@@ -135,25 +135,25 @@ internal fun GalleryCorners() {
 @Composable
 internal fun GallerySpacing() {
     val colors = AyanTheme.colors
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     val steps = listOf(
-        spacing.spaceNegative4, spacing.spaceNone, spacing.spaceSmall, spacing.spaceMedium, spacing.spaceLarge, spacing.spaceXLarge,
-        spacing.space2XLarge, spacing.space3XLarge, spacing.space4XLarge,
-        spacing.space5XLarge, spacing.space6XLarge, spacing.space7XLarge,
-        spacing.space8XLarge, spacing.space9XLarge, spacing.space10XLarge,
-        spacing.space11XLarge, spacing.space12XLarge,
+        space.negative4, space.none, space.small, space.medium, space.large, space.xLarge,
+        space.x2Large, space.x3Large, space.x4Large,
+        space.x5Large, space.x6Large, space.x7Large,
+        space.x8Large, space.x9Large, space.x10Large,
+        space.x11Large, space.x12Large,
     )
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
-        verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
+        horizontalArrangement = Arrangement.spacedBy(space.medium),
+        verticalArrangement = Arrangement.spacedBy(space.medium),
     ) {
         for (step in steps) {
-            Column(modifier = Modifier.widthIn(min = spacing.space6XLarge)) {
+            Column(modifier = Modifier.widthIn(min = space.x6Large)) {
                 GalleryLabel(text = stringResource(R.string.gallery_dp, step.value.toInt()))
                 Box(
                     Modifier
                         .width(step.coerceAtLeast(0.dp))
-                        .height(spacing.spaceSmall)
+                        .height(space.small)
                         .background(colors.palette.primary08),
                 )
             }
@@ -166,10 +166,10 @@ internal fun GallerySpacing() {
 internal fun GalleryIconAndStrokes() {
     val colors = AyanTheme.colors
     val stroke = colors.palette.primary09
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing.spaceLarge),
-        verticalArrangement = Arrangement.spacedBy(spacing.spaceMedium),
+        horizontalArrangement = Arrangement.spacedBy(space.large),
+        verticalArrangement = Arrangement.spacedBy(space.medium),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
@@ -185,7 +185,7 @@ internal fun GalleryIconAndStrokes() {
         for (width in listOf(1, 2)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
-                    Modifier.size(56.dp).border(width.dp, stroke, RoundedCornerShape(AyanTheme.radius.radiusMedium)),
+                    Modifier.size(56.dp).border(width.dp, stroke, RoundedCornerShape(AyanTheme.radius.medium)),
                 )
                 GalleryLabel(text = stringResource(R.string.gallery_dp, width))
             }

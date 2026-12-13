@@ -42,7 +42,7 @@ import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.fab.FabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 import java.util.Locale
 
 class ButtonGalleryActivity : ComponentActivity() {
@@ -135,7 +135,7 @@ private fun ButtonGallery(
         mutableIntStateOf(0)
     }
     val theme = remember(dark) {
-        AyanTheme(darkTheme = dark, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = dark, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         Column(
@@ -263,7 +263,7 @@ private fun <T> ButtonGalleryOptions(
             }
             Column(
                 modifier = Modifier.heightIn(min = 48.dp)
-                    .background(background, RoundedCornerShape(theme.radius.radiusMedium))
+                    .background(background, RoundedCornerShape(theme.radius.medium))
                     .selectable(selected = active, role = Role.RadioButton, onClick = {
                         onSelected(option)
                     })

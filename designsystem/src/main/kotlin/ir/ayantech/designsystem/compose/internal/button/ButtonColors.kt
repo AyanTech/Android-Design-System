@@ -4,10 +4,10 @@ import androidx.compose.ui.graphics.Color
 import ir.ayantech.designsystem.compose.component.button.ButtonStyle
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.Colors
 
 internal class ButtonColors(
     val container: Color,
@@ -49,7 +49,7 @@ internal fun resolveButtonColors(
     }
 }
 
-private fun resolveActionPalette(theme: AyanTheme, tone: ButtonTone): AyanActionPalette? {
+private fun resolveActionPalette(theme: AyanTheme, tone: ButtonTone): ActionPalette? {
     return when (tone) {
         ButtonTone.Primary -> {
             theme.resolvedPrimaryActionPalette
@@ -73,7 +73,7 @@ private fun resolveActionPalette(theme: AyanTheme, tone: ButtonTone): AyanAction
     }
 }
 
-private fun resolveBrandActionColors(palette: AyanActionPalette?, state: ButtonState): AyanActionColors? {
+private fun resolveBrandActionColors(palette: ActionPalette?, state: ButtonState): ActionColors? {
     return when (state) {
         ButtonState.Hovered -> {
             palette?.hovered
@@ -114,9 +114,9 @@ private fun resolveStateColors(palette: ButtonPalette, state: ButtonState): Butt
 }
 
 private fun filledColors(
-    colors: AyanColors,
+    colors: Colors,
     stateColors: ButtonStateColors,
-    brandAction: AyanActionColors?,
+    brandAction: ActionColors?,
     borderColor: Color?,
 ): ButtonColors {
     return ButtonColors(
@@ -131,7 +131,7 @@ private fun filledColors(
 private fun unfilledColors(
     palette: ButtonPalette,
     stateColors: ButtonStateColors,
-    brand: AyanActionPalette?,
+    brand: ActionPalette?,
     brandForeground: Color?,
     state: ButtonState,
     borderColor: Color?,
@@ -150,7 +150,7 @@ private fun unfilledColors(
     )
 }
 
-private fun disabledColors(colors: AyanColors, style: ButtonStyle): ButtonColors {
+private fun disabledColors(colors: Colors, style: ButtonStyle): ButtonColors {
     return when (style) {
         ButtonStyle.Filled -> {
             ButtonColors(
@@ -197,7 +197,7 @@ private class ButtonPalette(
     val pressedSubtle: Color,
 )
 
-private fun buttonPalette(colors: AyanColors, tone: ButtonTone): ButtonPalette {
+private fun buttonPalette(colors: Colors, tone: ButtonTone): ButtonPalette {
     return when (tone) {
         ButtonTone.Primary -> {
             ButtonPalette(

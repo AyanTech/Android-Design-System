@@ -45,7 +45,7 @@ internal fun Modifier.fabContainer(
     extended: Boolean,
     focused: Boolean,
 ): Modifier {
-    val shape = RoundedCornerShape(theme.radius.radiusLarge)
+    val shape = RoundedCornerShape(theme.radius.large)
     val containerSize = if (extended) {
         Modifier.height(metrics.size)
     } else {

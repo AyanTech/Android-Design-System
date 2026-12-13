@@ -22,7 +22,7 @@ import ir.ayantech.designsystem.compose.component.button.ButtonStyle
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.iconbutton.IconButtonSpecimen
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Composable
 internal fun IconButtonMatrix(
@@ -70,7 +70,7 @@ internal fun IconButtonMatrix(
 private fun IconButtonMatrixPreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     AyanTheme(theme = theme) {
         Column(

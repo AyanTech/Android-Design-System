@@ -186,13 +186,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Composable
 fun ThemedTitle(title: String, appFontFamily: FontFamily) {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(appFontFamily),
+        typography = Typography(appFontFamily),
     )
 
     AyanTheme(theme = theme) {
@@ -207,7 +207,7 @@ fun ThemedTitle(title: String, appFontFamily: FontFamily) {
 ```
 
 The `compose.theme` package contains the theme host, typography, and geometry.
-The `compose.theme.color` package contains `AyanColors`, the numbered palette,
+The `compose.theme.color` package contains `Colors`, the numbered palette,
 and the semantic color role types. Within the host,
 read the active model through `AyanTheme.current` or its companion accessors.
 Nested hosts apply their own values to their content. Plain Material 3 `Text`
@@ -224,11 +224,19 @@ tokens to their own colors, typography, and shapes.
   Light and Dark. [Service Colors](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-49260) · [Design System color tables](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-45645)
 - `AyanTheme.typography` exposes 38 styles. For example, Figma's Text 9 Medium
   is `text9Medium`. Font size and line height use `sp`. [Typography audit](PLAN.md#figma-typography-audit)
-- `AyanTheme.radius` exposes 10 corner radii and `AyanTheme.spacing` exposes
+- `AyanTheme.radius` exposes 10 corner radii and `AyanTheme.space` exposes
   17 spacing tokens, all in `Dp`. For example, use
-  `RoundedCornerShape(AyanTheme.radius.radiusMedium)` for a Compose shape.
-  `spaceNegative4` is available for signed offsets. The sample uses
-  `space2XLarge` for its screen inset. [Figma 4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
+  `RoundedCornerShape(AyanTheme.radius.medium)` for a Compose shape.
+  `negative4` is available for signed offsets. The sample uses
+  `x2Large` for its screen inset. [Figma 4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
+
+Theme token types use unprefixed names such as `Typography`, `Colors`, `Radius`,
+`Space`, and `ActionPalette`; the theme model and provider remain `AyanTheme`.
+Consumers upgrading from the previous API must update their imports and calls:
+`AyanSpacing` becomes `Space`, `spacing.spaceSmall` becomes `space.small`, and
+`radius.radiusMedium` becomes `radius.medium`. Figma's `2X-Large` is `x2Large`
+in Kotlin, for example `AyanTheme.space.x2Large`. Token values are unchanged.
+The typography factory is now `typography(fontFamily)`.
 
 ### Buttons
 
@@ -330,7 +338,7 @@ Button(
   clipping text. The touch target is at least `48 × 48 dp`
   when parent constraints allow. Use auto-mirrored painters for directional icons.
   Create vector painters at each button call site when mixing icon sizes.
-- Supply `AyanActionPalettes` on `AyanTheme` and use an `AyanActionPaletteSet`
+- Supply `ActionPalettes` on `AyanTheme` and use an `ActionPaletteSet`
   for each customized tone. The theme selects the `light` or `dark` entry using
   `darkTheme`. A missing entry uses the built-in color roles for that appearance.
   Disabled buttons use the shared disabled roles.
@@ -389,8 +397,8 @@ Use approved brand values for each state and theme mode. The blue values below
 are a complete example matching the sample app, and can be replaced with the
 app's own palette.
 
-`AyanActionColors` contains a `container` color and a `content` color for text,
-icons, and progress on Filled buttons. Define one `AyanActionPalette` per tone
+`ActionColors` contains a `container` color and a `content` color for text,
+icons, and progress on Filled buttons. Define one `ActionPalette` per tone
 and appearance. `loading` defaults to `pressed` when omitted.
 `pressedSubtleContainer` is the pressed background for Outlined and Text buttons.
 Their foreground uses the state's brand container color; on press it uses
@@ -401,61 +409,61 @@ and on the subtle pressed background.
 
 ```kotlin
 import androidx.compose.ui.graphics.Color
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 
-private val BrandLightPrimary = AyanActionPalette(
-    enabled = AyanActionColors(
+private val BrandLightPrimary = ActionPalette(
+    enabled = ActionColors(
         container = Color(0xFF3250B0),
         content = Color.White,
     ),
-    hovered = AyanActionColors(
+    hovered = ActionColors(
         container = Color(0xFF294298),
         content = Color.White,
     ),
-    focused = AyanActionColors(
+    focused = ActionColors(
         container = Color(0xFF20357D),
         content = Color.White,
     ),
-    pressed = AyanActionColors(
+    pressed = ActionColors(
         container = Color(0xFF294298),
         content = Color.White,
     ),
-    loading = AyanActionColors(
+    loading = ActionColors(
         container = Color(0xFF3250B0),
         content = Color.White,
     ),
     pressedSubtleContainer = Color(0xFFE9EDFD),
 )
 
-private val BrandDarkPrimary = AyanActionPalette(
-    enabled = AyanActionColors(
+private val BrandDarkPrimary = ActionPalette(
+    enabled = ActionColors(
         container = Color(0xFFAFBFFF),
         content = Color(0xFF151F49),
     ),
-    hovered = AyanActionColors(
+    hovered = ActionColors(
         container = Color(0xFFC0CCFF),
         content = Color(0xFF151F49),
     ),
-    focused = AyanActionColors(
+    focused = ActionColors(
         container = Color(0xFFDCE3FF),
         content = Color(0xFF151F49),
     ),
-    pressed = AyanActionColors(
+    pressed = ActionColors(
         container = Color(0xFFC0CCFF),
         content = Color(0xFF151F49),
     ),
-    loading = AyanActionColors(
+    loading = ActionColors(
         container = Color(0xFFAFBFFF),
         content = Color(0xFF151F49),
     ),
     pressedSubtleContainer = Color(0xFF232D56),
 )
 
-private val BrandActionPalettes = AyanActionPalettes(
-    primary = AyanActionPaletteSet(
+private val BrandActionPalettes = ActionPalettes(
+    primary = ActionPaletteSet(
         light = BrandLightPrimary,
         dark = BrandDarkPrimary,
     ),
@@ -474,7 +482,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.text.font.FontFamily
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Composable
 fun AppTheme(
@@ -485,7 +493,7 @@ fun AppTheme(
     val theme = remember(darkTheme, fontFamily) {
         AyanTheme(
             darkTheme = darkTheme,
-            typography = AyanTypography(fontFamily),
+            typography = Typography(fontFamily),
             actionPalettes = BrandActionPalettes,
         )
     }
@@ -518,8 +526,8 @@ fun AppContent(
 }
 ```
 
-To customize another tone, define its Light and Dark `AyanActionPalette` values
-in the same way, then add a corresponding `AyanActionPaletteSet` to
+To customize another tone, define its Light and Dark `ActionPalette` values
+in the same way, then add a corresponding `ActionPaletteSet` to
 `BrandActionPalettes` using `secondary`, `error`, `warning`, or `success`.
 Missing modes and tones use the built-in defaults. Disabled buttons keep the
 shared disabled roles. Action palette overrides apply to action components;

@@ -3,10 +3,10 @@ package ir.ayantech.designsystem.compose.component.fab
 import androidx.compose.ui.graphics.Color
 import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -33,13 +33,13 @@ class FabAppearanceTest {
 
     @Test
     fun pressedSecondaryUsesCustomDarkHoverColors() {
-        val enabled = AyanActionColors(Color.Red, Color.White)
-        val hovered = AyanActionColors(Color.Blue, Color.Yellow)
+        val enabled = ActionColors(Color.Red, Color.White)
+        val hovered = ActionColors(Color.Blue, Color.Yellow)
         val theme = AyanTheme(
             darkTheme = true,
-            actionPalettes = AyanActionPalettes(
-                secondary = AyanActionPaletteSet(
-                    dark = AyanActionPalette(
+            actionPalettes = ActionPalettes(
+                secondary = ActionPaletteSet(
+                    dark = ActionPalette(
                         enabled = enabled,
                         hovered = hovered,
                         focused = enabled,

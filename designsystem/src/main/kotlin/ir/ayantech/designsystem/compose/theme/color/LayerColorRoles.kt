@@ -3,7 +3,7 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 
 @Immutable
-class AyanLayerColorRoles internal constructor(palette: AyanColorPalette) {
+class LayerColorRoles internal constructor(palette: ColorPalette) {
     val level1 = palette.neutral02
 
     val level2 = palette.neutral01

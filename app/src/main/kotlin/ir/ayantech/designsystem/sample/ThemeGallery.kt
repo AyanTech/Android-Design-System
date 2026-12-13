@@ -35,11 +35,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.theme.AyanActionPalette
-import ir.ayantech.designsystem.compose.theme.AyanActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.AyanActionPalettes
+import ir.ayantech.designsystem.compose.theme.ActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
+import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 internal enum class GalleryMode(@StringRes val label: Int) {
     System(R.string.gallery_mode_system),
@@ -50,8 +50,8 @@ internal enum class GalleryMode(@StringRes val label: Int) {
 @Composable
 internal fun ThemeGallery(
     fontFamily: FontFamily,
-    lightBrand: AyanActionPalette,
-    darkBrand: AyanActionPalette,
+    lightBrand: ActionPalette,
+    darkBrand: ActionPalette,
     mode: GalleryMode,
     darkTheme: Boolean,
     onModeChanged: (GalleryMode) -> Unit,
@@ -63,30 +63,30 @@ internal fun ThemeGallery(
     val theme = remember(darkTheme, branded, fontFamily, lightBrand, darkBrand) {
         AyanTheme(
             darkTheme = darkTheme,
-            typography = AyanTypography(fontFamily),
+            typography = Typography(fontFamily),
             actionPalettes = if (branded) {
-                AyanActionPalettes(
-                    primary = AyanActionPaletteSet(light = lightBrand, dark = darkBrand),
+                ActionPalettes(
+                    primary = ActionPaletteSet(light = lightBrand, dark = darkBrand),
                 )
             } else {
-                AyanActionPalettes()
+                ActionPalettes()
             },
         )
     }
     AyanTheme(theme = theme) {
         val colors = theme.colors
-        val spacing = AyanTheme.spacing
+        val space = AyanTheme.space
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .background(colors.palette.neutral01)
                 .safeDrawingPadding(),
             contentPadding = PaddingValues(
-                start = spacing.space2XLarge,
-                end = spacing.space2XLarge,
-                bottom = spacing.space3XLarge,
+                start = space.x2Large,
+                end = space.x2Large,
+                bottom = space.x3Large,
             ),
-            verticalArrangement = Arrangement.spacedBy(spacing.space3XLarge),
+            verticalArrangement = Arrangement.spacedBy(space.x3Large),
         ) {
             item("controls") {
                 GalleryControls(
@@ -110,7 +110,7 @@ internal fun ThemeGallery(
                     GalleryCorners()
                 }
             }
-            item("spacing") {
+            item("space") {
                 GallerySection(R.string.gallery_spacing) {
                     GallerySpacing()
                 }
@@ -133,10 +133,10 @@ private fun GalleryControls(
     onBrandChanged: (Boolean) -> Unit,
     onOpenScreen: (SampleScreen) -> Unit,
 ) {
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     val colors = AyanTheme.colors
     Column(
-        modifier = Modifier.fillMaxWidth().padding(top = spacing.spaceMedium),
+        modifier = Modifier.fillMaxWidth().padding(top = space.medium),
     ) {
         BasicText(
             text = stringResource(R.string.gallery_title),
@@ -146,12 +146,12 @@ private fun GalleryControls(
             style = AyanTheme.typography.text5Bold.copy(color = colors.palette.neutral10),
         )
         GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.spaceMedium)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(space.medium)) {
             Box(
                 modifier = Modifier
                     .heightIn(min = 48.dp)
                     .toggleable(value = branded, role = Role.Switch, onValueChange = onBrandChanged)
-                    .padding(horizontal = spacing.spaceSmall),
+                    .padding(horizontal = space.small),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 val label = if (branded) {
@@ -168,7 +168,7 @@ private fun GalleryControls(
                         .clickable(role = Role.Button) {
                             onOpenScreen.invoke(destination)
                         }
-                        .padding(horizontal = spacing.spaceSmall),
+                        .padding(horizontal = space.small),
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     GalleryLabel(text = stringResource(destination.label))
@@ -183,14 +183,14 @@ internal fun GalleryAppearanceControls(
     mode: GalleryMode,
     onModeChanged: (GalleryMode) -> Unit,
 ) {
-    val spacing = AyanTheme.spacing
+    val space = AyanTheme.space
     val colors = AyanTheme.colors
-    val controlShape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
+    val controlShape = RoundedCornerShape(AyanTheme.radius.medium)
     Column(modifier = Modifier.fillMaxWidth()) {
         FlowRow(
             modifier = Modifier.selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
-            verticalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
+            horizontalArrangement = Arrangement.spacedBy(space.small),
+            verticalArrangement = Arrangement.spacedBy(space.small),
         ) {
             for (option in GalleryMode.entries) {
                 val selected = option == mode
@@ -201,7 +201,7 @@ internal fun GalleryAppearanceControls(
                         .selectable(selected = selected, role = Role.RadioButton) {
                             onModeChanged.invoke(option)
                         }
-                        .padding(horizontal = spacing.spaceLarge, vertical = spacing.spaceSmall),
+                        .padding(horizontal = space.large, vertical = space.small),
                     contentAlignment = Alignment.Center,
                 ) {
                     val indicator = if (selected) {
@@ -210,8 +210,8 @@ internal fun GalleryAppearanceControls(
                         Modifier.border(1.dp, colors.palette.neutral05, controlShape)
                     }
                     val labelPadding = Modifier.padding(
-                        horizontal = spacing.spaceMedium,
-                        vertical = spacing.spaceSmall,
+                        horizontal = space.medium,
+                        vertical = space.small,
                     )
                     BasicText(
                         text = stringResource(option.label),
@@ -232,7 +232,7 @@ internal fun GalleryAppearanceControls(
 @Composable
 internal fun GallerySection(@StringRes title: Int, content: @Composable () -> Unit) {
     val colors = AyanTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceMedium)) {
+    Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.space.medium)) {
         BasicText(
             text = stringResource(title),
             modifier = Modifier.semantics {

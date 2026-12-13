@@ -32,7 +32,7 @@ class AyanThemeTest {
 
     @Test
     fun numberedMediumStyleKeepsItsAuditedLayerMetrics() {
-        val typography = AyanTypography(FontFamily.Serif)
+        val typography = Typography(FontFamily.Serif)
 
         val style = typography.text9Medium
 
@@ -46,7 +46,7 @@ class AyanThemeTest {
     fun firstThreeFigmaBoldStylesKeepTheirAuditedMetrics() {
         val fontFamily = FontFamily.Serif
 
-        val typography = ayanTypography(fontFamily)
+        val typography = typography(fontFamily)
 
         assertEquals(48.sp, typography.text1Bold.fontSize)
         assertEquals(72.sp, typography.text1Bold.lineHeight)
@@ -62,7 +62,7 @@ class AyanThemeTest {
     fun lightAndRegularStylesCanHaveDifferentLineHeightsAtTheSameSize() {
         val fontFamily = FontFamily.Serif
 
-        val scale = AyanTypography(fontFamily)
+        val scale = Typography(fontFamily)
 
         assertEquals(12.sp, scale.text4Light.fontSize)
         assertEquals(18.sp, scale.text4Light.lineHeight)
@@ -75,7 +75,7 @@ class AyanThemeTest {
 
     @Test
     fun fontFamilyAppliesToTextAndTheSharedBoldScale() {
-        val typography = ayanTypography(FontFamily.Serif)
+        val typography = typography(FontFamily.Serif)
 
         assertEquals(FontFamily.Serif, typography.text3Bold.fontFamily)
         assertEquals(FontFamily.Serif, typography.text4Regular.fontFamily)
