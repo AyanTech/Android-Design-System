@@ -12,11 +12,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -48,7 +47,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import ir.ayantech.designsystem.R
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
@@ -166,7 +164,6 @@ private fun PlateDigitDecoration(
         null
     }
     val readOnly = mode == TextFieldMode.ReadOnly
-    val density = LocalDensity.current
     Row(
         modifier = Modifier.plateSegmentSurface(fieldColors, mode, focused, status),
         verticalAlignment = Alignment.CenterVertically,
@@ -188,19 +185,18 @@ private fun PlateDigitDecoration(
             verticalArrangement = Arrangement.spacedBy(AyanTheme.space.none),
         ) {
             if (regionLabel != null && readOnly) {
-                // Figma uses 14/22 px text boxes with 18/24 px line heights and no gap.
+                // Let the country label and number keep their full measured line heights.
                 BasicText(
                     text = regionLabel,
                     modifier = Modifier
-                        .height(with(density) { 14.sp.toDp() })
-                        .wrapContentHeight(unbounded = true)
+                        .heightIn(min = 14.dp)
                         .clearAndSetSemantics {},
                     style = AyanTheme.typography.text5Light.copy(color = fieldColors.label),
                     maxLines = 1,
                 )
             }
             val numberHeight = if (readOnly && showRegion) {
-                Modifier.height(with(density) { 22.sp.toDp() }).wrapContentHeight(unbounded = true)
+                Modifier.heightIn(min = 22.dp)
             } else {
                 Modifier
             }
@@ -229,6 +225,22 @@ private fun PlateDigitDecoration(
 }
 
 @Composable
+internal fun plateRegionMarkMinimumHeight(): Dp {
+    val label = stringResource(R.string.ayan_plate_region_mark)
+    val textMeasurer = rememberTextMeasurer()
+    val text = textMeasurer.measure(
+        text = label,
+        style = AyanTheme.typography.text6Regular,
+        softWrap = false,
+        maxLines = 1,
+    )
+    val verticalPadding = AyanTheme.space.small * 2
+    return with(LocalDensity.current) {
+        text.size.width.toDp() + verticalPadding
+    }
+}
+
+@Composable
 private fun VerticalPlateRegionMark(label: String, color: Color) {
     val style = AyanTheme.typography.text6Regular.copy(color = color)
     val textMeasurer = rememberTextMeasurer()
@@ -240,7 +252,7 @@ private fun VerticalPlateRegionMark(label: String, color: Color) {
     val height = with(density) {
         text.size.width.toDp()
     }
-    Canvas(modifier = Modifier.size(width, height)) {
+    Canvas(modifier = Modifier.padding(vertical = AyanTheme.space.small).size(width, height)) {
         rotate(90f) {
             drawText(
                 textLayoutResult = text,

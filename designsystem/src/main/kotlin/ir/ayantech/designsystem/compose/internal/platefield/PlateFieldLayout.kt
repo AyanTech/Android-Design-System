@@ -28,9 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
@@ -50,6 +50,7 @@ internal fun PlateFieldLayout(
     status: TextFieldStatus,
     helperText: String?,
     modifier: Modifier = Modifier,
+    minimumContentHeight: Dp = 0.dp,
     content: @Composable RowScope.(Boolean) -> Unit,
 ) {
     Column(
@@ -57,7 +58,7 @@ internal fun PlateFieldLayout(
             .fillMaxWidth()
             .plateFieldSemantics(mode, status, helperText),
     ) {
-        PlateFieldRow(size, style, mode, status, content)
+        PlateFieldRow(size, style, mode, status, minimumContentHeight, content)
         if (helperText != null) {
             val helperColors = resolvePlateHelperColors(AyanTheme.colors, mode, status)
             HelperText(
@@ -79,6 +80,7 @@ private fun PlateFieldRow(
     style: TextFieldStyle,
     mode: TextFieldMode,
     status: TextFieldStatus,
+    minimumContentHeight: Dp,
     content: @Composable RowScope.(Boolean) -> Unit,
 ) {
     val interactionSource = remember {
@@ -86,7 +88,6 @@ private fun PlateFieldRow(
     }
     val hovered by interactionSource.collectIsHoveredAsState()
     val readOnly = mode == TextFieldMode.ReadOnly
-    val minimumHeight = size.height * maxOf(1f, LocalDensity.current.fontScale)
     val segmentSpacing = if (readOnly) {
         AyanTheme.space.none
     } else {
@@ -100,7 +101,7 @@ private fun PlateFieldRow(
                     interactionSource = interactionSource,
                     enabled = mode == TextFieldMode.Editable,
                 )
-                .heightIn(min = minimumHeight)
+                .heightIn(min = maxOf(size.height, minimumContentHeight))
                 .height(IntrinsicSize.Min)
                 .plateFieldSurface(style, mode, status),
             horizontalArrangement = Arrangement.spacedBy(segmentSpacing),

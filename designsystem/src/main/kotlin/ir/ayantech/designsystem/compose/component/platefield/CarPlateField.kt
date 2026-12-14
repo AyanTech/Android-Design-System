@@ -41,6 +41,8 @@ data class CarPlateValue(
  * localized decimal digits and emit Latin digits. Non-digit and oversized edits are rejected.
  * Supply digit-only groups within their documented lengths for programmatic updates.
  * Read-only segments remain selectable without individual focus borders.
+ * Sizes are minimum heights. Group spacing adapts to enlarged text; content can scroll
+ * horizontally when its measured minimum widths exceed the available space.
  * [mode] controls editing and selection. [status] and [helperText] report caller-owned validation.
  */
 @Composable
