@@ -1,5 +1,7 @@
 package ir.ayantech.designsystem.sample
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -16,11 +18,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.theme.ActionColors
-import ir.ayantech.designsystem.compose.theme.ActionPaletteSet
-import ir.ayantech.designsystem.compose.theme.ActionPalettes
 import ir.ayantech.designsystem.compose.theme.PrimaryActionPalette
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
 

@@ -70,7 +70,7 @@ internal fun ThemeSamplesScreen(
                 }
             }
             if (screen == SampleScreen.TextFields) {
-                Column(modifier = Modifier.padding(horizontal = spacing.space2XLarge)) {
+                Column(modifier = Modifier.padding(horizontal = space.x2Large)) {
                     if (onModeChanged != null) {
                         GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
                     }

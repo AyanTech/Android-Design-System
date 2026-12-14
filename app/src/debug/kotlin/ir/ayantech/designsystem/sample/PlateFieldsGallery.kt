@@ -28,9 +28,9 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButton
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
+import ir.ayantech.designsystem.compose.component.button.Button
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
 import ir.ayantech.designsystem.compose.component.platefield.CarPlateField
 import ir.ayantech.designsystem.compose.component.platefield.CarPlateValue
 import ir.ayantech.designsystem.compose.component.platefield.MotorcyclePlateField
@@ -40,7 +40,7 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimenState
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 private val specimenLabels = mapOf(
     TextFieldSpecimenState.Default to R.string.plate_gallery_default,
@@ -79,7 +79,7 @@ internal fun PlateFieldsGallery(
         onThemeChanged.invoke(dark)
     }
     val theme = remember(dark) {
-        AyanTheme(darkTheme = dark, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = dark, typography = Typography(SampleFont))
     }
     ButtonGalleryLocale(persian) {
         AyanTheme(theme = theme) {
@@ -231,18 +231,18 @@ private fun InteractivePlateFields(size: TextFieldSize, style: TextFieldStyle, s
 @Composable
 private fun PlateGalleryOption(label: String, isSelected: Boolean, onClick: () -> Unit) {
     val style = if (isSelected) {
-        AyanButtonStyle.Filled
+        ButtonStyle.Filled
     } else {
-        AyanButtonStyle.Outlined
+        ButtonStyle.Outlined
     }
-    AyanButton(
+    Button(
         modifier = Modifier.semantics {
             selected = isSelected
         },
         label = label,
         onClick = onClick,
         style = style,
-        size = AyanButtonSize.Small,
+        size = ButtonSize.Small,
     )
 }
 

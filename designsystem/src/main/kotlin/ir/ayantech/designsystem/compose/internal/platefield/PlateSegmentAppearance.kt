@@ -41,7 +41,7 @@ internal fun Modifier.plateSegmentSurface(
     if (mode == TextFieldMode.ReadOnly) {
         return this
     }
-    val shape = RoundedCornerShape(AyanTheme.radius.radiusLarge)
+    val shape = RoundedCornerShape(AyanTheme.radius.large)
     val borderWidth = if (focused && status != TextFieldStatus.None) {
         2.dp
     } else {

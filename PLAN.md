@@ -1,5 +1,15 @@
 # Android Design System Roadmap
 
+## Button branch merge verification · 2026-12-14
+
+Repaired integration defects in merge `eab44a8`: obsolete Ayan-prefixed source
+copies, unmigrated field/theme references, missing sample imports, and the
+omitted plate gallery manifest entry. Retained the button branch's renderers
+and the master's field behavior. All 80 unit tests and both Debug lint tasks
+pass; the sample Debug APK builds and runs on the emulator. Runtime evidence,
+pre-merge comparisons, existing Figma differences, and verification limits are
+recorded in [the merge verification report](docs/MERGE_VERIFICATION.md).
+
 ## Plate spacing completion · 2026-12-12
 
 Checked all 48 motorcycle variants and all 16 car 56 px variants against live

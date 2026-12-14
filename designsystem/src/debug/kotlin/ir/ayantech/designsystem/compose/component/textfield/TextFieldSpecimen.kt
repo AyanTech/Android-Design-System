@@ -57,7 +57,7 @@ fun TextFieldSpecimen(
     }
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(modifier = modifier) {
-        Row(horizontalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceMedium)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AyanTheme.space.medium)) {
             if (!isRtl) {
                 SecondaryTextFieldSpecimen(label, size, style, appearance.mode)
             }

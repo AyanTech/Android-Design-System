@@ -19,7 +19,7 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimenState
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Preview(name = "Car plates – Light", locale = "fa", widthDp = 390, heightDp = 4000, fontScale = 1.0f)
 @Composable
@@ -60,7 +60,7 @@ private fun MotorcyclePlateFieldsLargeTextPreview() {
 @Composable
 private fun PlateFieldMatrix(motorcycle: Boolean, persian: Boolean, darkTheme: Boolean) {
     val theme = remember(darkTheme) {
-        AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = darkTheme, typography = Typography(SampleFont))
     }
     ButtonGalleryLocale(persian) {
         AyanTheme(theme = theme) {

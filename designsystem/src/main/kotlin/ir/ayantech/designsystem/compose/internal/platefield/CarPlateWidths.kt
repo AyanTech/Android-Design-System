@@ -21,7 +21,7 @@ internal fun carPlateMinimumWidths(): CarPlateMinimumWidths {
     val density = LocalDensity.current
     val numberStyle = AyanTheme.typography.text10Bold
     val countryStyle = AyanTheme.typography.text6Regular
-    val groupPadding = AyanTheme.spacing.spaceMedium * 2
+    val groupPadding = AyanTheme.space.medium * 2
     val country = stringResource(R.string.ayan_plate_region_mark)
     val measurer = rememberTextMeasurer()
     return remember(density, numberStyle, countryStyle, groupPadding, country, measurer) {

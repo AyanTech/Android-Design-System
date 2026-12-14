@@ -24,7 +24,7 @@ internal fun SampleLanguageControls(onLanguageChanged: (String) -> Unit) {
     val language = ConfigurationCompat.getLocales(LocalConfiguration.current)[0]?.language
     Row(
         modifier = Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceSmall),
+        horizontalArrangement = Arrangement.spacedBy(AyanTheme.space.small),
     ) {
         for ((tag, label) in listOf(
             "en" to R.string.sample_language_english,

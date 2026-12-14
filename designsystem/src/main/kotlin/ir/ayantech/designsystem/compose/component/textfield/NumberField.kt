@@ -74,7 +74,7 @@ fun NumberField(
     Column(modifier = modifier) {
         val iconColor = AyanTheme.colors.icon.gray1
         Row(
-            horizontalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceSmall),
+            horizontalArrangement = Arrangement.spacedBy(AyanTheme.space.small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val editable = mode == TextFieldMode.Editable
@@ -125,9 +125,9 @@ fun NumberField(
                 },
             )
         }
-        val spacing = AyanTheme.spacing
+        val spacing = AyanTheme.space
 
-        TextFieldHelperText(helperText, style, size, mode, status, topSpacing = spacing.spaceSmall)
+        TextFieldHelperText(helperText, style, size, mode, status, topSpacing = spacing.small)
     }
 }
 

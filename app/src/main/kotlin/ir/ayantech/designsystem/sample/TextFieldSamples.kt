@@ -53,8 +53,8 @@ internal fun TextFieldSamples() {
         mutableStateOf("01234")
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceXLarge)) {
-        val fieldGap = AyanTheme.spacing.spaceMedium
+    Column(verticalArrangement = Arrangement.spacedBy(AyanTheme.space.xLarge)) {
+        val fieldGap = AyanTheme.space.medium
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(fieldGap),

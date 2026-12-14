@@ -31,7 +31,7 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimen
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSpecimenState
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Preview(name = "Text fields – English matrix", widthDp = 480, heightDp = 3734, locale = "en")
 @Composable
@@ -99,7 +99,7 @@ private fun NumberFieldMatrix(direction: LayoutDirection) {
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.space3XLarge),
+            verticalArrangement = Arrangement.spacedBy(AyanTheme.space.x3Large),
         ) {
             for (size in TextFieldSize.entries) {
                 for (style in TextFieldStyle.entries) {
@@ -131,7 +131,7 @@ private fun MatrixSurface(
     content: @Composable () -> Unit,
 ) {
     val theme = remember(darkTheme) {
-        AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = darkTheme, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         CompositionLocalProvider(LocalLayoutDirection provides direction) {

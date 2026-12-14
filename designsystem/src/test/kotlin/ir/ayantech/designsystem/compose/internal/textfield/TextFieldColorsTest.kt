@@ -5,14 +5,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
-import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.Colors
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class TextFieldColorsTest {
     @Test
     fun defaultFilledUsesTheLayerAndDefaultBorderRoles() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(colors)
 
@@ -22,7 +22,7 @@ class TextFieldColorsTest {
 
     @Test
     fun darkOutlinedRemainsTransparent() {
-        val colors = AyanColors(darkTheme = true)
+        val colors = Colors(darkTheme = true)
 
         val fieldColors = resolveColors(colors, style = TextFieldStyle.Outlined)
 
@@ -31,7 +31,7 @@ class TextFieldColorsTest {
 
     @Test
     fun hoverEmphasizesTheNeutralBorder() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(colors, hovered = true)
 
@@ -40,7 +40,7 @@ class TextFieldColorsTest {
 
     @Test
     fun focusWinsOverHover() {
-        val colors = AyanColors(darkTheme = true)
+        val colors = Colors(darkTheme = true)
 
         val fieldColors = resolveColors(colors, focused = true, hovered = true)
 
@@ -50,7 +50,7 @@ class TextFieldColorsTest {
 
     @Test
     fun focusedErrorRetainsTheStatusColors() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(colors, status = TextFieldStatus.Error, focused = true)
 
@@ -60,7 +60,7 @@ class TextFieldColorsTest {
 
     @Test
     fun successUsesTheSuccessRole() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(colors, status = TextFieldStatus.Success)
 
@@ -70,7 +70,7 @@ class TextFieldColorsTest {
 
     @Test
     fun readOnlyPreservesADistinctPopulatedAppearance() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(
             colors,
@@ -85,7 +85,7 @@ class TextFieldColorsTest {
 
     @Test
     fun disabledAppearanceWinsOverStatusAndInteractions() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(
             colors = colors,
@@ -102,7 +102,7 @@ class TextFieldColorsTest {
 
     @Test
     fun ltrDisabledKeepsTheNeutralTextRole() {
-        val colors = AyanColors()
+        val colors = Colors()
 
         val fieldColors = resolveColors(colors, mode = TextFieldMode.Disabled)
 
@@ -111,7 +111,7 @@ class TextFieldColorsTest {
     }
 
     private fun resolveColors(
-        colors: AyanColors,
+        colors: Colors,
         style: TextFieldStyle = TextFieldStyle.Filled,
         mode: TextFieldMode = TextFieldMode.Editable,
         status: TextFieldStatus = TextFieldStatus.None,

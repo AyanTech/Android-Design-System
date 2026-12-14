@@ -70,7 +70,7 @@ internal fun PlateDigitSegment(
     showRegion: Boolean = false,
     groupHovered: Boolean = false,
     readOnlyTextStyle: TextStyle = AyanTheme.typography.text4Medium,
-    horizontalPadding: Dp = AyanTheme.spacing.spaceSmall,
+    horizontalPadding: Dp = AyanTheme.space.small,
 ) {
     val interactionSource = remember {
         MutableInteractionSource()
@@ -185,7 +185,7 @@ private fun PlateDigitDecoration(
                 horizontalPadding
             }),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AyanTheme.spacing.spaceNone),
+            verticalArrangement = Arrangement.spacedBy(AyanTheme.space.none),
         ) {
             if (regionLabel != null && readOnly) {
                 // Figma uses 14/22 px text boxes with 18/24 px line heights and no gap.
