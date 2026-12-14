@@ -17,11 +17,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.internal.textfield.TextFieldHelperText
+import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.component.helpertext.HelperText
 import ir.ayantech.designsystem.compose.internal.textfield.TextFieldInput
+import ir.ayantech.designsystem.compose.internal.textfield.resolveHelperIconColor
+import ir.ayantech.designsystem.compose.internal.textfield.resolveHelperTextColor
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 /**
@@ -66,7 +71,22 @@ fun TextField(
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
         )
-        TextFieldHelperText(helperText, style, size, mode, status)
+        if (helperText != null) {
+            val helperTextColor = resolveHelperTextColor(AyanTheme.colors, mode, status)
+            val helperIconColor = resolveHelperIconColor(AyanTheme.colors, style, size, mode, status)
+            val helperModifier = if (mode == TextFieldMode.Editable && status != TextFieldStatus.None) {
+                Modifier.clearAndSetSemantics {}
+            } else {
+                Modifier
+            }
+            HelperText(
+                text = helperText,
+                textStyle = AyanTheme.typography.text8Medium.copy(color = helperTextColor),
+                icon = painterResource(R.drawable.ds_text_field_helper),
+                iconColor = helperIconColor,
+                modifier = helperModifier.padding(top = AyanTheme.space.small),
+            )
+        }
     }
 }
 

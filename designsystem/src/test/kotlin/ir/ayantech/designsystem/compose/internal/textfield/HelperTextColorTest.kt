@@ -6,13 +6,13 @@ import ir.ayantech.designsystem.compose.theme.color.Colors
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class TextFieldHelperTextColorTest {
+class HelperTextColorTest {
 
     @Test
     fun disabledIgnoresErrorAndUsesHelperColor() {
         val colors = Colors()
 
-        val actual = resolveTextFieldHelperTextColor(colors, TextFieldMode.Disabled, TextFieldStatus.Error)
+        val actual = resolveHelperTextColor(colors, TextFieldMode.Disabled, TextFieldStatus.Error)
 
         assertEquals(colors.text.helperText, actual)
     }
@@ -21,7 +21,7 @@ class TextFieldHelperTextColorTest {
     fun readOnlyIgnoresSuccessAndUsesHelperColorInDarkTheme() {
         val colors = Colors(darkTheme = true)
 
-        val actual = resolveTextFieldHelperTextColor(colors, TextFieldMode.ReadOnly, TextFieldStatus.Success)
+        val actual = resolveHelperTextColor(colors, TextFieldMode.ReadOnly, TextFieldStatus.Success)
 
         assertEquals(colors.text.helperText, actual)
     }
@@ -30,7 +30,7 @@ class TextFieldHelperTextColorTest {
     fun editableErrorUsesErrorColor() {
         val colors = Colors()
 
-        val actual = resolveTextFieldHelperTextColor(colors, TextFieldMode.Editable, TextFieldStatus.Error)
+        val actual = resolveHelperTextColor(colors, TextFieldMode.Editable, TextFieldStatus.Error)
 
         assertEquals(colors.text.error, actual)
     }
@@ -39,7 +39,7 @@ class TextFieldHelperTextColorTest {
     fun editableSuccessUsesSuccessColor() {
         val colors = Colors()
 
-        val actual = resolveTextFieldHelperTextColor(colors, TextFieldMode.Editable, TextFieldStatus.Success)
+        val actual = resolveHelperTextColor(colors, TextFieldMode.Editable, TextFieldStatus.Success)
 
         assertEquals(colors.text.success, actual)
     }
