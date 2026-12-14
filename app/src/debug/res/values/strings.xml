@@ -1,4 +1,7 @@
 <resources>
+    <string name="text_field_specimen_title">Title</string>
+    <string name="text_field_specimen_value">Value</string>
+    <string name="text_field_specimen_helper">Helper Text Goes Here</string>
     <string name="button_gallery_title">Button gallery</string>
     <string name="button_gallery_action">Button Text</string>
     <string name="button_gallery_enabled">Enabled</string>
@@ -22,4 +25,26 @@
     <string name="icon_button_gallery_action">Continue</string>
     <string name="button_gallery_fab">FAB</string>
     <string name="fab_gallery_label">Button text</string>
+    <string name="plate_gallery_title">Plate fields</string>
+    <string name="plate_gallery_car">Car plate</string>
+    <string name="plate_gallery_motorcycle">Motorcycle plate</string>
+    <string name="plate_gallery_light">Light</string>
+    <string name="plate_gallery_dark">Dark</string>
+    <string name="plate_gallery_size">%1$d dp</string>
+    <string name="plate_gallery_filled">Filled</string>
+    <string name="plate_gallery_outlined">Outlined</string>
+    <string name="plate_gallery_helper">Helper text</string>
+    <string name="plate_gallery_default">Default</string>
+    <string name="plate_gallery_hovered">Hover (use pointer)</string>
+    <string name="plate_gallery_focused_empty">Focus empty (tap field)</string>
+    <string name="plate_gallery_focused_populated">Focus populated (tap field)</string>
+    <string name="plate_gallery_disabled">Disabled</string>
+    <string name="plate_gallery_read_only">Read-only</string>
+    <string name="plate_gallery_error">Error</string>
+    <string name="plate_gallery_success">Success</string>
+    <string name="plate_gallery_example_helper">Plate entry guidance appears here.</string>
+    <string name="plate_gallery_invalid_plate">Check the plate number.</string>
+    <string name="plate_gallery_valid_plate">The plate number is valid.</string>
+    <string name="plate_gallery_car_helper">Enter the digits and choose the plate letter.</string>
+    <string name="plate_gallery_motorcycle_helper">Enter the two digit groups.</string>
 </resources>

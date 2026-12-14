@@ -24,10 +24,11 @@ internal enum class SampleScreen(@StringRes val label: Int) {
     Foundations(R.string.gallery_title),
     Colors(R.string.gallery_colors),
     Typography(R.string.gallery_typography),
-    ButtonDemo(R.string.gallery_button_demo);
+    ButtonDemo(R.string.gallery_button_demo),
+    TextFields(R.string.gallery_text_fields);
 
     companion object {
-        val destinations = listOf(Colors, Typography, ButtonDemo)
+        val destinations = listOf(Colors, Typography, ButtonDemo, TextFields)
     }
 }
 
@@ -36,6 +37,9 @@ internal fun ThemeSamplesScreen(
     screen: SampleScreen,
     darkTheme: Boolean,
     onBack: (() -> Unit)? = null,
+    mode: GalleryMode = GalleryMode.System,
+    onModeChanged: ((GalleryMode) -> Unit)? = null,
+    onLanguageChanged: ((String) -> Unit)? = null,
 ) {
     val theme = remember(darkTheme) {
         AyanTheme(darkTheme = darkTheme, typography = Typography(SampleFont))
@@ -43,10 +47,15 @@ internal fun ThemeSamplesScreen(
     AyanTheme(theme = theme) {
         val colors = theme.colors
         val space = theme.space
+        val background = if (screen == SampleScreen.TextFields) {
+            colors.background.alt
+        } else {
+            colors.background.default
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(colors.palette.neutral01)
+                .background(background)
                 .safeDrawingPadding(),
         ) {
             if (onBack != null) {
@@ -58,6 +67,16 @@ internal fun ThemeSamplesScreen(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     GalleryLabel(text = stringResource(R.string.gallery_back_to_foundations))
+                }
+            }
+            if (screen == SampleScreen.TextFields) {
+                Column(modifier = Modifier.padding(horizontal = spacing.space2XLarge)) {
+                    if (onModeChanged != null) {
+                        GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
+                    }
+                    if (onLanguageChanged != null) {
+                        SampleLanguageControls(onLanguageChanged = onLanguageChanged)
+                    }
                 }
             }
             LazyColumn(
@@ -81,8 +100,16 @@ internal fun ThemeSamplesScreen(
                         }
                     }
 
+                    SampleScreen.TextFields -> {
+                        item("text-fields") {
+                            GallerySection(R.string.gallery_text_fields) {
+                                TextFieldSamples()
+                            }
+                        }
+                    }
+
                     SampleScreen.Foundations, SampleScreen.ButtonDemo -> {
-                        error("Expected Colors or Typography.")
+                        error("Expected a theme sample screen.")
                     }
                 }
             }

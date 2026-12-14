@@ -1,0 +1,158 @@
+package ir.ayantech.designsystem.compose.internal.textfield
+
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.sp
+import ir.ayantech.designsystem.R
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldIcon
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
+import ir.ayantech.designsystem.compose.theme.AyanTheme
+
+@Composable
+internal fun TextFieldInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    style: TextFieldStyle,
+    size: TextFieldSize,
+    mode: TextFieldMode,
+    status: TextFieldStatus,
+    helperText: String?,
+    modifier: Modifier = Modifier,
+    leadingIcon: TextFieldIcon? = null,
+    trailingIcon: TextFieldIcon? = null,
+    unit: String? = null,
+    textAlign: TextAlign = TextAlign.Start,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+    val focused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val layoutDirection = LocalLayoutDirection.current
+    val fieldColors = resolveTextFieldColors(
+        colors = AyanTheme.colors,
+        style = style,
+        mode = mode,
+        status = status,
+        focused = focused,
+        hovered = hovered,
+        layoutDirection = layoutDirection,
+    )
+    val labelFloats = focused || value.isNotEmpty()
+    val editable = mode == TextFieldMode.Editable
+    val typography = AyanTheme.typography
+    val labelStyle = typography.text7Medium.copy(
+        color = fieldColors.label,
+        lineHeight = 20.sp,
+        textAlign = textAlign,
+    )
+    val inputStyle = textFieldInputStyle(fieldColors, textAlign, layoutDirection)
+
+    BasicTextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier
+            .fillMaxWidth()
+            .hoverable(interactionSource = interactionSource, enabled = editable)
+            .textFieldSemantics(label, editable, status, helperText),
+        enabled = mode != TextFieldMode.Disabled,
+        readOnly = mode == TextFieldMode.ReadOnly,
+        textStyle = inputStyle,
+        singleLine = true,
+        interactionSource = interactionSource,
+        cursorBrush = SolidColor(fieldColors.cursor),
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        decorationBox = { innerTextField ->
+            TextFieldDecoration(
+                label = label,
+                size = size,
+                fieldColors = fieldColors,
+                focused = focused,
+                editable = editable,
+                status = status,
+                labelFloats = labelFloats,
+                labelStyle = labelStyle,
+                leadingIcon = leadingIcon,
+                trailingIcon = trailingIcon,
+                unit = unit,
+                innerTextField = innerTextField,
+            )
+        },
+    )
+}
+
+@Composable
+private fun Modifier.textFieldSemantics(
+    label: String,
+    editable: Boolean,
+    status: TextFieldStatus,
+    helperText: String?,
+): Modifier {
+    val errorMessage = if (editable && status == TextFieldStatus.Error) {
+        helperText ?: stringResource(R.string.ayan_text_field_error)
+    } else {
+        null
+    }
+    val successMessage = if (editable && status == TextFieldStatus.Success) {
+        helperText ?: stringResource(R.string.ayan_text_field_success)
+    } else {
+        null
+    }
+    return semantics {
+        contentDescription = label
+        if (errorMessage != null) {
+            error(errorMessage)
+        }
+        if (successMessage != null) {
+            stateDescription = successMessage
+        }
+    }
+}
+
+@Composable
+private fun textFieldInputStyle(
+    fieldColors: TextFieldColors,
+    textAlign: TextAlign,
+    layoutDirection: LayoutDirection,
+): TextStyle {
+    val resolvedAlignment = when {
+        textAlign != TextAlign.Start -> textAlign
+        layoutDirection == LayoutDirection.Rtl -> TextAlign.Right
+        else -> TextAlign.Left
+    }
+
+    return AyanTheme.typography.text7Medium.copy(
+        color = fieldColors.value,
+        lineHeight = 20.sp,
+        textAlign = resolvedAlignment,
+        textDirection = TextDirection.Content,
+    )
+}

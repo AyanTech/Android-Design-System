@@ -19,6 +19,7 @@
 
 ## Kotlin and Android quality
 
+- For Compose component APIs, default to required parameters first, then `modifier: Modifier = Modifier` as the first optional parameter, followed by other optional parameters and a trailing composable content lambda when applicable. Do not require `modifier` to be the first parameter overall. Allow deliberate exceptions for existing API compatibility or a documented component-specific need; do not reorder existing public APIs solely for formatting.
 - Use four spaces, one statement per line, one blank line between declarations, explicit imports and a final newline. Use `UpperCamelCase` for types and their files, `lowerCamelCase` for functions and properties, `UPPER_SNAKE_CASE` for constants, and `lower_snake_case` for Android resources. Use descriptive names and make units clear.
 - Use multiline block bodies and explicit returns for named functions that return values. Give `if`/`else`, loops and `when` branches braces. Start non-empty block bodies on the next indented line, including callbacks and lambdas. Keep explicit lambda parameters and `->` on the opening-brace line, following the Android-specific guidance. Keep syntactically required semicolons only.
 - Use the repository formatter when available and inspect changed bodies for compliance. Keep public declarations together and focused private helpers nearby. In classes, keep initialization order safe, group setup and public actions before helpers, and place lifecycle cleanup last. Keep each Android View class in its own matching file when applicable.

@@ -1,5 +1,13 @@
 # Android Design System Roadmap
 
+## Plate spacing completion · 2026-12-12
+
+Checked all 48 motorcycle variants and all 16 car 56 px variants against live
+Figma layer properties. Corrected motorcycle numeric padding, country-mark
+line height and Readonly text boxes, and letter-arrow geometry. Retained
+documented font-scaling adaptations. See the [completed spacing audit](docs/PLATE_FIELDS_AUDIT.md#completed-spacing-audit--2026-12-12)
+for source nodes, measurements, decisions, and verification.
+
 ## Goal and scope
 
 Build and verify a shared Compose theme against the Central Design System in Figma before completing individual components. The theme covers every shared foundation defined by the design, including colors, typography, shapes, spacing, layout, and effects. The theme audit determines which additional families belong in scope. A theme preview in the existing sample app will exercise the foundations directly. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=67-1118) · [Repository guidance](AGENTS.md) · [Team architecture guide](docs/team/Mobile-Team-Architecture.md) · [Custom design systems in Compose](https://developer.android.com/develop/ui/compose/designsystems/custom)
@@ -24,6 +32,63 @@ After the theme is accepted, complete the text-labeled `Button` as the first com
 | 3 | T03 | Implement and verify the complete theme foundation | T02, audited Light and test Dark for implementation, accepted T01 for final parity |
 | 4 | T04 | Complete the existing button against the accepted theme | T03 acceptance and the Button variant audit |
 | 5 | T05 | Accept the button and document the next component | T04 |
+
+### Text fields through Conditions
+
+This component task starts at the theme branch. It covers the Text and Number
+fields described in Usage and the eight appearances in Conditions. The sample
+uses the shared Compose renderer for both input types. [Text Fields](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3240-32607)
+
+| Condition | Border role | Field behavior |
+| --- | --- | --- |
+| Default | Gray 2 | The empty label is centered vertically. A populated label stays above its value. |
+| Focused (Empty) | Primary | The label floats and editing can start. |
+| Focused (Populated) | Primary | The label stays above the editable value. |
+| Hovered | Gray 1 | Hover applies while an editable field is unfocused and has no validation status. |
+| Disabled | Disabled | Editing, selection, and field actions are unavailable. |
+| ReadOnly | Disabled | The field remains focusable and selectable. |
+| Error | Error | The validation message is available to accessibility services. |
+| Success | Success | The success message is available to accessibility services. |
+
+- The Figma exports contain 48 Text specimens per layout direction
+  (three sizes, two styles, eight conditions), plus six Number specimens
+  per direction (three sizes, two styles). Number exposes editing and
+  validation through the same Compose input. Its Figma component has only
+  Size and Type variants. [Text Fields](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3240-32607)
+- Filled uses Layer 2 and Outlined has a transparent surface. The two styles
+  have 40, 48, or 56 dp minimum heights, 8 dp corners, and a 1 dp border. Compose
+  adds a 2 dp focus stroke when focus leaves the border color unchanged. That
+  focus treatment is an Android accessibility affordance.
+- The title and value use 12 sp Medium, and helper text uses 10 sp Medium.
+  The exported floating title/value baselines are 13/31, 13/39, and 17/43 dp
+  from the top of the three surfaces. The field positions text from measured
+  Compose baselines and can grow with the configured font scale. The app
+  continues to supply the bundled static IRANSansXFaNum faces. Figma names
+  IRANSansXVF as its source family.
+- LTR Disabled and ReadOnly use Gray 3 text. RTL uses Disabled text for
+  Disabled and On Disabled text for ReadOnly. Both directions use the Disabled
+  border and inline icon roles. The subdued helper icon is specific to the
+  40 dp Filled Disabled and ReadOnly variants. The exported RTL helper text uses
+  Disabled, but the Android decision on 2026-12-09 intentionally uses Helper Text
+  for both Disabled and ReadOnly in both layout directions. Helper text color
+  does not depend on layout direction; the helper icon rules remain unchanged.
+- Number uses Gray 1 borders on the ready step controls and a 4 dp horizontal
+  gap. Its helper starts 4 dp below the field in English and 8 dp below it in
+  Persian. The caller owns text, validation, step callbacks, and limits.
+  Number edits preserve digit script, including Persian digits.
+- Search, Visibility, Add a photo, Helper, Add, and Minus were exported from
+  Figma and converted to Android vector drawables with the same paths,
+  viewports, and fills. Inline and action icons are 24 dp. The helper is 16 dp.
+- Five matrix previews run via Compose PreviewActivity. The four Light
+  matrices were compared to the SVG exports for positions and colors of
+  324 surfaces, 420 rendered icon slots, and 360 text slots near their
+  reference baselines. The Dark matrix uses the corresponding theme roles.
+  Raster antialiasing and the bundled font differ from Figma, whose exported
+  specimens use Light palette values.
+- Debug assembly and lint passed for both modules with zero lint errors,
+  and all 18 library tests passed. Pixel 6a interaction checks covered
+  editing, clearing, both step controls, non-digit rejection, read-only and
+  disabled behavior, and Persian RTL at 320 dp and 180% font scale.
 
 ### T00 Define the theme audit scope
 
@@ -308,7 +373,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 
 ### Runnable sample app
 
-- The `:app` module consumes `:designsystem` through its public Compose API. It shows a counter with ready, disabled, and loading buttons and follows system light/dark mode. See the [sample run instructions](README.md#run-the-sample-app).
+- The `:app` module consumes `:designsystem` through its public Compose API. It shows a counter with ready, disabled, and loading buttons and follows system light/dark mode. See the [sample run instructions](docs/SAMPLE_APP.md#run-the-sample-app).
 - Debug and local release APK assembly, Debug lint for both modules, and all nine library unit tests passed. The existing Gradle Daemon configuration ran on JetBrains Runtime 25 with a JVM 17 compilation target.
 - The Debug APK installed and started on the Pixel 6a emulator (API 37). Touch checks confirmed the counter increments, the loading example leaves it unchanged, and the reset button clears it. The broader visual and accessibility checks in T05 remain open.
 
@@ -344,7 +409,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 
 - The theme and button originally shared the library's root package. Move the public theme API to `compose.theme` and the button API and implementation to `compose.component.button`. Match the package layout in previews and tests, and update sample imports and consumer documentation.
 - The button resolves its visual tokens from the shared theme values. The theme hosts shared roles and Material integration. The Material adapter maps foreground roles directly to palette tokens and uses the app-supplied Primary foreground as provided.
-- Acceptance covers a compiling sample, passing theme and button tests, and lint for both modules. The Android resource namespace continues to be `ir.ayantech.designsystem`. See the [package layout](README.md#package-layout) for where future components belong.
+- Acceptance covers a compiling sample, passing theme and button tests, and lint for both modules. The Android resource namespace continues to be `ir.ayantech.designsystem`. See the [package layout](docs/SAMPLE_APP.md#sample-app-source-guide) for where future components belong.
 - Debug assembly and lint passed for both modules, and all 83 library unit tests passed. The Debug AAR contains the public Compose APIs at their new package paths.
 
 ### Figma typography audit
@@ -412,7 +477,7 @@ The sample arrow uses a 7.4 by 12 viewport path in a 24 by 24 slot.
 
 ### Implementation and acceptance
 
-- Keep `IconButton` and its metrics in `component/iconbutton`; reuse the
+- Keep `AyanIconButton` and its metrics in `component/iconbutton`; reuse the
   existing public button enums and internal appearance/state resolution without
   changing text button rendering or introducing new dependencies.
 - `contentDescription` defaults to null, which hides Icon Button from accessibility
@@ -566,7 +631,7 @@ device; installation succeeded after starting the existing emulator.
 
 ### FAB file separation · 2026-12-08
 
-Kept public FAB composables and Primary/Secondary previews in `Fab.kt`.
+Kept public FAB composables and Primary/Secondary previews in `AyanFab.kt`.
 Moved internal content, interaction resolution, semantics, and label/icon helpers
 to `FabContent.kt`. Moved `fabContainer` to `FabSurface.kt` alongside the existing
 shadow and pressed rendering, widening only that helper from private to internal.
@@ -577,26 +642,170 @@ Debug assembly and lint passed for both modules; all 50 library unit tests passe
 refactor.
 
 
-## Icon Button metrics refactor verification · 2026-12-13
+## Text field controlled-value API · 2026-12-09
 
-- Replaced the early Small return and unreachable Small padding branch with one
-  exhaustive size selection and a shared helper for the four padded sizes.
-  All geometry and spinner values remain unchanged.
-- Reopened the live Figma Icon Button component set (`77:19435`). Inspected
-  Primary Filled variants: Medium 32 px / Small padding, Large 40 px / Medium
-  padding, X-Large 48 px / Large padding, and 2X-Large 56 px / X-large padding;
-  all use Large radius. Small Loading (`77:20086`) remains 24 by 24 px with
-  Medium radius, horizontal Small padding and vertical None.
-- Installed and launched Debug on the connected Android 15 device at 320 dpi.
-  Primary Filled surface bounds measured 48/64/80/96/112 pixels, corresponding
-  to 24/32/40/48/56 dp. Small's accessibility bounds were 96 by 96 pixels
-  (48 by 48 dp). Enabled activation changed the counter from 0 to 1;
-  Disabled and Primary Loading taps retained 1. Inspected Light English and
-  Dark Persian RTL rendering, including loading spinners.
-- Completed existing Large, ExtraLarge and DoubleExtraLarge regression cases
-  with explicit spinner-size/stroke expectations. All library unit tests,
-  both modules' Debug lint, Debug assembly and device installation passed.
-  `git diff --check` passed.
-- Scope: verification of the metrics refactor, not a fresh audit of every
-  tone/style/state combination. Independent Dark Figma parity and exact
-  platform spinner motion remain subject to the existing comparison limits.
+- `TextField` and `NumberField` now require `value: String` and
+  `onValueChange: (String) -> Unit`. The public `TextFieldState` APIs are removed.
+  Consumers must feed accepted edits back through `value` by the next frame.
+- The shared renderer uses the value-based `BasicTextField` API supported by the
+  committed Compose BOM, directly passing the caller's String and callback.
+  Compose owns editing metadata and callback dispatch; no custom editing controller
+  or coroutine mirrors values. NumberField only wraps the callback to reject non-digits.
+- `keyboardActions: KeyboardActions` replaces `onKeyboardAction`; the public
+  `inputTransformation` parameter is removed. Callers can accept or reject proposed
+  text synchronously in `onValueChange`. NumberField rejects non-digit user edits
+  in full, accepts empty text and Persian/Latin digits, and retains caller-owned
+  increment/decrement callbacks and bounds. Programmatic values are not filtered.
+- Both production samples, local previews and debug specimens use the new API.
+  Existing appearance, theme, helper text, RTL layout and action semantics are retained.
+- Unit coverage checks Persian/Latin digits, invalid mixed paste, clearing, negative
+  numbers and decimals against the numeric callback filter. Tests for the removed
+  custom controller have been removed; framework synchronization is delegated to
+  the String overload of BasicTextField.
+- Direct String implementation verification: Debug builds and lint passed for both
+  modules; all 68 library tests passed, including five numeric-filter scenarios.
+  `git diff --check` passed. On the connected Android 15 device, typed text appeared,
+  the sample clear action reset the caller value, increment/decrement changed
+  2 → 3 → 2, and non-digit typing left the numeric value unchanged. Invalid paste
+  and Persian digits are tested as proposed edit strings, not real clipboard/IME input.
+  No new UI test suite was introduced; framework editing metadata is not reimplemented.
+
+## Vehicle plate fields · 2026-12-11
+
+The plate fields start from `feature/mj/textField` at `c620cf1` in a
+separate worktree. They reuse the text field's size, style, mode, status, color
+resolver and helper row. The car and motorcycle Compose APIs use controlled
+values and keep the physical plate order in both layout directions.
+
+1. Inspect the [car plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-1915)
+   and [motorcycle plate](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=3986-3460)
+   variants. Match the three sizes, both styles, eight states, helper visibility
+   and read-only plate shapes. Use the exported 28 × 40, 34 × 48, and 39 × 56
+   badge artwork as Android vectors.
+2. Implement bounded numeric groups, fixed Persian display digits, and a
+   caller-provided car letter menu. Preserve zeroes and normalize edited digits
+   to Latin digits. The design includes a three-digit example in the focused
+   car prefix and four-digit samples in the motorcycle serial. The two- and
+   five-dash placeholders set the car prefix and motorcycle serial limits.
+   The consuming screen owns validation and the allowed letters.
+3. Provide a debug gallery with eight states, live editable fields, size and
+   style selectors, helper visibility, and the same plate layout
+   in Light and Dark under either host language. Add a narrow preview at 180% font scale.
+
+All 75 library unit tests passed, including seven plate tests for
+input normalization, edit bounds, deletion and display digits. Debug assemble
+and lint passed for both modules. On Pixel 6a, the gallery accepted the car letter
+selection, rejected invalid and excess input, preserved a zero-prefixed
+motorcycle group and kept the entered values when switching to Persian.
+The three field heights and the helper visibility toggle passed the emulator
+check. The Persian small field kept its vertical region mark inside the
+border at 320 dp wide and 180% font scale.
+Compared the Filled and Outlined shapes, badge geometry, localized helper
+alignment, and status colors with the Figma variants. Actual TalkBack phrasing
+and physical pointer hover were outside this emulator check.
+
+
+## Vehicle plate runtime audit · 2026-12-12
+
+Compared both Figma component sets and their 96 source variants with the debug
+gallery on Pixel 6a / Android 17 (API 37). Reviewed the 192 Light/Dark runtime
+combinations and exercised numeric entry, limits, deletion, letter selection,
+leading zeroes, helper visibility, disabled input, and read-only selection.
+Applied the requested single plate presentation across host locales and corrected
+hover scope, helper colors, separators, placeholders, read-only typography and
+spacing. Populated plate crops stayed pixel-identical when the host language
+changed. Enlarged text uses measured group widths and intrinsic letter width.
+See [the plate audit](docs/PLATE_FIELDS_AUDIT.md) for exact verification,
+Figma inconsistencies and remaining manual verification gaps.
+
+
+## Plate fields synchronized into the current checkout · 2026-12-12
+
+Copied the uncommitted plate files and merged their resources, debug launcher,
+README and audit notes into the main project checkout on `feature/mj/textField`
+at `b4d19ac`. Preserved the three newer text-field commits. Plate rendering now
+uses `TextFieldColors`, `resolveTextFieldColors`, and `TextFieldHelperTextContent`.
+Debug fixtures reuse `rememberSpecimenInteractions`; forced state enums and the
+sample cursor stay in the Debug source set. No commit, branch change or push was
+performed. The original plate worktree remains available as the source copy.
+
+Transfer verification passed: Debug and Release library assembly, Debug app
+assembly, Debug lint for both modules, and all 76 library unit tests. The APK
+built from the main checkout ran on the connected emulator; numeric entry and
+the plate state gallery passed a focused smoke check. `git diff --check` passed.
+
+
+## Text field package organization · 2026-12-12
+
+Separated public plate APIs into `compose.component.platefield`. Each plate file
+contains its composable, value model, and local previews. Public text and number
+fields remain in `compose.component.textfield`. Shared implementation now lives
+in `compose.internal.textfield`; plate composition, layout, segments, and input
+normalization live in `compose.internal.platefield`. Combined floating-label
+animation and measurement into `TextFieldLabel.kt`, separated inline icon rendering
+from its public model, and moved tests and debug plate fixtures to matching packages.
+Updated sample imports and README links. Component parameters and rendering are unchanged;
+plate callers use the new package. No compatibility aliases were added because
+there are no external consumers.
+
+Verification: Debug and Release library assembly, Debug app assembly, both Debug
+lint tasks, library unit tests, and `git diff --check` passed. Compared all 36
+original non-preview function declarations with the pre-refactor snapshot; they
+are unchanged. No runtime or Android Studio preview rendering check was performed
+for this structural refactor.
+
+## Text field and plate gallery interactions · 2026-12-12
+
+Removed forced focus/hover injection from Text Field and plate specimens and
+text-field icon actions. Production nodes own their interaction sources; enabled
+specimens retain local edits. Removed the optional public TextFieldIconButton
+interaction-source argument; migration is documented in README. Button,
+Icon Button, and FAB galleries retain their existing behavior.
+
+Verification: Debug/Release library assembly, Debug sample assembly, both Debug
+lint tasks, all 76 library tests, and `git diff --check` passed. On the existing
+emulator, Text Field matrix specimens accepted and retained `sample`; the Small
+Filled car plate specimen accepted `09` and displayed `۰۹`. Both used actual
+touch focus. Pointer hover and TalkBack speech were not exercised in this pass.
+
+## Single plate badge asset · 2026-12-12
+
+Consolidated the three badge vectors into `ds_plate_badge.xml`, using the Medium
+artwork for every size as requested. Rendering fills the existing 28 × 40,
+34 × 48, and 39 × 56 dp slots. Small/Large internal geometry scales from Medium;
+individual Figma artwork parity is no longer claimed for those sizes.
+
+## Content-based car plate widths · 2026-12-12
+
+Replaced font-scale-dependent numeric weights with measured minimum widths.
+Measure complete Persian digit groups and empty markers using the rendered
+typography, add actual padding/cursor space, and measure the country label's
+rotated width. Allocate equal numeric widths when possible and reserve larger
+minimums before distributing remaining space. Keep the existing letter field,
+dash, physical ordering, and ReadOnly layout. Below the required width, use a
+horizontally scrollable non-read-only input row beside the stationary badge.
+There is no font-scale threshold. The country mark renderer uses the same
+measured width policy as the region minimum.
+
+Acceptance: complete numeric groups and country mark fit their assigned widths;
+normal-scale numeric groups remain equal when space permits; narrow large-font
+inputs can scroll to the region; focus/editing and ReadOnly remain usable.
+Four deterministic allocation tests cover equal shares, an oversized region,
+insufficient width, and pixel remainder distribution.
+
+Verification: Debug and Release library assembly, Debug sample assembly, both
+Debug lint tasks, all 80 library unit tests (including four width-allocation
+tests), and `git diff --check` passed. Emulator checks covered the normal-scale
+48 dp Filled gallery and 40 dp Filled specimens at 320 dp width / 180% font
+scale. Horizontal swiping revealed the full region and country mark in the
+narrow viewport. Live entry retained 12 / 345 / 67 as Persian display digits.
+Temporary display and font settings were restored. ReadOnly code paths were
+preserved; this pass did not re-audit the complete visual matrix or TalkBack.
+
+## Deferred plate letter selector · 2026-12-12
+
+Removed the letter dropdown and its expanded state. Letter clicks currently do
+not open UI, clear numeric focus explicitly, or emit value changes. Retained
+letterOptions in the public API pending the modal/spinner design decision.
+Debug/Release library assembly, Debug sample assembly, both Debug lint tasks,
+all 80 library unit tests, and `git diff --check` passed.
