@@ -26,7 +26,8 @@ from the active theme, including custom action palettes.
 | ExtraLarge | 48 dp | 48 × 48 dp | Not supported | — | — |
 | DoubleExtraLarge | 56 dp | 56 × 56 dp | Not supported | — | — |
 
-Text button heights can grow with font scaling. Allow at least 48 × 48 dp for touch.
+Text button and Extended FAB heights are minimums and can grow with measured text,
+including system font scaling. Allow at least 48 × 48 dp for touch.
 Use auto-mirrored painters for directional icons.
 
 ## States and accessibility

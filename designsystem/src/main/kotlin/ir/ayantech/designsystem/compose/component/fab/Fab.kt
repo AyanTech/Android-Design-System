@@ -52,8 +52,8 @@ fun Fab(
  * Displays a floating action with a localized [label] and a decorative trailing [icon].
  *
  * The icon follows the logical end. The label stays on one line and ellipsizes under
- * tight width constraints. [size] sets a fixed visual height of 40, 80, or 96 dp
- * within parent constraints, independent of the interaction state.
+ * tight width constraints. [size] sets a minimum visual height of 40, 80, or 96 dp;
+ * measured text can increase the height within parent constraints.
  * [modifier] controls placement and parent constraints. [tone] selects the Primary
  * or Secondary roles from the active theme. [onClick] runs when the action is activated.
  */
