@@ -1,4 +1,7 @@
 <resources>
+    <string name="text_field_specimen_title">عنوان</string>
+    <string name="text_field_specimen_value">مقدار</string>
+    <string name="text_field_specimen_helper">متن مرتبط با تکست فیلد در این قسمت نمایش داده می‌شود.</string>
     <string name="button_gallery_title">گالری دکمه‌ها</string>
     <string name="button_gallery_action">متن دکمه</string>
     <string name="button_gallery_enabled">فعال</string>
@@ -20,4 +23,26 @@
     <string name="icon_button_gallery_action">ادامه</string>
     <string name="button_gallery_fab">FAB</string>
     <string name="fab_gallery_label">متن دکمه</string>
+    <string name="plate_gallery_title">فیلدهای پلاک</string>
+    <string name="plate_gallery_car">پلاک خودرو</string>
+    <string name="plate_gallery_motorcycle">پلاک موتور</string>
+    <string name="plate_gallery_light">روشن</string>
+    <string name="plate_gallery_dark">تیره</string>
+    <string name="plate_gallery_size">%1$d دی‌پی</string>
+    <string name="plate_gallery_filled">پر</string>
+    <string name="plate_gallery_outlined">خط‌دار</string>
+    <string name="plate_gallery_helper">متن راهنما</string>
+    <string name="plate_gallery_default">پیش‌فرض</string>
+    <string name="plate_gallery_hovered">عبور نشانگر (با ماوس)</string>
+    <string name="plate_gallery_focused_empty">فوکوس خالی (فیلد را لمس کنید)</string>
+    <string name="plate_gallery_focused_populated">فوکوس دارای مقدار (فیلد را لمس کنید)</string>
+    <string name="plate_gallery_disabled">غیرفعال</string>
+    <string name="plate_gallery_read_only">فقط‌خواندنی</string>
+    <string name="plate_gallery_error">خطا</string>
+    <string name="plate_gallery_success">موفق</string>
+    <string name="plate_gallery_example_helper">راهنمای ورود پلاک اینجا نمایش داده می‌شود.</string>
+    <string name="plate_gallery_invalid_plate">شمارهٔ پلاک را بررسی کنید.</string>
+    <string name="plate_gallery_valid_plate">شمارهٔ پلاک معتبر است.</string>
+    <string name="plate_gallery_car_helper">رقم‌ها را وارد کنید و حرف پلاک را انتخاب کنید.</string>
+    <string name="plate_gallery_motorcycle_helper">دو بخش عددی پلاک را وارد کنید.</string>
 </resources>
