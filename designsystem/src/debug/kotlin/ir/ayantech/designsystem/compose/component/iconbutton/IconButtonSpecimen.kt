@@ -1,8 +1,6 @@
 package ir.ayantech.designsystem.compose.component.iconbutton
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import ir.ayantech.designsystem.compose.component.button.ButtonSize
@@ -35,9 +33,6 @@ fun IconButtonSpecimen(
             status = state.status,
         )
     } else {
-        val interactionSource = remember {
-            MutableInteractionSource()
-        }
         IconButtonContent(
             icon = icon,
             description = contentDescription,
@@ -49,7 +44,6 @@ fun IconButtonSpecimen(
             status = state.status,
             state = appearance,
             focused = state == ButtonSpecimenState.Focused,
-            interactionSource = interactionSource,
         )
     }
 }

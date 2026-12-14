@@ -1,10 +1,6 @@
 package ir.ayantech.designsystem.compose.component.fab
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
@@ -32,10 +28,6 @@ fun FabSpecimen(
             size = size,
         )
     } else {
-        val interactionSource = remember {
-            MutableInteractionSource()
-        }
-        val focused by interactionSource.collectIsFocusedAsState()
         FabContent(
             icon = icon,
             label = label,
@@ -45,8 +37,7 @@ fun FabSpecimen(
             tone = tone,
             size = size,
             state = appearance,
-            focused = focused,
-            interactionSource = interactionSource,
+            focused = false,
         )
     }
 }
