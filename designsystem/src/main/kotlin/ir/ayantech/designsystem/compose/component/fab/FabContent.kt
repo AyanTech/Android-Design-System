@@ -25,25 +25,23 @@ import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.component.button.resolveButtonState
 import ir.ayantech.designsystem.compose.internal.button.ButtonColors
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
-internal fun AyanFabContent(
+internal fun FabInteractiveContent(
     modifier: Modifier = Modifier,
     icon: Painter,
     label: String?,
     description: String?,
     onClick: () -> Unit,
-    tone: AyanFabTone,
-    size: AyanFabSize,
-    previewState: ButtonState? = null,
+    tone: FabTone,
+    size: FabSize,
 ) {
-    val theme = AyanTheme.current
     val interactionSource = remember {
         MutableInteractionSource()
     }
@@ -51,13 +49,42 @@ internal fun AyanFabContent(
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val buttonTone = tone.toButtonTone()
-    val state = previewState ?: resolveButtonState(
-        AyanButtonStatus.Ready,
+    val state = resolveButtonState(
+        ButtonStatus.Ready,
         buttonTone,
         pressed,
         focused,
         hovered,
     )
+    FabContent(
+        modifier = modifier,
+        icon = icon,
+        label = label,
+        description = description,
+        onClick = onClick,
+        tone = tone,
+        size = size,
+        state = state,
+        focused = focused,
+        interactionSource = interactionSource,
+    )
+}
+
+@Composable
+internal fun FabContent(
+    modifier: Modifier = Modifier,
+    icon: Painter,
+    label: String?,
+    description: String?,
+    onClick: () -> Unit,
+    tone: FabTone,
+    size: FabSize,
+    state: ButtonState,
+    focused: Boolean,
+    interactionSource: MutableInteractionSource,
+) {
+    val theme = AyanTheme.current
+    val buttonTone = tone.toButtonTone()
     val appearance = remember(theme, buttonTone, state) {
         resolveFabAppearance(theme, buttonTone, state)
     }
@@ -95,14 +122,14 @@ internal fun AyanFabContent(
     }
 }
 
-private fun AyanFabTone.toButtonTone(): AyanButtonTone {
+private fun FabTone.toButtonTone(): ButtonTone {
     return when (this) {
-        AyanFabTone.Primary -> {
-            AyanButtonTone.Primary
+        FabTone.Primary -> {
+            ButtonTone.Primary
         }
 
-        AyanFabTone.Secondary -> {
-            AyanButtonTone.Secondary
+        FabTone.Secondary -> {
+            ButtonTone.Secondary
         }
     }
 }
@@ -134,7 +161,7 @@ private fun RowScope.FabIconAndLabel(
             text = label,
             modifier = Modifier
                 .weight(1f, fill = false)
-                .padding(start = theme.spacing.spaceMedium, end = theme.spacing.spaceXLarge),
+                .padding(start = theme.space.medium, end = theme.space.xLarge),
             style = theme.typography.text10Bold.copy(color = appearance.label),
             maxLines = 1,
             softWrap = false,

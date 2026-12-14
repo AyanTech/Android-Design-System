@@ -36,8 +36,8 @@ internal fun TextFieldDecoration(
     unit: String?,
     innerTextField: @Composable () -> Unit,
 ) {
-    val spacing = AyanTheme.spacing
-    val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
+    val spacing = AyanTheme.space
+    val shape = RoundedCornerShape(AyanTheme.radius.medium)
     val borderWidth = if (focused && (!editable || status != TextFieldStatus.None)) {
         2.dp
     } else {
@@ -49,12 +49,12 @@ internal fun TextFieldDecoration(
             .heightIn(min = size.height)
             .background(fieldColors.container, shape)
             .border(borderWidth, fieldColors.border, shape)
-            .padding(horizontal = spacing.spaceXLarge),
+            .padding(horizontal = spacing.xLarge),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingIcon != null) {
             TextFieldInlineIcon(leadingIcon, fieldColors.icon, editable)
-            Spacer(Modifier.width(spacing.spaceLarge))
+            Spacer(Modifier.width(spacing.large))
         }
         AnimatedFloatingLabel(
             modifier = Modifier.weight(1f),
@@ -67,12 +67,12 @@ internal fun TextFieldDecoration(
         if (unit != null) {
             BasicText(
                 text = unit,
-                modifier = Modifier.widthIn(max = spacing.space8XLarge).padding(start = spacing.spaceMedium),
+                modifier = Modifier.widthIn(max = spacing.x8Large).padding(start = spacing.medium),
                 style = labelStyle.copy(textAlign = TextAlign.Start),
             )
         }
         if (trailingIcon != null) {
-            Spacer(Modifier.width(spacing.spaceLarge))
+            Spacer(Modifier.width(spacing.large))
             TextFieldInlineIcon(trailingIcon, fieldColors.icon, editable)
         }
     }

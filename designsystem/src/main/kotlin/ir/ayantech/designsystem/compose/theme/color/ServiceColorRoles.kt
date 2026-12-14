@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 @Immutable
-class AyanServiceColorRoles internal constructor() {
+class ServiceColorRoles internal constructor() {
     val bill = Color(0xFF36A9E2)
 
     val billColorless = Color(0xFFDFF1FA)

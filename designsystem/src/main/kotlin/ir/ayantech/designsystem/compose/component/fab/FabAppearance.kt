@@ -1,7 +1,7 @@
 package ir.ayantech.designsystem.compose.component.fab
 
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.internal.button.ButtonColors
 import ir.ayantech.designsystem.compose.internal.button.resolveButtonColors
@@ -10,7 +10,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
 /** Resolves FAB ink and fill; the pressed highlight is rendered separately by the surface. */
 internal fun resolveFabAppearance(
     theme: AyanTheme,
-    tone: AyanButtonTone,
+    tone: ButtonTone,
     state: ButtonState,
 ): ButtonColors {
     // Pressed FABs reuse the hover colors; fabSurface draws the pressed highlight using the original state.
@@ -21,7 +21,7 @@ internal fun resolveFabAppearance(
     }
     return resolveButtonColors(
         theme = theme,
-        style = AyanButtonStyle.Filled,
+        style = ButtonStyle.Filled,
         tone = tone,
         state = colorState,
     )

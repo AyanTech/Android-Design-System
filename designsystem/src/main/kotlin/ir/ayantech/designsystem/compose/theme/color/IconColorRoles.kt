@@ -3,7 +3,7 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 
 @Immutable
-class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
+class IconColorRoles internal constructor(palette: ColorPalette) {
     val primary = palette.primary08
 
     val primaryHover = palette.primary09
@@ -12,29 +12,27 @@ class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
 
     val primaryFocused = palette.primary10
 
-    val primaryPressed = palette.primary02
-
-    val primaryColorless = palette.primary01
-
     val secondary = palette.secondary08
 
     val secondaryHover = palette.secondary09
 
     val secondaryFocused = palette.secondary10
 
-    val secondaryPressed = palette.secondary02
+    val white = palette.neutral01
 
-    val tertiary = palette.neutral01
+    val black = palette.neutral10
 
     val gray1 = palette.neutral07
 
-    val gray2 = palette.neutral06
+    val gray2 = palette.neutral05
 
-    val gray3 = palette.neutral05
+    val gray3 = palette.neutral03
 
     val gray4 = palette.neutral02
 
-    val disabled = palette.neutral03
+    val disabled = palette.neutral04
+
+    val onDisabled = palette.neutral06
 
     val error = palette.error08
 
@@ -44,10 +42,6 @@ class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
 
     val errorFocused = palette.error10
 
-    val errorPressed = palette.error05
-
-    val errorColorless = palette.error01
-
     val warning = palette.warning08
 
     val warningHover = palette.warning09
@@ -55,10 +49,6 @@ class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
     val warningDisabled = palette.warning04
 
     val warningFocused = palette.warning10
-
-    val warningPressed = palette.warning05
-
-    val warningColorless = palette.warning01
 
     val success = palette.success08
 
@@ -68,10 +58,6 @@ class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
 
     val successFocused = palette.success10
 
-    val successPressed = palette.success05
-
-    val successColorless = palette.success01
-
     val info = palette.info08
 
     val infoHover = palette.info09
@@ -79,8 +65,4 @@ class AyanActionColorRoles internal constructor(palette: AyanColorPalette) {
     val infoDisabled = palette.info04
 
     val infoFocused = palette.info10
-
-    val infoPressed = palette.info03
-
-    val infoColorless = palette.info01
 }

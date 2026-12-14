@@ -50,9 +50,9 @@ internal fun CarPlateFieldContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .padding(horizontal = AyanTheme.spacing.spaceMedium),
+                    .padding(horizontal = AyanTheme.space.medium),
                 horizontalArrangement = Arrangement.spacedBy(
-                    AyanTheme.spacing.space6XLarge,
+                    AyanTheme.space.x6Large,
                     Alignment.CenterHorizontally,
                 ),
                 verticalAlignment = Alignment.CenterVertically,
@@ -134,16 +134,16 @@ internal fun MotorcyclePlateFieldContent(
         Row(
             modifier = Modifier.weight(1f).fillMaxHeight().padding(
                 horizontal = if (mode == TextFieldMode.ReadOnly) {
-                    AyanTheme.spacing.spaceMedium
+                    AyanTheme.space.medium
                 } else {
-                    AyanTheme.spacing.spaceNone
+                    AyanTheme.space.none
                 },
             ),
             horizontalArrangement = Arrangement.spacedBy(
                 if (mode == TextFieldMode.ReadOnly) {
-                    AyanTheme.spacing.spaceNone
+                    AyanTheme.space.none
                 } else {
-                    AyanTheme.spacing.spaceSmall
+                    AyanTheme.space.small
                 },
             ),
             verticalAlignment = Alignment.CenterVertically,
@@ -163,11 +163,11 @@ internal fun MotorcyclePlateFieldContent(
                     .weight(1f)
                     .fillMaxHeight(),
                 groupHovered = groupHovered,
-                horizontalPadding = AyanTheme.spacing.spaceMedium,
+                horizontalPadding = AyanTheme.space.medium,
             )
             if (mode == TextFieldMode.ReadOnly) {
                 Box(
-                    modifier = Modifier.width(AyanTheme.spacing.spaceMedium).fillMaxHeight(),
+                    modifier = Modifier.width(AyanTheme.space.medium).fillMaxHeight(),
                     contentAlignment = Alignment.Center,
                 ) {
                     VerticalDivider(
@@ -190,7 +190,7 @@ internal fun MotorcyclePlateFieldContent(
                 imeAction = ImeAction.Done,
                 groupHovered = groupHovered,
                 readOnlyTextStyle = AyanTheme.typography.text10Bold,
-                horizontalPadding = AyanTheme.spacing.spaceMedium,
+                horizontalPadding = AyanTheme.space.medium,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),

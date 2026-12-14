@@ -15,7 +15,7 @@ internal fun CarPlateInputRow(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    val gap = AyanTheme.spacing.spaceSmall
+    val gap = AyanTheme.space.small
     Layout(
         content = content,
         modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),

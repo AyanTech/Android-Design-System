@@ -22,16 +22,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButton
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.Button
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ErrorButton
 import ir.ayantech.designsystem.compose.component.button.PrimaryButton
 import ir.ayantech.designsystem.compose.component.button.SecondaryButton
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Preview(name = "Button usage – Light", widthDp = 390, heightDp = 800, locale = "en")
 @Preview(
@@ -52,7 +52,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTypography
 internal fun ButtonUsagePreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)
@@ -89,31 +89,31 @@ internal fun ButtonUsagePreview() {
                 },
                 trailingIcon = painterResource(R.drawable.sample_chevron_end),
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.button_gallery_action),
                 onClick = onClick,
-                tone = AyanButtonTone.Warning,
-                style = AyanButtonStyle.Text,
-                size = AyanButtonSize.Small,
+                tone = ButtonTone.Warning,
+                style = ButtonStyle.Text,
+                size = ButtonSize.Small,
                 leadingIcon = painterResource(R.drawable.sample_chevron_start),
                 trailingIcon = painterResource(R.drawable.sample_chevron_end),
             )
-            AyanButton(
+            Button(
                 label = stringResource(R.string.long_action),
                 onClick = onClick,
                 modifier = Modifier.fillMaxWidth(),
-                tone = AyanButtonTone.Success,
-                style = AyanButtonStyle.Outlined,
+                tone = ButtonTone.Success,
+                style = ButtonStyle.Outlined,
             )
             PrimaryButton(
                 label = stringResource(R.string.loading_example),
                 onClick = onClick,
-                status = AyanButtonStatus.Loading,
+                status = ButtonStatus.Loading,
             )
             SecondaryButton(
                 label = stringResource(R.string.disabled_example),
                 onClick = onClick,
-                status = AyanButtonStatus.Disabled,
+                status = ButtonStatus.Disabled,
             )
         }
     }

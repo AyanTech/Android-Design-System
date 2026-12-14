@@ -3,12 +3,10 @@ package ir.ayantech.designsystem.compose.theme.color
 import androidx.compose.runtime.Immutable
 
 @Immutable
-class AyanIconColorRoles internal constructor(palette: AyanColorPalette) {
+class BorderColorRoles internal constructor(palette: ColorPalette) {
     val primary = palette.primary08
 
     val primaryHover = palette.primary09
-
-    val primaryActive = palette.primary06
 
     val primaryFocused = palette.primary10
 
@@ -28,11 +26,11 @@ class AyanIconColorRoles internal constructor(palette: AyanColorPalette) {
 
     val gray3 = palette.neutral03
 
-    val gray4 = palette.neutral02
-
     val disabled = palette.neutral04
 
     val onDisabled = palette.neutral06
+
+    val divider = palette.neutral04
 
     val error = palette.error08
 

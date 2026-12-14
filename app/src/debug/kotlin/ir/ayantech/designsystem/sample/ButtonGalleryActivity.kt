@@ -38,11 +38,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
-import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
+import ir.ayantech.designsystem.compose.component.fab.FabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 import java.util.Locale
 
 class ButtonGalleryActivity : ComponentActivity() {
@@ -117,25 +117,25 @@ private fun ButtonGallery(
     onLanguageChanged: (Boolean) -> Unit,
 ) {
     var tone by rememberSaveable {
-        mutableStateOf(AyanButtonTone.Primary)
+        mutableStateOf(ButtonTone.Primary)
     }
     var state by rememberSaveable {
-        mutableStateOf(AyanButtonSpecimenState.Enabled)
+        mutableStateOf(ButtonSpecimenState.Enabled)
     }
     var component by rememberSaveable {
         mutableStateOf(ButtonGalleryComponent.Text)
     }
     var fabTone by rememberSaveable {
-        mutableStateOf(AyanFabTone.Primary)
+        mutableStateOf(FabTone.Primary)
     }
     var fabState by rememberSaveable {
-        mutableStateOf(AyanButtonSpecimenState.Enabled)
+        mutableStateOf(ButtonSpecimenState.Enabled)
     }
     var tapCount by rememberSaveable {
         mutableIntStateOf(0)
     }
     val theme = remember(dark) {
-        AyanTheme(darkTheme = dark, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = dark, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         Column(
@@ -191,7 +191,7 @@ private fun ButtonGallery(
             }
             if (component == ButtonGalleryComponent.Fab) {
                 ButtonGalleryOptions(
-                    options = AyanFabTone.entries,
+                    options = FabTone.entries,
                     selected = fabTone,
                     label = { option ->
                         stringResource(option.galleryLabel())
@@ -213,7 +213,7 @@ private fun ButtonGallery(
                 FabMatrix(tone = fabTone, state = fabState, onClick = onClick)
             } else {
                 ButtonGalleryOptions(
-                    options = AyanButtonTone.entries,
+                    options = ButtonTone.entries,
                     selected = tone,
                     label = { option ->
                         stringResource(option.galleryLabel())
@@ -223,7 +223,7 @@ private fun ButtonGallery(
                     },
                 )
                 ButtonGalleryOptions(
-                    options = AyanButtonSpecimenState.entries,
+                    options = ButtonSpecimenState.entries,
                     selected = state,
                     label = { option ->
                         stringResource(option.galleryLabel())
@@ -263,7 +263,7 @@ private fun <T> ButtonGalleryOptions(
             }
             Column(
                 modifier = Modifier.heightIn(min = 48.dp)
-                    .background(background, RoundedCornerShape(theme.radius.radiusMedium))
+                    .background(background, RoundedCornerShape(theme.radius.medium))
                     .selectable(selected = active, role = Role.RadioButton, onClick = {
                         onSelected(option)
                     })

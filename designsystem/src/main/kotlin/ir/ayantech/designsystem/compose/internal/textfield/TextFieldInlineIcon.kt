@@ -44,17 +44,17 @@ internal fun TextFieldInlineIcon(icon: TextFieldIcon, tint: Color, enabled: Bool
                 onClick = action,
             )
     }
-    val spacing = AyanTheme.spacing
+    val spacing = AyanTheme.space
     Box(
-        modifier = Modifier.width(spacing.space2XLarge)
-            .heightIn(min = spacing.space4XLarge)
+        modifier = Modifier.width(spacing.x2Large)
+            .heightIn(min = spacing.x4Large)
             .then(actionModifier),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = icon.painter,
             contentDescription = icon.contentDescription,
-            modifier = Modifier.size(spacing.space2XLarge),
+            modifier = Modifier.size(spacing.x2Large),
             tint = tint,
         )
     }

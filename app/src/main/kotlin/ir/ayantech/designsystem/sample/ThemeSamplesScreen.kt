@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 internal enum class SampleScreen(@StringRes val label: Int) {
     Foundations(R.string.gallery_title),
@@ -42,11 +42,11 @@ internal fun ThemeSamplesScreen(
     onLanguageChanged: ((String) -> Unit)? = null,
 ) {
     val theme = remember(darkTheme) {
-        AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = darkTheme, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         val colors = theme.colors
-        val spacing = theme.spacing
+        val space = theme.space
         val background = if (screen == SampleScreen.TextFields) {
             colors.background.alt
         } else {
@@ -63,14 +63,14 @@ internal fun ThemeSamplesScreen(
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clickable(role = Role.Button, onClick = onBack)
-                        .padding(spacing.spaceMedium),
+                        .padding(space.medium),
                     verticalArrangement = Arrangement.Center,
                 ) {
                     GalleryLabel(text = stringResource(R.string.gallery_back_to_foundations))
                 }
             }
             if (screen == SampleScreen.TextFields) {
-                Column(modifier = Modifier.padding(horizontal = spacing.space2XLarge)) {
+                Column(modifier = Modifier.padding(horizontal = space.x2Large)) {
                     if (onModeChanged != null) {
                         GalleryAppearanceControls(mode = mode, onModeChanged = onModeChanged)
                     }
@@ -82,10 +82,10 @@ internal fun ThemeSamplesScreen(
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    horizontal = spacing.space2XLarge,
-                    vertical = spacing.spaceMedium,
+                    horizontal = space.x2Large,
+                    vertical = space.medium,
                 ),
-                verticalArrangement = Arrangement.spacedBy(spacing.space3XLarge),
+                verticalArrangement = Arrangement.spacedBy(space.x3Large),
             ) {
                 when (screen) {
                     SampleScreen.Colors -> {

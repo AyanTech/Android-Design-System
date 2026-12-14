@@ -29,7 +29,7 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.Colors
 
 @Composable
 internal fun TextFieldHelperText(
@@ -38,7 +38,7 @@ internal fun TextFieldHelperText(
     size: TextFieldSize,
     mode: TextFieldMode,
     status: TextFieldStatus,
-    topSpacing: Dp = AyanTheme.spacing.spaceSmall,
+    topSpacing: Dp = AyanTheme.space.small,
 ) {
     if (text == null) {
         return
@@ -62,7 +62,7 @@ internal fun TextFieldHelperText(
 }
 
 internal fun resolveTextFieldHelperTextColor(
-    colors: AyanColors,
+    colors: Colors,
     mode: TextFieldMode,
     status: TextFieldStatus,
 ): Color {
@@ -82,7 +82,7 @@ internal fun resolveTextFieldHelperTextColor(
 }
 
 private fun helperIconColor(
-    colors: AyanColors,
+    colors: Colors,
     activeStatus: Boolean,
     subdued: Boolean,
     status: TextFieldStatus,
@@ -113,16 +113,16 @@ internal fun TextFieldHelperTextContent(
     iconColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    val spacing = AyanTheme.spacing
+    val spacing = AyanTheme.space
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(spacing.spaceSmall),
+        horizontalArrangement = Arrangement.spacedBy(spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(R.drawable.ds_text_field_helper),
             contentDescription = null,
-            modifier = Modifier.size(spacing.spaceXLarge),
+            modifier = Modifier.size(spacing.xLarge),
             tint = iconColor,
         )
         BasicText(

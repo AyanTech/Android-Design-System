@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.sp
 
 
 @Immutable
-data class AyanTypography(val fontFamily: FontFamily = FontFamily.Default) {
+data class Typography(val fontFamily: FontFamily = FontFamily.Default) {
     val text1Bold = textStyle(48, 72, FontWeight.Bold)
     val text2Bold = textStyle(40, 64, FontWeight.Bold)
     val text3Bold = textStyle(32, 48, FontWeight.Bold)
@@ -62,6 +62,6 @@ data class AyanTypography(val fontFamily: FontFamily = FontFamily.Default) {
     }
 }
 
-fun ayanTypography(fontFamily: FontFamily = FontFamily.Default): AyanTypography {
-    return AyanTypography(fontFamily)
+fun typography(fontFamily: FontFamily = FontFamily.Default): Typography {
+    return Typography(fontFamily)
 }

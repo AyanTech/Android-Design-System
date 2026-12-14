@@ -10,19 +10,19 @@ internal class FabMetrics(
     val horizontalPadding: Dp,
 )
 
-internal fun fabMetrics(theme: AyanTheme, size: AyanFabSize): FabMetrics {
-    val spacing = theme.spacing
+internal fun fabMetrics(theme: AyanTheme, size: FabSize): FabMetrics {
+    val space = theme.space
     return when (size) {
-        AyanFabSize.Small -> {
-            FabMetrics(40.dp, 24.dp, spacing.spaceXLarge)
+        FabSize.Small -> {
+            FabMetrics(40.dp, 24.dp, space.xLarge)
         }
 
-        AyanFabSize.Medium -> {
-            FabMetrics(80.dp, 28.dp, spacing.space2XLarge)
+        FabSize.Medium -> {
+            FabMetrics(80.dp, 28.dp, space.x2Large)
         }
 
-        AyanFabSize.Large -> {
-            FabMetrics(96.dp, 36.dp, spacing.space3XLarge)
+        FabSize.Large -> {
+            FabMetrics(96.dp, 36.dp, space.x3Large)
         }
     }
 }

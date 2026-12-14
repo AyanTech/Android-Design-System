@@ -5,7 +5,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
-import ir.ayantech.designsystem.compose.theme.color.AyanColors
+import ir.ayantech.designsystem.compose.theme.color.Colors
 
 internal data class TextFieldColors(
     val container: Color,
@@ -17,7 +17,7 @@ internal data class TextFieldColors(
 )
 
 internal fun resolveTextFieldColors(
-    colors: AyanColors,
+    colors: Colors,
     style: TextFieldStyle,
     mode: TextFieldMode,
     status: TextFieldStatus,

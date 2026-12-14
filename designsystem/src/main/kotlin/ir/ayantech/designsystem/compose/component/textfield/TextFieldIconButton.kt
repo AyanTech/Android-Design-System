@@ -77,7 +77,7 @@ fun TextFieldIconButton(
     } else {
         fieldColors.border
     }
-    val shape = RoundedCornerShape(AyanTheme.radius.radiusMedium)
+    val shape = RoundedCornerShape(AyanTheme.radius.medium)
     Box(
         modifier = modifier
             .size(size.height)
@@ -97,7 +97,7 @@ fun TextFieldIconButton(
         Icon(
             painter = icon,
             contentDescription = contentDescription,
-            modifier = Modifier.size(AyanTheme.spacing.space2XLarge),
+            modifier = Modifier.size(AyanTheme.space.x2Large),
             tint = if (!active) {
                 fieldColors.icon
             } else {

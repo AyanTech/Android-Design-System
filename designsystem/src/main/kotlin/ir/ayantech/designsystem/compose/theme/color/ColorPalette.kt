@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 @Immutable
-class AyanColorPalette internal constructor(private val darkTheme: Boolean) {
+class ColorPalette internal constructor(private val darkTheme: Boolean) {
     val primary01 = color(light = 0xFFFCFEFD, dark = 0xFF15421F)
 
     val primary02 = color(light = 0xFFF2FCF6, dark = 0xFF1D5729)

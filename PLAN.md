@@ -1,5 +1,15 @@
 # Android Design System Roadmap
 
+## Button branch merge verification · 2026-12-14
+
+Repaired integration defects in merge `eab44a8`: obsolete Ayan-prefixed source
+copies, unmigrated field/theme references, missing sample imports, and the
+omitted plate gallery manifest entry. Retained the button branch's renderers
+and the master's field behavior. All 80 unit tests and both Debug lint tasks
+pass; the sample Debug APK builds and runs on the emulator. Runtime evidence,
+pre-merge comparisons, existing Figma differences, and verification limits are
+recorded in [the merge verification report](docs/MERGE_VERIFICATION.md).
+
 ## Plate spacing completion · 2026-12-12
 
 Checked all 48 motorcycle variants and all 16 car 56 px variants against live
@@ -12,14 +22,14 @@ for source nodes, measurements, decisions, and verification.
 
 Build and verify a shared Compose theme against the Central Design System in Figma before completing individual components. The theme covers every shared foundation defined by the design, including colors, typography, shapes, spacing, layout, and effects. The theme audit determines which additional families belong in scope. A theme preview in the existing sample app will exercise the foundations directly. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=67-1118) · [Repository guidance](AGENTS.md) · [Team architecture guide](docs/team/Mobile-Team-Architecture.md) · [Custom design systems in Compose](https://developer.android.com/develop/ui/compose/designsystems/custom)
 
-After the theme is accepted, complete the text-labeled `AyanButton` as the first component. Then complete one separately scoped component at a time. Review the order of later components with design and consumers before assigning work. Icon Button and FAB have separate component definitions. Production screen integration, Android Views/XML components, and artifact publishing require their own scope. Start implementation when explicitly requested. Commit or push only when explicitly authorized. [Team Git conventions](docs/team/Ayan-Mobile-team-git-conventions.md) · [Team merge request conventions](docs/team/Ayan-Mobile-team-mr-convention.md)
+After the theme is accepted, complete the text-labeled `Button` as the first component. Then complete one separately scoped component at a time. Review the order of later components with design and consumers before assigning work. Icon Button and FAB have separate component definitions. Production screen integration, Android Views/XML components, and artifact publishing require their own scope. Start implementation when explicitly requested. Commit or push only when explicitly authorized. [Team Git conventions](docs/team/Ayan-Mobile-team-git-conventions.md) · [Team merge request conventions](docs/team/Ayan-Mobile-team-mr-convention.md)
 
 ## Current baseline
 
 - `:designsystem` exposes colors, typography, radius, and spacing through `AyanTheme`. The host supplies Ayan tokens and defaults for plain Material 3 `Text`. Ayan components use their tokens directly for styling. The theme supports Light and Dark, caller overrides, and an app-owned font.
 - The typography scale includes inspected Figma measurements. The sample uses four static IRANSansXFaNum faces. Their equivalence to Figma's IRANSansXVF and the distribution terms for the final Android asset still require confirmation. See the [typography audit](#figma-typography-audit).
 - The current defaults include provisional Dark semantic bindings and initial Android values in some shared roles. Keep those values identifiable as provisional while collecting evidence. Previous builds and emulator checks describe the implementation they tested. They do not close the theme audit.
-- The existing `AyanButton` and sample remain usable for regression checks. The button's variant inventory, inspected tokens, and open decisions are retained as [reference evidence](#button-proposal-baseline). Resume component-specific work after the theme acceptance gate.
+- The existing `Button` and sample remain usable for regression checks. The button's variant inventory, inspected tokens, and open decisions are retained as [reference evidence](#button-proposal-baseline). Resume component-specific work after the theme acceptance gate.
 - Hooki is the first consumer reference. Its Electricity module uses Compose, its catalog specifies API `21` and Compose BOM `2025.05.01`, and `HookDesignSystem` stores its primary color as a resource ID. Keep consumer compatibility visible during API design and verification. [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui)
 
 ## Implementation order
@@ -100,7 +110,7 @@ uses the shared Compose renderer for both input types. [Text Fields](https://www
 #### T00 discovery baseline · 2026-11-29
 
 - Reviewed the signed-in Central Design System file on 2026-11-29. The visible foundation sources are Color and its brand boards, Typography, 4 Grid, Screens, Shadow, Icon, and Utility. The account has View and comment access. Dev Mode displays `Request access`. The approved library revision and the inventory of referenced variable collections and modes still need confirmation from the file owner. [Central Design System](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=18-1205)
-- `AyanTheme` exposes `AyanColors`, `AyanTypography`, `AyanShapes`, `AyanSpacing`, and `AyanElevation`, with system or explicit mode and app overrides. The Material adapter maps the shared roles into Compose Material 3. Its repeated surface roles and its use of Success for Material tertiary are Android defaults pending semantic review. Current geometry covers 4/8/12/16 dp corners, 0/4/8/12/16 dp spacing and a 24 dp screen default. Android elevation defaults are 0/1/3/6 dp. [Theme sources](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/theme/) · [Consumer API and sample](docs/USAGE.md#use-the-library)
+- `AyanTheme` exposes `Colors`, `Typography`, `AyanShapes`, `Space`, and `AyanElevation`, with system or explicit mode and app overrides. The Material adapter maps the shared roles into Compose Material 3. Its repeated surface roles and its use of Success for Material tertiary are Android defaults pending semantic review. Current geometry covers 4/8/12/16 dp corners, 0/4/8/12/16 dp spacing and a 24 dp screen default. Android elevation defaults are 0/1/3/6 dp. [Theme sources](designsystem/src/main/kotlin/ir/ayantech/designsystem/compose/theme/) · [Consumer API and sample](README.md#use-the-library)
 - The library owns shared tokens and their Material mappings. The sample and Hooki supply app branding and fonts. Screen layout rules apply at app or screen level unless a shared Android role is agreed. Icon asset geometry and local component details, such as the Button spinner and interaction bindings, stay with their consuming component.
 
 ### T01 Audit and specify shared theme tokens from Figma
@@ -129,7 +139,7 @@ The View inspection confirms values shown in source tables and properties for se
 | Primitive color and brands | The central `Color Option Tokens` board shows paired Light and Dark swatches for Primary, Secondary, Error, Warning, Success, Info, and Gray. Primary 01 displays Light `#FCFEFD` and Dark `#15421F`. The Color page also contains product palettes, including Ghabzino, Gas, and Ayanco. Central values serve as the design reference. An app supplies its product palette after the exported brand bindings are verified. [Color page](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=18-1205) · [Color Option Tokens](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1540-17723) |
 | Semantic color | Visible sources cover Background and Layer, Text, Icon, Border, Disabled, and Action roles. `Background/background` and the sampled `Layer/layer 2` resolve to `#FFFFFF` in Light. These are separate bindings despite the same sample value. The five action palettes and disabled bindings have Light evidence in the historical tables. Full layer, inverse, support/Info, text and icon hierarchies, focus and selection, opacity or overlays, and both mode mappings need the published alias data. [Background and layer roles](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1730-581) · [Inspected Layer sample](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1896-1143) · [Action](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1635-9728) · [Text](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1635-9406) · [Icon](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1775-388) · [Border](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1651-12851) |
 | Typography | The [typography audit](#figma-typography-audit) records 38 IRANSansXVF size and line-height pairs across weights 300/400/500/700 with zero tracking. Annotations differ from layer properties for Bold 48 and the smallest styles. Use the inspected properties in `sp`. The Properties panel also lists `TextFields` and `Yekan Bakh VF`. Confirm their consumers, style properties, and scope before promoting either group into the Android public theme. [Typography page](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=24-9) |
-| Shape and spacing | Radius labels `None`, `Small`, `Medium`, `Large`, `X-large` and `2X-large` through `6X-large` map to 0/4/8/12/16/24/32/40/48/56 px. Space uses the same first five nonnegative labels and then `2X-large` through `12X-large` at 8 px increments from 24 to 104 px. The space table spells the −4 px token `$space-megative 4`. The Kotlin name is `spaceNegative4`. It is available to offset-capable consumers. The sample uses the 24 dp spacing token for screen insets. [Radius](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1883-1384) · [Space](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1883-1456) |
+| Shape and spacing | Radius labels `None`, `Small`, `Medium`, `Large`, `X-large` and `2X-large` through `6X-large` map to 0/4/8/12/16/24/32/40/48/56 px. Space uses the same first five nonnegative labels and then `2X-large` through `12X-large` at 8 px increments from 24 to 104 px. The space table spells the −4 px token `$space-megative 4`. The Kotlin name is `negative4`. It is available to offset-capable consumers. The sample uses the 24 dp spacing token for screen insets. [Radius](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1883-1384) · [Space](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1883-1456) |
 | Layout | The Screens grid documents 360/640/1024/1366/1366/1920 px references. The two 1366 px styles have distinct margins and column widths. The 360 px reference has a 16 px margin and the sample currently uses 24 dp screen spacing. Confirm whether that frame should govern native Android screen padding and agree on adaptive width and rounding rules before changing the current screen role. [Layout Grid Specification](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1896-1143) |
 | Iconography and stroke | The Essential `close-circle` reference is 24 × 24 px. The Button documentation independently establishes 16 and 24 px slot samples. The Icon page is an asset catalog and this inspection did not establish a complete shared size scale. The Shadow page documents separate inner and outer border effects and names them by intensity, position, and level. Confirm shared stroke widths, per-band effect values and aliases, icon viewport sizes and RTL mirroring in the handoff. [Icon catalog](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=77-17900) · [24 px asset](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7374-564) · [Border effects](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=2003-4309) |
 | Elevation and effects | The Shadows table has a `Value Light` column and documents 18 roles with layered values below. Map each effect by geometry and placement. Verify native Android rendering for layered, directional and inset effects on supported API levels. The current four Compose elevation values remain Android defaults. [Shadows](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=104-2005) |
@@ -161,7 +171,7 @@ Shadow geometry is listed as `(x, y, blur, spread)` in Figma px. The level group
 #### Semantic color tables · 2026-12-01
 
 The updated Design System tables show Light and Dark values for all 201 roles already
-exposed by `AyanColors` across Text, Action, Border, Icon, Background, and Layer.
+exposed by `Colors` across Text, Action, Border, Icon, Background, and Layer.
 Some Dark table labels use a different number from the Android Dark palette. The
 implementation matches the displayed HEX within the stated palette family. The 13
 service icon and plate roles retain direct values. Button-specific state bindings
@@ -215,8 +225,8 @@ For future review fixtures, use Dark surface layers `#1C1C1C`, `#292929`, and `#
 
 #### T03 implementation · 2026-11-29
 
-- `AyanColors` exposes only the eight numbered Color Option Token families, with ten property names per family and both mode values verified from the board export. The gallery reads the library tokens. Button and Material map numbered tokens at the point of use. The historical semantic tables below record earlier design evidence, and full semantic binding verification remains open. [Color Option Tokens](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1526-7437)
-- The 4 Grid radius and spacing tables are exposed as direct `Dp` properties in `AyanRadius` and `AyanSpacing`. The signed `spaceNegative4` token maps to −4 dp for offset-capable layouts. The sample uses the 24 dp spacing token for screen insets. Compose shapes are created at their point of use. [4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
+- `Colors` exposes only the eight numbered Color Option Token families, with ten property names per family and both mode values verified from the board export. The gallery reads the library tokens. Button and Material map numbered tokens at the point of use. The historical semantic tables below record earlier design evidence, and full semantic binding verification remains open. [Color Option Tokens](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=1526-7437)
+- The 4 Grid radius and spacing tables are exposed as direct `Dp` properties in `Radius` and `Space`. The signed `negative4` token maps to −4 dp for offset-capable layouts. The sample uses the 24 dp spacing token for screen insets. Compose shapes are created at their point of use. [4 Grid](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=10-20)
 - The library now exposes the audited nonnegative Figma radius and spacing scales, the six reference grids, and all 18 shadow styles. The existing typography scale supplies all 38 audited styles and the app still supplies its font and Primary palette. The 24 dp Android screen padding and the 0/1/3/6 dp platform elevation presets remain separate from the Figma grid and shadow definitions.
 - The Light palette uses the audited action and Layer 2 values. The Dark palette contains the documented test layers, secondary content, inverse pair, focus, Info pair and scrim, in addition to the existing action, surface and disabled values. Unknown Light details are left unspecified, with existing Android fallbacks where Material requires a value. Material maps Layer 2 to `surfaceContainer`, the provisional low/high layers to the corresponding container roles, the inverse pair and scrim to their paired roles, and keeps Success as the tertiary fallback. Material action text retains the contrast fallback while the Ayan palette retains the inspected preferred foreground.
 - The shared theme and sample gallery now omit elevation and shadow APIs and examples. The Figma audit above records earlier inspection of the Shadow page.
@@ -226,7 +236,7 @@ For future review fixtures, use Dark surface layers `#1C1C1C`, `#292929`, and `#
 
 ### T04 Complete the button against the accepted theme
 
-- [ ] Reconcile the existing `AyanButton` with the accepted theme roles. Confirm every supported Type, Style, Size, and State in Figma using the [historical button inventory](#t01-findings--2026-11-25). Record the exact per-variant references and component-local metrics, including content and stroke colors, icon slots, and progress geometry.
+- [ ] Reconcile the existing `Button` with the accepted theme roles. Confirm every supported Type, Style, Size, and State in Figma using the [historical button inventory](#t01-findings--2026-11-25). Record the exact per-variant references and component-local metrics, including content and stroke colors, icon slots, and progress geometry.
 - [ ] Compare representative Android variants in Light and Dark, then close gaps across the full matrix. Verify activation and disabled/loading fallback, focus and press precedence, icons and spinner placement, wrapping, RTL/LTR, scaling, and touch targets of at least `48 × 48 dp`. Use the existing implementation and previous checks as the starting point. [Compose interactions](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions) · [Compose accessibility defaults](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
 
 ### T05 Accept the button and continue component by component
@@ -245,10 +255,10 @@ For future review fixtures, use Dark surface layers `#1C1C1C`, `#292929`, and `#
 
 | Figma property | Proposed Compose contract | Options |
 | --- | --- | --- |
-| `Type` | `AyanButtonStyle` | `Fill` → `Filled`, `Outline` → `Outlined`, `Text` → `Text` |
-| `Style` | `AyanButtonTone` | `Primary`, `Secondary`, `Error`, `Warning`, `Success` |
-| `Size` | `AyanButtonSize` | `Small`, `Medium`, `Large`, `X-Large`, `2X-Large` |
-| `State` | `AyanButtonStatus` and internal interaction state | Caller inputs `Ready`, `Disabled`, and `Loading`. Internal states include `Pressed`, `Focused`, and `Hovered`. |
+| `Type` | `ButtonStyle` | `Fill` → `Filled`, `Outline` → `Outlined`, `Text` → `Text` |
+| `Style` | `ButtonTone` | `Primary`, `Secondary`, `Error`, `Warning`, `Success` |
+| `Size` | `ButtonSize` | `Small`, `Medium`, `Large`, `X-Large`, `2X-Large` |
+| `State` | `ButtonStatus` and internal interaction state | Caller inputs `Ready`, `Disabled`, and `Loading`. Internal states include `Pressed`, `Focused`, and `Hovered`. |
 | Content | `label`, `leadingIcon`, `trailingIcon` | Localized text and independently optional icons at logical start and end |
 
 ### T01 findings · 2026-11-25
@@ -397,7 +407,7 @@ Width wraps content by default. The `77 px` and `148 px` samples reflect their l
 ### Shared custom theme implementation
 
 - The shared API now exposes immutable colors, typography, shapes, spacing, and elevation through `AyanTheme`. All five semantic action palettes and background/surface, text, outline, and disabled roles are customizable for each mode.
-- `AyanButton` consumes the shared button text styles and corner shapes. The sample screen consumes the theme background, content colors, headings, body styles, and spacing. Its app-owned font family includes the four supplied IRANSansXFaNum weights.
+- `Button` consumes the shared button text styles and corner shapes. The sample screen consumes the theme background, content colors, headings, body styles, and spacing. Its app-owned font family includes the four supplied IRANSansXFaNum weights.
 - The host provides a matching Material theme. Nested providers restore parent values. Explicit legacy Primary/surface arguments override the corresponding values in an explicit color set, and an explicit typography overrides the fontFamily argument.
 - General typography, extra corner sizes, elevation, screen spacing, and surface roles have initial Android values. Exact Figma definitions remain open in T01. The audited button sizes and the temporarily accepted font continue to serve as the first component validation.
 
@@ -433,11 +443,11 @@ Android follows the inspected layer properties in both cases.
 The immutable `AyanTheme` model holds mode-specific colors, typography, shapes, spacing,
 and elevation. The Compose host takes the model directly and provides it to descendants.
 The app and previews select the mode, brand colors, and font when building the model.
-`AyanTypography` exposes
+`Typography` exposes
 the numbered Figma styles directly using Kotlin property names. For example, Figma's
 `Text 9_Medium` becomes `text9Medium`. The Material adapter assigns those properties to
 its semantic roles. Material `labelLarge` uses `text10Bold` and `labelSmall` uses
-`text8Medium`. AyanButton uses `text11Bold` for Small and `text10Bold` for the other
+`text8Medium`. Button uses `text11Bold` for Small and `text10Bold` for the other
 sizes by default. A caller can supply a resolved Figma text style via `labelTextStyle`.
 
 Debug assembly and lint passed in both modules, with existing lint warnings. All 85 library

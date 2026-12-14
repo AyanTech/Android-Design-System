@@ -2,7 +2,7 @@ package ir.ayantech.designsystem.compose.component.iconbutton
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 internal class IconButtonMetrics(
@@ -13,41 +13,40 @@ internal class IconButtonMetrics(
     val spinnerStroke: Dp,
 )
 
-internal fun iconButtonMetrics(theme: AyanTheme, size: AyanButtonSize): IconButtonMetrics {
-    if (size == AyanButtonSize.Small) {
-        return IconButtonMetrics(
-            size = 24.dp,
-            radius = theme.radius.radiusMedium,
-            iconSize = 16.dp,
-            spinnerSize = 13.33.dp,
-            spinnerStroke = 1.5.dp,
-        )
-    }
-
-    val padding = when (size) {
-        AyanButtonSize.Small -> {
-            theme.spacing.spaceNone
+internal fun iconButtonMetrics(theme: AyanTheme, size: ButtonSize): IconButtonMetrics {
+    return when (size) {
+        ButtonSize.Small -> {
+            IconButtonMetrics(
+                size = 24.dp,
+                radius = theme.radius.medium,
+                iconSize = 16.dp,
+                spinnerSize = 13.33.dp,
+                spinnerStroke = 1.5.dp,
+            )
         }
 
-        AyanButtonSize.Medium -> {
-            theme.spacing.spaceSmall
+        ButtonSize.Medium -> {
+            paddedIconButtonMetrics(theme, theme.space.small)
         }
 
-        AyanButtonSize.Large -> {
-            theme.spacing.spaceMedium
+        ButtonSize.Large -> {
+            paddedIconButtonMetrics(theme, theme.space.medium)
         }
 
-        AyanButtonSize.ExtraLarge -> {
-            theme.spacing.spaceLarge
+        ButtonSize.ExtraLarge -> {
+            paddedIconButtonMetrics(theme, theme.space.large)
         }
 
-        AyanButtonSize.DoubleExtraLarge -> {
-            theme.spacing.spaceXLarge
+        ButtonSize.DoubleExtraLarge -> {
+            paddedIconButtonMetrics(theme, theme.space.xLarge)
         }
     }
+}
+
+private fun paddedIconButtonMetrics(theme: AyanTheme, padding: Dp): IconButtonMetrics {
     return IconButtonMetrics(
         size = 24.dp + padding * 2,
-        radius = theme.radius.radiusLarge,
+        radius = theme.radius.large,
         iconSize = 24.dp,
         spinnerSize = 20.dp,
         spinnerStroke = 2.dp,

@@ -18,7 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 @Preview(name = "Theme color sample – Interactive", widthDp = 390)
 @Composable
@@ -29,7 +29,7 @@ private fun ThemeColorSamplePreview() {
     val systemDark = isSystemInDarkTheme()
     val darkTheme = mode == GalleryMode.Dark || (mode == GalleryMode.System && systemDark)
     val theme = remember(darkTheme) {
-        AyanTheme(darkTheme = darkTheme, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = darkTheme, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         Box(
@@ -37,7 +37,7 @@ private fun ThemeColorSamplePreview() {
                 .fillMaxWidth()
                 .background(theme.colors.palette.neutral01)
                 .safeDrawingPadding()
-                .padding(theme.spacing.space2XLarge),
+                .padding(theme.space.x2Large),
         ) {
             GalleryAppearanceControls(
                 mode = mode,
@@ -96,13 +96,13 @@ private fun TypographyDarkPreview() {
 private fun ServiceColorsPreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     AyanTheme(theme = theme) {
         val colors = theme.colors
         LazyColumn(
             modifier = Modifier.background(colors.palette.neutral01),
-            contentPadding = PaddingValues(theme.spacing.space2XLarge),
+            contentPadding = PaddingValues(theme.space.x2Large),
         ) {
             item {
                 ServiceColorSwatches()

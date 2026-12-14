@@ -14,31 +14,31 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimen
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimen
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
 internal fun ButtonMatrix(
-    tone: AyanButtonTone,
-    state: AyanButtonSpecimenState,
+    tone: ButtonTone,
+    state: ButtonSpecimenState,
     onClick: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        for (style in AyanButtonStyle.entries) {
+        for (style in ButtonStyle.entries) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 ButtonMatrixHeading(label = style.galleryLabel())
-                for (size in AyanButtonSize.entries) {
+                for (size in ButtonSize.entries) {
                     ButtonMatrixHeading(label = size.galleryLabel())
                     ButtonMatrixSpecimen(
                         onClick = onClick,
@@ -55,13 +55,13 @@ internal fun ButtonMatrix(
 
 @Composable
 private fun ButtonMatrixSpecimen(
-    tone: AyanButtonTone,
-    state: AyanButtonSpecimenState,
-    size: AyanButtonSize,
-    style: AyanButtonStyle,
+    tone: ButtonTone,
+    state: ButtonSpecimenState,
+    size: ButtonSize,
+    style: ButtonStyle,
     onClick: () -> Unit,
 ) {
-    AyanButtonSpecimen(
+    ButtonSpecimen(
         label = stringResource(R.string.button_gallery_action),
         onClick = onClick,
         tone = tone,
@@ -89,96 +89,96 @@ internal fun ButtonMatrixHeading(modifier: Modifier = Modifier, @StringRes label
 }
 
 @StringRes
-internal fun AyanButtonTone.galleryLabel(): Int {
+internal fun ButtonTone.galleryLabel(): Int {
     return when (this) {
-        AyanButtonTone.Primary -> {
+        ButtonTone.Primary -> {
             R.string.gallery_primary
         }
 
-        AyanButtonTone.Secondary -> {
+        ButtonTone.Secondary -> {
             R.string.gallery_secondary
         }
 
-        AyanButtonTone.Error -> {
+        ButtonTone.Error -> {
             R.string.gallery_error
         }
 
-        AyanButtonTone.Warning -> {
+        ButtonTone.Warning -> {
             R.string.gallery_warning
         }
 
-        AyanButtonTone.Success -> {
+        ButtonTone.Success -> {
             R.string.gallery_success
         }
     }
 }
 
 @StringRes
-internal fun AyanButtonSpecimenState.galleryLabel(): Int {
+internal fun ButtonSpecimenState.galleryLabel(): Int {
     return when (this) {
-        AyanButtonSpecimenState.Enabled -> {
+        ButtonSpecimenState.Enabled -> {
             R.string.button_gallery_enabled
         }
 
-        AyanButtonSpecimenState.Hovered -> {
+        ButtonSpecimenState.Hovered -> {
             R.string.button_gallery_hovered
         }
 
-        AyanButtonSpecimenState.Focused -> {
+        ButtonSpecimenState.Focused -> {
             R.string.button_gallery_focused
         }
 
-        AyanButtonSpecimenState.Pressed -> {
+        ButtonSpecimenState.Pressed -> {
             R.string.button_gallery_pressed
         }
 
-        AyanButtonSpecimenState.Disabled -> {
+        ButtonSpecimenState.Disabled -> {
             R.string.button_gallery_disabled
         }
 
-        AyanButtonSpecimenState.Loading -> {
+        ButtonSpecimenState.Loading -> {
             R.string.button_gallery_loading
         }
     }
 }
 
 @StringRes
-internal fun AyanButtonStyle.galleryLabel(): Int {
+internal fun ButtonStyle.galleryLabel(): Int {
     return when (this) {
-        AyanButtonStyle.Filled -> {
+        ButtonStyle.Filled -> {
             R.string.button_gallery_filled
         }
 
-        AyanButtonStyle.Outlined -> {
+        ButtonStyle.Outlined -> {
             R.string.button_gallery_outlined
         }
 
-        AyanButtonStyle.Text -> {
+        ButtonStyle.Text -> {
             R.string.button_gallery_text
         }
     }
 }
 
 @StringRes
-internal fun AyanButtonSize.galleryLabel(): Int {
+internal fun ButtonSize.galleryLabel(): Int {
     return when (this) {
-        AyanButtonSize.Small -> {
+        ButtonSize.Small -> {
             R.string.button_gallery_small
         }
 
-        AyanButtonSize.Medium -> {
+        ButtonSize.Medium -> {
             R.string.button_gallery_medium
         }
 
-        AyanButtonSize.Large -> {
+        ButtonSize.Large -> {
             R.string.button_gallery_large
         }
 
-        AyanButtonSize.ExtraLarge -> {
+        ButtonSize.ExtraLarge -> {
             R.string.button_gallery_extra_large
         }
 
-        AyanButtonSize.DoubleExtraLarge -> {
+        ButtonSize.DoubleExtraLarge -> {
             R.string.button_gallery_double_extra_large
         }
     }

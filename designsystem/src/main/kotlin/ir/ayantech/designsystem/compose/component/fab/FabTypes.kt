@@ -1,11 +1,11 @@
 package ir.ayantech.designsystem.compose.component.fab
 
-enum class AyanFabTone {
+enum class FabTone {
     Primary,
     Secondary,
 }
 
-enum class AyanFabSize {
+enum class FabSize {
     Small,
     Medium,
     Large,

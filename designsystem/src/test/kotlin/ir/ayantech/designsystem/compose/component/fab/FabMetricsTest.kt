@@ -10,7 +10,7 @@ class FabMetricsTest {
     fun smallUsesFortyDpSurfaceAndTwentyFourDpIcon() {
         val theme = AyanTheme()
 
-        val metrics = fabMetrics(theme, AyanFabSize.Small)
+        val metrics = fabMetrics(theme, FabSize.Small)
 
         assertEquals(40.dp, metrics.size)
         assertEquals(24.dp, metrics.iconSize)
@@ -21,7 +21,7 @@ class FabMetricsTest {
     fun mediumUsesEightyDpSurfaceAndTwentyEightDpIcon() {
         val theme = AyanTheme()
 
-        val metrics = fabMetrics(theme, AyanFabSize.Medium)
+        val metrics = fabMetrics(theme, FabSize.Medium)
 
         assertEquals(80.dp, metrics.size)
         assertEquals(28.dp, metrics.iconSize)
@@ -32,7 +32,7 @@ class FabMetricsTest {
     fun largeUsesNinetySixDpSurfaceAndThirtySixDpIcon() {
         val theme = AyanTheme()
 
-        val metrics = fabMetrics(theme, AyanFabSize.Large)
+        val metrics = fabMetrics(theme, FabSize.Large)
 
         assertEquals(96.dp, metrics.size)
         assertEquals(36.dp, metrics.iconSize)

@@ -19,19 +19,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
-internal class ButtonTonePreviewProvider : PreviewParameterProvider<AyanButtonTone> {
-    override val values: Sequence<AyanButtonTone> = AyanButtonTone.entries.asSequence()
+internal class ButtonTonePreviewProvider : PreviewParameterProvider<ButtonTone> {
+    override val values: Sequence<ButtonTone> = ButtonTone.entries.asSequence()
 }
 
 @Preview(name = "Button matrix – Light", widthDp = 390, locale = "en")
 @Composable
 private fun LightButtonMatrixPreview(
-    @PreviewParameter(ButtonTonePreviewProvider::class) tone: AyanButtonTone,
+    @PreviewParameter(ButtonTonePreviewProvider::class) tone: ButtonTone,
 ) {
     ButtonStatePreviews(tone = tone, dark = false, persian = false)
 }
@@ -44,7 +44,7 @@ private fun LightButtonMatrixPreview(
 )
 @Composable
 private fun DarkButtonMatrixPreview(
-    @PreviewParameter(ButtonTonePreviewProvider::class) tone: AyanButtonTone,
+    @PreviewParameter(ButtonTonePreviewProvider::class) tone: ButtonTone,
 ) {
     ButtonStatePreviews(tone = tone, dark = true, persian = false)
 }
@@ -52,7 +52,7 @@ private fun DarkButtonMatrixPreview(
 @Preview(name = "Button matrix – Light Persian RTL", widthDp = 390, locale = "fa")
 @Composable
 private fun LightPersianButtonMatrixPreview(
-    @PreviewParameter(ButtonTonePreviewProvider::class) tone: AyanButtonTone,
+    @PreviewParameter(ButtonTonePreviewProvider::class) tone: ButtonTone,
 ) {
     ButtonStatePreviews(tone = tone, dark = false, persian = true)
 }
@@ -65,15 +65,15 @@ private fun LightPersianButtonMatrixPreview(
 )
 @Composable
 private fun DarkPersianButtonMatrixPreview(
-    @PreviewParameter(ButtonTonePreviewProvider::class) tone: AyanButtonTone,
+    @PreviewParameter(ButtonTonePreviewProvider::class) tone: ButtonTone,
 ) {
     ButtonStatePreviews(tone = tone, dark = true, persian = true)
 }
 
 @Composable
-private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Boolean) {
+private fun ButtonStatePreviews(tone: ButtonTone, dark: Boolean, persian: Boolean) {
     val theme = remember(dark) {
-        AyanTheme(darkTheme = dark, typography = AyanTypography(SampleFont))
+        AyanTheme(darkTheme = dark, typography = Typography(SampleFont))
     }
     AyanTheme(theme = theme) {
         if (LocalInspectionMode.current) {
@@ -82,7 +82,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 ButtonMatrixHeading(label = tone.galleryLabel())
-                for (state in AyanButtonSpecimenState.entries) {
+                for (state in ButtonSpecimenState.entries) {
                     ButtonPreviewSection(tone, state)
                 }
             }
@@ -98,7 +98,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
                     item {
                         ButtonMatrixHeading(label = tone.galleryLabel())
                     }
-                    items(AyanButtonSpecimenState.entries, key = { state ->
+                    items(ButtonSpecimenState.entries, key = { state ->
                         state.name
                     }) { state ->
                         ButtonPreviewSection(tone, state)
@@ -110,7 +110,7 @@ private fun ButtonStatePreviews(tone: AyanButtonTone, dark: Boolean, persian: Bo
 }
 
 @Composable
-private fun ButtonPreviewSection(tone: AyanButtonTone, state: AyanButtonSpecimenState) {
+private fun ButtonPreviewSection(tone: ButtonTone, state: ButtonSpecimenState) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ButtonMatrixHeading(label = state.galleryLabel())
         ButtonMatrix(tone = tone, state = state, onClick = {})

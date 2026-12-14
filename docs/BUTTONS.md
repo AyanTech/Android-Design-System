@@ -8,10 +8,10 @@ from the active theme, including custom action palettes.
 
 | Component | Content and purpose | Appearance options | Availability |
 | --- | --- | --- | --- |
-| `AyanButton` | A labeled action, optionally with leading/trailing icons | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
-| `AyanIconButton` | An action represented by an icon | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
-| `AyanFab` | An icon-only floating action | Primary or Secondary; three sizes | Always interactive |
-| `AyanExtendedFab` | A floating action with a label and trailing icon | Primary or Secondary; three sizes | Always interactive |
+| `Button` | A labeled action, optionally with leading/trailing icons | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
+| `IconButton` | An action represented by an icon | Filled, Outlined, Text; five tones; five sizes | Ready, Disabled, Loading |
+| `Fab` | An icon-only floating action | Primary or Secondary; three sizes | Always interactive |
+| `ExtendedFab` | A floating action with a label and trailing icon | Primary or Secondary; three sizes | Always interactive |
 
 [Button usage](USAGE.md#buttons) · [Icon Button usage](USAGE.md#icon-buttons) ·
 [FAB usage](USAGE.md#floating-action-buttons)

@@ -17,24 +17,24 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSpecimenState
-import ir.ayantech.designsystem.compose.component.fab.AyanFabSize
-import ir.ayantech.designsystem.compose.component.fab.AyanFabSpecimen
-import ir.ayantech.designsystem.compose.component.fab.AyanFabTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSpecimenState
+import ir.ayantech.designsystem.compose.component.fab.FabSize
+import ir.ayantech.designsystem.compose.component.fab.FabSpecimen
+import ir.ayantech.designsystem.compose.component.fab.FabTone
 import ir.ayantech.designsystem.compose.theme.AyanTheme
-import ir.ayantech.designsystem.compose.theme.AyanTypography
+import ir.ayantech.designsystem.compose.theme.Typography
 
 internal val fabGalleryStates = listOf(
-    AyanButtonSpecimenState.Enabled,
-    AyanButtonSpecimenState.Hovered,
-    AyanButtonSpecimenState.Focused,
-    AyanButtonSpecimenState.Pressed,
+    ButtonSpecimenState.Enabled,
+    ButtonSpecimenState.Hovered,
+    ButtonSpecimenState.Focused,
+    ButtonSpecimenState.Pressed,
 )
 
 @Composable
 internal fun FabMatrix(
-    tone: AyanFabTone,
-    state: AyanButtonSpecimenState,
+    tone: FabTone,
+    state: ButtonSpecimenState,
     onClick: () -> Unit,
 ) {
     val label = stringResource(R.string.fab_gallery_label)
@@ -44,14 +44,14 @@ internal fun FabMatrix(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        for (size in AyanFabSize.entries.reversed()) {
+        for (size in FabSize.entries.reversed()) {
             ButtonMatrixHeading(label = size.galleryLabel())
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val icon = painterResource(R.drawable.sample_icon_button_chevron)
-                AyanFabSpecimen(
+                FabSpecimen(
                     icon = icon,
                     label = null,
                     contentDescription = description,
@@ -60,7 +60,7 @@ internal fun FabMatrix(
                     size = size,
                     state = state,
                 )
-                AyanFabSpecimen(
+                FabSpecimen(
                     icon = icon,
                     label = label,
                     contentDescription = null,
@@ -74,29 +74,29 @@ internal fun FabMatrix(
     }
 }
 
-internal fun AyanFabTone.galleryLabel(): Int {
+internal fun FabTone.galleryLabel(): Int {
     return when (this) {
-        AyanFabTone.Primary -> {
+        FabTone.Primary -> {
             R.string.gallery_primary
         }
 
-        AyanFabTone.Secondary -> {
+        FabTone.Secondary -> {
             R.string.gallery_secondary
         }
     }
 }
 
-private fun AyanFabSize.galleryLabel(): Int {
+private fun FabSize.galleryLabel(): Int {
     return when (this) {
-        AyanFabSize.Small -> {
+        FabSize.Small -> {
             R.string.button_gallery_small
         }
 
-        AyanFabSize.Medium -> {
+        FabSize.Medium -> {
             R.string.button_gallery_medium
         }
 
-        AyanFabSize.Large -> {
+        FabSize.Large -> {
             R.string.button_gallery_large
         }
     }
@@ -114,7 +114,7 @@ private fun AyanFabSize.galleryLabel(): Int {
 private fun FabMatrixPreview() {
     val theme = AyanTheme(
         darkTheme = isSystemInDarkTheme(),
-        typography = AyanTypography(SampleFont),
+        typography = Typography(SampleFont),
     )
     AyanTheme(theme = theme) {
         Column(
@@ -124,7 +124,7 @@ private fun FabMatrixPreview() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            for (tone in AyanFabTone.entries) {
+            for (tone in FabTone.entries) {
                 ButtonMatrixHeading(label = tone.galleryLabel())
                 for (state in fabGalleryStates) {
                     ButtonMatrixHeading(label = state.galleryLabel())

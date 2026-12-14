@@ -41,11 +41,11 @@ internal fun Modifier.fabContainer(
     metrics: FabMetrics,
     appearance: ButtonColors,
     state: ButtonState,
-    size: AyanFabSize,
+    size: FabSize,
     extended: Boolean,
     focused: Boolean,
 ): Modifier {
-    val shape = RoundedCornerShape(theme.radius.radiusLarge)
+    val shape = RoundedCornerShape(theme.radius.large)
     val containerSize = if (extended) {
         Modifier.height(metrics.size)
     } else {
@@ -74,7 +74,7 @@ internal fun Modifier.fabSurface(
     shape: RoundedCornerShape,
     container: Color,
     state: ButtonState,
-    fabSize: AyanFabSize,
+    fabSize: FabSize,
     extended: Boolean,
 ): Modifier {
     val below = state == ButtonState.Hovered || state == ButtonState.Focused
@@ -114,46 +114,46 @@ private class FabGlow(
 )
 
 // Anchor the effect to the physical right edge so wider labels keep the highlight in place.
-private fun fabGlow(size: AyanFabSize, extended: Boolean): FabGlow {
+private fun fabGlow(size: FabSize, extended: Boolean): FabGlow {
     if (extended) {
         val centerFromRight = when (size) {
-            AyanFabSize.Small -> {
+            FabSize.Small -> {
                 -7.5f
             }
 
-            AyanFabSize.Medium -> {
+            FabSize.Medium -> {
                 -23.5f
             }
 
-            AyanFabSize.Large -> {
+            FabSize.Large -> {
                 -22.5f
             }
         }
         val centerFromTop = when (size) {
-            AyanFabSize.Small -> {
+            FabSize.Small -> {
                 73.5f
             }
 
-            AyanFabSize.Medium -> {
+            FabSize.Medium -> {
                 90.5f
             }
 
-            AyanFabSize.Large -> {
+            FabSize.Large -> {
                 94.5f
             }
         }
         return FabGlow(R.drawable.ds_fab_pressed_glow_extended, 369, 317, centerFromRight, centerFromTop)
     }
     return when (size) {
-        AyanFabSize.Small -> {
+        FabSize.Small -> {
             FabGlow(R.drawable.ds_fab_pressed_glow_small, 104, 104, -8f, 36f)
         }
 
-        AyanFabSize.Medium -> {
+        FabSize.Medium -> {
             FabGlow(R.drawable.ds_fab_pressed_glow_standard, 255, 256, -11.5f, 87f, aboveContent = false)
         }
 
-        AyanFabSize.Large -> {
+        FabSize.Large -> {
             FabGlow(R.drawable.ds_fab_pressed_glow_standard, 255, 256, -27.5f, 87f)
         }
     }

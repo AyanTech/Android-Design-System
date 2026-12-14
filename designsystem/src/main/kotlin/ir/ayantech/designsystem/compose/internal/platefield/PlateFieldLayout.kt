@@ -86,9 +86,9 @@ private fun PlateFieldRow(
     val readOnly = mode == TextFieldMode.ReadOnly
     val minimumHeight = size.height * maxOf(1f, LocalDensity.current.fontScale)
     val segmentSpacing = if (readOnly) {
-        AyanTheme.spacing.spaceNone
+        AyanTheme.space.none
     } else {
-        AyanTheme.spacing.spaceSmall
+        AyanTheme.space.small
     }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
@@ -120,7 +120,7 @@ private fun Modifier.plateFieldSurface(
         return this
     }
     val colors = AyanTheme.colors
-    val shape = RoundedCornerShape(AyanTheme.radius.radiusLarge)
+    val shape = RoundedCornerShape(AyanTheme.radius.large)
     val fieldColors = resolveTextFieldColors(
         colors = colors,
         style = style,
@@ -249,6 +249,6 @@ private fun PlateFieldHelperText(text: String?, mode: TextFieldMode, status: Tex
         text = text,
         textColor = textColor,
         iconColor = iconColor,
-        modifier = semantics.padding(top = AyanTheme.spacing.spaceSmall),
+        modifier = semantics.padding(top = AyanTheme.space.small),
     )
 }

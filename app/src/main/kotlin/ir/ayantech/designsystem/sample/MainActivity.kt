@@ -20,11 +20,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.edit
 import androidx.core.view.WindowCompat
-import ir.ayantech.designsystem.compose.theme.AyanActionColors
-import ir.ayantech.designsystem.compose.theme.AyanPrimaryActionPalette
+import ir.ayantech.designsystem.compose.theme.ActionColors
+import ir.ayantech.designsystem.compose.theme.PrimaryActionPalette
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+
     override fun attachBaseContext(newBase: Context) {
         val language = newBase.getSharedPreferences("sample_settings", Context.MODE_PRIVATE)
             .getString("language", null)
@@ -129,20 +130,20 @@ internal val SampleFont = FontFamily(
     Font(R.font.iran_sans_x_fa_num_bold, weight = FontWeight.Bold),
 )
 
-internal val LightSamplePalette = AyanPrimaryActionPalette(
-    enabled = AyanActionColors(Color(0xFF3250B0), Color.White),
-    hovered = AyanActionColors(Color(0xFF294298), Color.White),
-    focused = AyanActionColors(Color(0xFF20357D), Color.White),
-    pressed = AyanActionColors(Color(0xFF294298), Color.White),
-    loading = AyanActionColors(Color(0xFF3250B0), Color.White),
+internal val LightSamplePalette = PrimaryActionPalette(
+    enabled = ActionColors(Color(0xFF3250B0), Color.White),
+    hovered = ActionColors(Color(0xFF294298), Color.White),
+    focused = ActionColors(Color(0xFF20357D), Color.White),
+    pressed = ActionColors(Color(0xFF294298), Color.White),
+    loading = ActionColors(Color(0xFF3250B0), Color.White),
     pressedSubtleContainer = Color(0xFFE9EDFD),
 )
 
-internal val DarkSamplePalette = AyanPrimaryActionPalette(
-    enabled = AyanActionColors(Color(0xFFAFBFFF), Color(0xFF151F49)),
-    hovered = AyanActionColors(Color(0xFFC0CCFF), Color(0xFF151F49)),
-    focused = AyanActionColors(Color(0xFFDCE3FF), Color(0xFF151F49)),
-    pressed = AyanActionColors(Color(0xFFC0CCFF), Color(0xFF151F49)),
-    loading = AyanActionColors(Color(0xFFAFBFFF), Color(0xFF151F49)),
+internal val DarkSamplePalette = PrimaryActionPalette(
+    enabled = ActionColors(Color(0xFFAFBFFF), Color(0xFF151F49)),
+    hovered = ActionColors(Color(0xFFC0CCFF), Color(0xFF151F49)),
+    focused = ActionColors(Color(0xFFDCE3FF), Color(0xFF151F49)),
+    pressed = ActionColors(Color(0xFFC0CCFF), Color(0xFF151F49)),
+    loading = ActionColors(Color(0xFFAFBFFF), Color(0xFF151F49)),
     pressedSubtleContainer = Color(0xFF232D56),
 )

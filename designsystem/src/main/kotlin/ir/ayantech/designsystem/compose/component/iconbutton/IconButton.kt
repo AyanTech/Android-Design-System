@@ -40,10 +40,10 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
-import ir.ayantech.designsystem.compose.component.button.AyanButtonSize
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStatus
-import ir.ayantech.designsystem.compose.component.button.AyanButtonStyle
-import ir.ayantech.designsystem.compose.component.button.AyanButtonTone
+import ir.ayantech.designsystem.compose.component.button.ButtonSize
+import ir.ayantech.designsystem.compose.component.button.ButtonStatus
+import ir.ayantech.designsystem.compose.component.button.ButtonStyle
+import ir.ayantech.designsystem.compose.component.button.ButtonTone
 import ir.ayantech.designsystem.compose.component.button.ButtonState
 import ir.ayantech.designsystem.compose.component.button.resolveButtonAppearance
 import ir.ayantech.designsystem.compose.component.button.resolveButtonState
@@ -62,15 +62,15 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * 48 by 48 dp touch target when parent constraints allow. [modifier] controls host constraints.
  */
 @Composable
-fun AyanIconButton(
+fun IconButton(
     modifier: Modifier = Modifier,
     icon: Painter,
     contentDescription: String? = null,
     onClick: () -> Unit,
-    style: AyanButtonStyle = AyanButtonStyle.Filled,
-    tone: AyanButtonTone = AyanButtonTone.Primary,
-    size: AyanButtonSize = AyanButtonSize.Medium,
-    status: AyanButtonStatus = AyanButtonStatus.Ready,
+    style: ButtonStyle = ButtonStyle.Filled,
+    tone: ButtonTone = ButtonTone.Primary,
+    size: ButtonSize = ButtonSize.Medium,
+    status: ButtonStatus = ButtonStatus.Ready,
 ) {
     val interactionSource = remember {
         MutableInteractionSource()
@@ -79,7 +79,7 @@ fun AyanIconButton(
     val focused by interactionSource.collectIsFocusedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val state = resolveButtonState(status, tone, pressed, focused, hovered)
-    AyanIconButtonContent(
+    IconButtonContent(
         icon = icon,
         description = contentDescription,
         onClick = onClick,
@@ -95,15 +95,15 @@ fun AyanIconButton(
 }
 
 @Composable
-internal fun AyanIconButtonContent(
+internal fun IconButtonContent(
     modifier: Modifier = Modifier,
     icon: Painter,
     description: String?,
     onClick: () -> Unit,
-    style: AyanButtonStyle,
-    tone: AyanButtonTone,
-    size: AyanButtonSize,
-    status: AyanButtonStatus,
+    style: ButtonStyle,
+    tone: ButtonTone,
+    size: ButtonSize,
+    status: ButtonStatus,
     state: ButtonState,
     focused: Boolean,
     interactionSource: MutableInteractionSource,
@@ -129,7 +129,7 @@ internal fun AyanIconButtonContent(
     }
     val focusOutline = if (focused && state == ButtonState.Pressed) {
         val focusAppearance = resolveButtonAppearance(theme, style, tone, size, ButtonState.Focused)
-        val color = if (style == AyanButtonStyle.Filled) {
+        val color = if (style == ButtonStyle.Filled) {
             focusAppearance.container
         } else {
             focusAppearance.icon
@@ -147,7 +147,7 @@ internal fun AyanIconButtonContent(
                     contentDescription = description
                 }
                 role = Role.Button
-                if (status != AyanButtonStatus.Ready) {
+                if (status != ButtonStatus.Ready) {
                     disabled()
                 }
                 if (loadingDescription != null) {
@@ -157,7 +157,7 @@ internal fun AyanIconButtonContent(
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                enabled = status == AyanButtonStatus.Ready,
+                enabled = status == ButtonStatus.Ready,
                 role = Role.Button,
                 onClick = onClick,
             )
@@ -195,7 +195,7 @@ internal fun AyanIconButtonContent(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
 )
 @Composable
-private fun AyanIconButtonPreview() {
+private fun IconButtonPreview() {
     val theme = AyanTheme(darkTheme = isSystemInDarkTheme())
     val icon = painterResource(R.drawable.ds_chevron_end)
     AyanTheme(theme = theme) {
@@ -205,10 +205,10 @@ private fun AyanIconButtonPreview() {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            for (style in AyanButtonStyle.entries) {
+            for (style in ButtonStyle.entries) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (status in AyanButtonStatus.entries) {
-                        AyanIconButton(
+                    for (status in ButtonStatus.entries) {
+                        IconButton(
                             icon = icon,
                             contentDescription = "Continue",
                             onClick = {},
