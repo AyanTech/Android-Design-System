@@ -1075,6 +1075,20 @@ RTL/LTR to the preview host and preserves the component's caller-owned direction
 Library Debug/Release and sample Debug assembly, library Debug lint, and
 `git diff --check` passed. The IDE Preview renderer was not exercised here.
 
+## Input minimum-height contract · 2026-12-14
+
+Recorded the user's rule that input heights such as 40/48/56 dp are minimums,
+not fixed heights. Applies to text, number, plate and multiline inputs, including
+labels, values and supporting text at larger system font scales. Hosts must allow
+the measured component to grow. Decorative icons may retain their geometry.
+
+Source inspection confirms Text/Number fields use `heightIn(min = size.height)`
+and a floating-label layout that includes measured text height. Plate rows use a
+content-based minimum plus intrinsic measurement. Text Area uses a 180 dp surface
+minimum and a font-aware scrollable editor viewport. No production code change
+was needed for this contract clarification. Documentation and `git diff --check`
+were checked; no new runtime verification was performed.
+
 ## Single-line Text Area title · 2026-12-14
 
 The Text Area title now stays on one line and ellipsizes when its available width
