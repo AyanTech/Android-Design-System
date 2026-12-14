@@ -67,4 +67,13 @@
     <string name="text_field_clear">پاک کردن نام و دسته</string>
     <string name="sample_language_english">English</string>
     <string name="sample_language_persian">فارسی</string>
+    <string name="gallery_text_area_demo">نمونه Text Area</string>
+    <string name="text_area_label">توضیحات</string>
+    <string name="text_area_placeholder">متن راهنمای مربوط به مقدار</string>
+    <string name="text_area_helper">می‌توانید متن را در چند خط وارد کنید.</string>
+    <string name="text_area_error">لطفاً توضیحات را بررسی کنید.</string>
+    <string name="text_area_success">توضیحات معتبر است.</string>
+    <string name="text_area_read_only">توضیحات فقط‌خواندنی با عنوان طولانی برای بررسی نمایش متن</string>
+    <string name="text_area_disabled">غیرفعال</string>
+    <string name="text_area_sample">نمونه توضیحات چندخطی.\nمی‌توانید این متن را انتخاب و کپی کنید.</string>
 </resources>

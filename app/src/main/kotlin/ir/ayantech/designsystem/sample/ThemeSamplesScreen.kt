@@ -25,10 +25,11 @@ internal enum class SampleScreen(@StringRes val label: Int) {
     Colors(R.string.gallery_colors),
     Typography(R.string.gallery_typography),
     ButtonDemo(R.string.gallery_button_demo),
-    TextFields(R.string.gallery_text_fields);
+    TextFields(R.string.gallery_text_fields),
+    TextAreaDemo(R.string.gallery_text_area_demo);
 
     companion object {
-        val destinations = listOf(Colors, Typography, ButtonDemo, TextFields)
+        val destinations = listOf(Colors, Typography, ButtonDemo, TextFields, TextAreaDemo)
     }
 }
 
@@ -108,7 +109,7 @@ internal fun ThemeSamplesScreen(
                         }
                     }
 
-                    SampleScreen.Foundations, SampleScreen.ButtonDemo -> {
+                    SampleScreen.Foundations, SampleScreen.ButtonDemo, SampleScreen.TextAreaDemo -> {
                         error("Expected a theme sample screen.")
                     }
                 }

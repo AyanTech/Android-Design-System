@@ -28,6 +28,7 @@ AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
 
 | Component                       | Guide                                          |
 | ------------------------------- | ---------------------------------------------- |
+| Text Area                       | [Usage](docs/TEXT_AREA.md)                     |
 | Button                          | [Usage](docs/USAGE.md#buttons)                 |
 | Icon Button                     | [Usage](docs/USAGE.md#icon-buttons)            |
 | FAB and Extended FAB            | [Usage](docs/USAGE.md#floating-action-buttons) |
@@ -43,6 +44,8 @@ See [theme usage](docs/USAGE.md#use-the-library) and [brand colors](docs/USAGE.m
 
 Run the `app` configuration in Android Studio to explore the theme and components.
 The galleries include Light/Dark and English/Persian examples.
+Open **Text Area demo** from **Theme foundations** for multiline input,
+validation, counters, Read Only, and Disabled examples.
 
 [Run instructions and previews](docs/SAMPLE_APP.md) ·
 [Screenshots](docs/SAMPLE_APP.md#sample-app-screenshots)
@@ -50,6 +53,7 @@ The galleries include Light/Dark and English/Persian examples.
 ## Documentation
 
 - [Library usage and customization](docs/USAGE.md)
+- [Multiline Text Area](docs/TEXT_AREA.md)
 - [Text and number fields](docs/FIELDS.md)
 - [Car and motorcycle plates](docs/PLATE_FIELDS.md)
 - [Button visual guide and accessibility](docs/BUTTONS.md)
