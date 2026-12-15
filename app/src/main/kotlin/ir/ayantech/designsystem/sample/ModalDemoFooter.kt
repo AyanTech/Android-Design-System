@@ -47,7 +47,6 @@ private fun ModalDemoActions(vertical: Boolean, secondary: Boolean, status: Butt
             onClick = onClose,
             modifier = modifier,
             size = ButtonSize.ExtraLarge,
-            maxLines = Int.MAX_VALUE,
             status = status,
         )
     }
@@ -58,7 +57,6 @@ private fun ModalDemoActions(vertical: Boolean, secondary: Boolean, status: Butt
                 onClick = onClose,
                 modifier = modifier,
                 size = ButtonSize.ExtraLarge,
-                maxLines = Int.MAX_VALUE,
                 style = ButtonStyle.Outlined,
             )
         }

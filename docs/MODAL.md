@@ -14,7 +14,6 @@ if (showModal) {
                 label = confirmLabel,
                 onClick = onConfirm,
                 size = ButtonSize.ExtraLarge,
-                maxLines = Int.MAX_VALUE,
             )
         },
     ) {
@@ -51,6 +50,8 @@ separate from the design-system IconButton and has no custom focus border.
   Avoid nested vertical scrollers or lazy lists in the body slot.
 - Compose horizontal or vertical buttons, helper text, images or custom content
   in the slots. Loading and disabled belong to the existing Button API.
+- Button actions retain their original single-line contract. Long labels use
+  ellipsis at constrained widths; the full label remains in accessibility semantics.
 - The footer slot owns its arrangement and spacing. Use 16 dp horizontal or
   12 dp vertical action gaps. The sample uses `ButtonSize.ExtraLarge` for 48 dp
   actions. An app-owned timer is ordinary footer content.

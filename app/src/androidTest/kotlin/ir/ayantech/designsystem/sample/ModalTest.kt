@@ -41,6 +41,7 @@ import ir.ayantech.designsystem.compose.component.button.Button
 import ir.ayantech.designsystem.compose.component.modal.Modal
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import java.util.Locale
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -177,12 +178,13 @@ class ModalTest(private val dark: Boolean, private val rtl: Boolean) {
     }
 
     @Test
-    fun enlargedActionLabelsWrapWithoutTruncation() {
+    fun enlargedActionLabelsRemainSingleLineAndClickable() {
         val label = if (rtl) {
             "تأیید اطلاعات واردشده و ادامه به مرحله بعد"
         } else {
             "Confirm the entered information and continue to the next step"
         }
+        var confirmed = false
         compose.setContent {
             TestTheme {
                 val density = LocalDensity.current.density
@@ -191,15 +193,15 @@ class ModalTest(private val dark: Boolean, private val rtl: Boolean) {
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Button(
                                 label = label,
-                                onClick = {},
+                                onClick = {
+                                    confirmed = true
+                                },
                                 modifier = Modifier.weight(1f),
-                                maxLines = Int.MAX_VALUE,
                             )
                             Button(
                                 label = "Cancel and return to the previous step",
                                 onClick = {},
                                 modifier = Modifier.weight(1f),
-                                maxLines = Int.MAX_VALUE,
                             )
                         }
                     }) {
@@ -215,8 +217,10 @@ class ModalTest(private val dark: Boolean, private val rtl: Boolean) {
                 getResult(results)
             }
 
-        assertTrue(results.single().lineCount > 1)
-        assertFalse(results.single().hasVisualOverflow)
+        assertEquals(1, results.single().lineCount)
+        assertTrue(results.single().isLineEllipsized(0))
+        compose.onNodeWithText(label).assertIsDisplayed().performClick()
+        assertTrue(confirmed)
     }
 
     @Test
@@ -236,8 +240,8 @@ class ModalTest(private val dark: Boolean, private val rtl: Boolean) {
                         title = title,
                         footer = {
                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Button(label = "Confirm", onClick = {}, maxLines = Int.MAX_VALUE)
-                                Button(label = "Cancel", onClick = {}, maxLines = Int.MAX_VALUE)
+                                Button(label = "Confirm", onClick = {})
+                                Button(label = "Cancel", onClick = {})
                                 BasicText("Time remaining: 02:14", style = AyanTheme.current.typography.text4Regular)
                             }
                         },

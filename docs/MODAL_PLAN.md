@@ -316,3 +316,21 @@ come from live canvas renders and the Properties panel, rather than generated co
   idle/active/idle transition.
 - All 119 library unit tests, library/sample Debug builds, both Debug lint tasks
   and `git diff --check` pass.
+
+
+## Restore single-line Button contract · 2026-12-15
+
+- At the user's request, restored Button.kt byte-for-byte from the parent of
+  modal commit `c88b2bb` and removed the added ButtonContent.kt. This explicitly
+  rolls back both the optional maxLines API and the accompanying file extraction.
+- Removed every use of that API from Modal KDoc/previews, sample footer, device
+  tests and current usage examples. Modal actions use the unchanged single-line
+  Button contract with ellipsis when constrained.
+- Replaced the wrapping regression with a 200% font case that verifies one line,
+  ellipsis and a working confirmation callback in Light/Dark and LTR/RTL.
+  Existing compact-window, scrolling and keyboard coverage remains in place.
+- All 119 library unit tests, both module Debug builds and lint tasks, test APK
+  assembly and `git diff --check` pass. The physical device reports `OK (36 tests)`.
+- The original modal commit/history and the user's pending AGENTS.md edits are
+  preserved. This follow-up supersedes the earlier multiline Button adaptation
+  recorded above.

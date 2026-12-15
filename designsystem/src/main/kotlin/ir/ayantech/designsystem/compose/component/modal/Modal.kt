@@ -31,7 +31,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * Focus stays in the dialog.
  * [onDismissRequest] handles Close, Back and permitted outside taps; it never confirms an action.
  * Null [title] omits the entire header, including Close. Body text defaults to 14/24 sp Regular.
- * Text-bearing content must wrap and grow; use `Button(maxLines = Int.MAX_VALUE)` for actions.
+ * Button actions remain single-line and ellipsize when their width is constrained.
  * Supply localized content and compose existing buttons in [footer]. Avoid nested vertical scrollers.
  */
 @Composable
@@ -100,13 +100,11 @@ private fun ModalConstrainedPreview() {
                         label = "Confirm all entered information",
                         onClick = {},
                         modifier = Modifier.fillMaxWidth(),
-                        maxLines = Int.MAX_VALUE,
                     )
                     Button(
                         label = "Return to the previous step",
                         onClick = {},
                         modifier = Modifier.fillMaxWidth(),
-                        maxLines = Int.MAX_VALUE,
                     )
                 }
             },
