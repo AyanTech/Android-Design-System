@@ -6,7 +6,7 @@ import android.graphics.Paint
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,7 +47,7 @@ internal fun Modifier.fabContainer(
 ): Modifier {
     val shape = RoundedCornerShape(theme.radius.large)
     val containerSize = if (extended) {
-        Modifier.height(metrics.size)
+        Modifier.heightIn(min = metrics.size)
     } else {
         Modifier.size(metrics.size)
     }

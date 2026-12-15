@@ -12,4 +12,9 @@
     <string name="ayan_plate_motorcycle_serial">Five motorcycle plate serial digits</string>
     <string name="ayan_plate_region_mark" translatable="false">ایران</string>
     <string name="ayan_plate_letter_placeholder" translatable="false">الف</string>
+    <string name="ayan_text_area_error">Invalid input</string>
+    <string name="ayan_preview_text_area_label">Description of the request and its expected outcome</string>
+    <string name="ayan_preview_text_area_placeholder">Enter a multiline description</string>
+    <string name="ayan_preview_text_area_helper">Include enough detail to help us understand your request.</string>
+    <string name="ds_text_area_counter">%1$d/%2$d</string>
 </resources>

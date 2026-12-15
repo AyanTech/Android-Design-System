@@ -47,4 +47,15 @@
     <string name="plate_gallery_valid_plate">The plate number is valid.</string>
     <string name="plate_gallery_car_helper">Enter the digits and choose the plate letter.</string>
     <string name="plate_gallery_motorcycle_helper">Enter the two digit groups.</string>
+    <string name="text_area_gallery_title">Text Area gallery</string>
+    <string name="text_area_specimen_title">Title</string>
+    <string name="text_area_specimen_placeholder">Placeholder text for the value</string>
+    <string name="text_area_specimen_helper">Supporting text appears here.</string>
+    <string name="text_area_specimen_body">Lorem ipsum is sample text used to compare the multiline input with the design. The caller owns this value and can edit, select, copy, and paste it. This paragraph demonstrates wrapping and scrolling inside a constrained text area.</string>
+    <string name="text_area_gallery_ltr">English · LTR</string>
+    <string name="text_area_gallery_rtl">فارسی · RTL</string>
+    <string name="text_area_gallery_width">Sample width</string>
+    <string name="text_area_gallery_full_width">Full width</string>
+    <string name="text_area_gallery_width_dp">%1$d dp</string>
+    <string name="text_area_gallery_size_note">One component size: minimum surface height 180 dp. Width follows available space.</string>
 </resources>

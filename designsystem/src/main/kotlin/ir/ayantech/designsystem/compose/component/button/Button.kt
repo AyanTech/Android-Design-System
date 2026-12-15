@@ -65,13 +65,6 @@ fun Button(
     leadingIcon: Painter? = null,
     trailingIcon: Painter? = null,
 ) {
-    val interactionSource = remember {
-        MutableInteractionSource()
-    }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
-    val hovered by interactionSource.collectIsHoveredAsState()
-    val state = resolveButtonState(status, tone, pressed, focused, hovered)
     ButtonContent(
         label = label,
         onClick = onClick,
@@ -80,8 +73,7 @@ fun Button(
         tone = tone,
         size = size,
         status = status,
-        state = state,
-        interactionSource = interactionSource,
+        state = null,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
     )
@@ -96,19 +88,25 @@ internal fun ButtonContent(
     tone: ButtonTone,
     size: ButtonSize,
     status: ButtonStatus,
-    state: ButtonState,
-    interactionSource: MutableInteractionSource,
+    state: ButtonState?,
     leadingIcon: Painter?,
     trailingIcon: Painter?,
 ) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val actualFocused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val resolvedState = state ?: resolveButtonState(status, tone, pressed, actualFocused, hovered)
     val theme = AyanTheme.current
-    val appearance = remember(theme, style, tone, size, state) {
-        resolveButtonAppearance(theme, style, tone, size, state)
+    val appearance = remember(theme, style, tone, size, resolvedState) {
+        resolveButtonAppearance(theme, style, tone, size, resolvedState)
     }
     val metrics = remember(theme, size) {
         buttonMetrics(theme, size)
     }
-    val loading = state == ButtonState.Loading
+    val loading = resolvedState == ButtonState.Loading
     val loadingDescription = if (loading) {
         stringResource(R.string.ayan_button_loading)
     } else {

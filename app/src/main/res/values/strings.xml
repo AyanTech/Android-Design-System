@@ -67,4 +67,13 @@
     <string name="text_field_clear">Clear name and category</string>
     <string name="sample_language_english">English</string>
     <string name="sample_language_persian">فارسی</string>
+    <string name="gallery_text_area_demo">Text Area demo</string>
+    <string name="text_area_label">Description</string>
+    <string name="text_area_placeholder">Enter a description</string>
+    <string name="text_area_helper">You can enter multiple lines.</string>
+    <string name="text_area_error">Please review the description.</string>
+    <string name="text_area_success">The description is valid.</string>
+    <string name="text_area_read_only">Read only description with a long label</string>
+    <string name="text_area_disabled">Disabled</string>
+    <string name="text_area_sample">A multiline description.\nSelect and copy this text.</string>
 </resources>

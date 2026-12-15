@@ -28,17 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.error
-import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
@@ -46,9 +38,8 @@ import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
-import ir.ayantech.designsystem.compose.internal.textfield.TextFieldHelperTextContent
+import ir.ayantech.designsystem.compose.component.helpertext.HelperText
 import ir.ayantech.designsystem.compose.internal.textfield.resolveTextFieldColors
-import ir.ayantech.designsystem.compose.internal.textfield.resolveTextFieldHelperTextColor
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 @Composable
@@ -59,6 +50,7 @@ internal fun PlateFieldLayout(
     status: TextFieldStatus,
     helperText: String?,
     modifier: Modifier = Modifier,
+    minimumContentHeight: Dp = 0.dp,
     content: @Composable RowScope.(Boolean) -> Unit,
 ) {
     Column(
@@ -66,8 +58,19 @@ internal fun PlateFieldLayout(
             .fillMaxWidth()
             .plateFieldSemantics(mode, status, helperText),
     ) {
-        PlateFieldRow(size, style, mode, status, content)
-        PlateFieldHelperText(helperText, mode, status)
+        PlateFieldRow(size, style, mode, status, minimumContentHeight, content)
+        if (helperText != null) {
+            val helperColors = resolvePlateHelperColors(AyanTheme.colors, mode, status)
+            HelperText(
+                text = helperText,
+                textStyle = AyanTheme.typography.text8Medium.copy(color = helperColors.text),
+                icon = painterResource(R.drawable.ds_text_field_helper),
+                iconColor = helperColors.icon,
+                modifier = Modifier
+                    .plateHelperSemantics(mode, status)
+                    .padding(top = AyanTheme.space.small),
+            )
+        }
     }
 }
 
@@ -77,6 +80,7 @@ private fun PlateFieldRow(
     style: TextFieldStyle,
     mode: TextFieldMode,
     status: TextFieldStatus,
+    minimumContentHeight: Dp,
     content: @Composable RowScope.(Boolean) -> Unit,
 ) {
     val interactionSource = remember {
@@ -84,7 +88,6 @@ private fun PlateFieldRow(
     }
     val hovered by interactionSource.collectIsHoveredAsState()
     val readOnly = mode == TextFieldMode.ReadOnly
-    val minimumHeight = size.height * maxOf(1f, LocalDensity.current.fontScale)
     val segmentSpacing = if (readOnly) {
         AyanTheme.space.none
     } else {
@@ -98,7 +101,7 @@ private fun PlateFieldRow(
                     interactionSource = interactionSource,
                     enabled = mode == TextFieldMode.Editable,
                 )
-                .heightIn(min = minimumHeight)
+                .heightIn(min = maxOf(size.height, minimumContentHeight))
                 .height(IntrinsicSize.Min)
                 .plateFieldSurface(style, mode, status),
             horizontalArrangement = Arrangement.spacedBy(segmentSpacing),
@@ -132,35 +135,6 @@ private fun Modifier.plateFieldSurface(
     return clip(shape)
         .background(fieldColors.container)
         .border(1.dp, colors.border.gray1, shape)
-}
-
-@Composable
-private fun Modifier.plateFieldSemantics(
-    mode: TextFieldMode,
-    status: TextFieldStatus,
-    helperText: String?,
-): Modifier {
-    val errorMessage = if (mode == TextFieldMode.Editable && status == TextFieldStatus.Error) {
-        helperText ?: stringResource(R.string.ayan_text_field_error)
-    } else {
-        null
-    }
-    val successMessage = if (mode == TextFieldMode.Editable && status == TextFieldStatus.Success) {
-        helperText ?: stringResource(R.string.ayan_text_field_success)
-    } else {
-        null
-    }
-    return semantics {
-        isTraversalGroup = true
-        if (errorMessage != null) {
-            liveRegion = LiveRegionMode.Polite
-            error(errorMessage)
-        }
-        if (successMessage != null) {
-            liveRegion = LiveRegionMode.Polite
-            stateDescription = successMessage
-        }
-    }
 }
 
 @Composable
@@ -198,57 +172,4 @@ private fun PlateBadge(size: TextFieldSize, readOnly: Boolean) {
             modifier = Modifier.size(badgeWidth, size.height),
         )
     }
-}
-
-@Composable
-private fun PlateFieldHelperText(text: String?, mode: TextFieldMode, status: TextFieldStatus) {
-    if (text == null) {
-        return
-    }
-    val colors = AyanTheme.colors
-    val textColor = when (mode) {
-        TextFieldMode.Disabled -> {
-            colors.text.disabled
-        }
-
-        TextFieldMode.ReadOnly -> {
-            colors.text.gray1
-        }
-
-        TextFieldMode.Editable -> {
-            resolveTextFieldHelperTextColor(colors, mode, status)
-        }
-    }
-    val iconColor = when {
-        mode == TextFieldMode.Disabled -> {
-            colors.icon.disabled
-        }
-
-        mode == TextFieldMode.ReadOnly -> {
-            colors.text.gray1
-        }
-
-        status == TextFieldStatus.Error -> {
-            colors.icon.error
-        }
-
-        status == TextFieldStatus.Success -> {
-            colors.icon.success
-        }
-
-        else -> {
-            colors.icon.gray1
-        }
-    }
-    val semantics = if (mode == TextFieldMode.Editable && status != TextFieldStatus.None) {
-        Modifier.clearAndSetSemantics {}
-    } else {
-        Modifier
-    }
-    TextFieldHelperTextContent(
-        text = text,
-        textColor = textColor,
-        iconColor = iconColor,
-        modifier = semantics.padding(top = AyanTheme.space.small),
-    )
 }

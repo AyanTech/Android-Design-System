@@ -819,3 +819,322 @@ not open UI, clear numeric focus explicitly, or emit value changes. Retained
 letterOptions in the public API pending the modal/spinner design decision.
 Debug/Release library assembly, Debug sample assembly, both Debug lint tasks,
 all 80 library unit tests, and `git diff --check` passed.
+
+## Text Area · 2026-12-13
+
+### Scope and source evidence
+
+- Base: `master` at `0e6aad8`; implementation branch `feature/mj/text-area`
+  in the isolated `text-area/Android-Design-System` worktree. The user's main
+  checkout and other branches are outside this task.
+- Inspected repository instructions, shared Android/team quality and architecture
+  rules, current theme/button consumers, README, active plan, and build scripts.
+  No nested AGENTS.md or CI configuration was present. The historical
+  `DESIGN_SYSTEM_BUTTON_PROPOSAL.md` is absent from this base; theme and button
+  behavior use the committed source and plan as the reference.
+- Source: [Text Area board, 5933:91](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=5933-91).
+  Figma MCP is unavailable in this session. After the user completed the browser
+  CAPTCHA and requested continuation, inspection used live browser Properties,
+  the layer hierarchy, and the export Preview image. A direct export download
+  failed; no design screenshot is used as an implementation asset.
+- The component set has 11 variants: Default, Focused, Error, and Read Only with
+  empty/populated values; empty Hovered and Disabled; populated Success.
+  `Filled text` means value presence, not a surface style. Android also supports
+  other value/state combinations without introducing extra visual variants.
+- All inspected Input layers: width fills the 383 px specimen, height 180 px,
+  Medium radius, 1 px border, Large top padding, X-large other padding,
+  and Large internal gap. Theme mapping is 8 dp radius, 12 dp top/gap,
+  and 16 dp other padding. Header is 24 px; body is 351 by 116 px.
+- Default Input `5918:5658`: Layer/layer 2, Border/border-gray 2 (`#B6B6B6`).
+  Hover uses border-gray 1 (`#797979`). Read Only `5930:21961` / `5920:6521`
+  and Disabled `5918:6413` use border-disabled (`#C3C3C3`). Error
+  `5918:5950` / `5918:6046` uses border-error (`#E51B10`); Focused
+  `5918:5877` / `5918:5694` uses border-primary (`#2ECC6D`); Success
+  `5922:6565` uses border-success (`#44BBA3`). All use Layer/layer 2.
+- Default placeholder and populated text use the component-local Medium 12/20
+  style; placeholder is text-helpertext (`#9E9E9E`), populated text is
+  text-gray 3 (`#797979`). Title is Medium 12/20 text-gray 3, with Error using
+  text-error. Counter is Light 12/18 text-gray 3. Helper is Medium 10/16;
+  Error helper uses text-error. Its container adds 4 px top padding.
+- Header supports optional 24 px info/search instances; helper supports a 16 px
+  icon. Android exposes decorative painter slots and does not substitute a
+  different icon. No new icon asset or default icon is bundled.
+
+### Implementation decisions
+
+- Added `AyanTextArea` in `compose.component.textarea`, following the public
+  naming used by the selected master baseline. Kept color resolution separate
+  from Compose rendering in one focused internal file.
+- Value, validation, localized helper/counter strings, length policy, and icon
+  selection belong to the consumer. Focus/hover are resolved inside the input.
+  Disabled and Read Only override validation styling; Error/Success override
+  focus/hover. Read Only retains Compose selection/copy semantics.
+- Kept the 180 dp default minimum, with a five-line scrolling Compose editor.
+  Large fonts and wrapping header/helper content can increase height. Width is
+  constrained by the caller rather than fixed to Figma's 383 px specimen.
+- Applied the verified local 20 sp line height without changing shared typography.
+  Dark resolves existing theme roles; no independent Dark master was verified.
+- Added a gallery destination with editable, Error, Success, Read Only, and
+  Disabled samples, localized English/Persian resources, and Light/Dark RTL /
+  narrow large-font Compose previews. No business/domain layer, dependency,
+  build-version change, or automated screenshot/UI test suite was introduced.
+
+### Verification
+
+- [x] Both Debug assemblies and both Debug lint tasks passed; app assembly also
+  ran `checkDebugAarMetadata`. Library lint: zero errors and six existing
+  dependency-version warnings. Team pins were preserved.
+- [x] All 58 library unit tests passed, including eight new independent scenarios for
+  default/hover/focus, semantic feedback priority, disabled/read-only precedence,
+  and Dark theme role resolution.
+- [x] Installed and ran Debug on a separate Pixel 10 Pro XL emulator, Android 16,
+  API 36, 480 dpi. The connected physical device was not modified.
+- [x] Entered eight lines through keyboard input. The complete value was retained,
+  the editor scrolled, and its surface remained 540 px / 180 dp high. A shorter
+  two-line input updated the sample counter to `22/100`.
+- [x] A Read Only edit attempt retained its value. Selected all Read Only text
+  with the keyboard, copied it, and pasted into the editable field; the resulting
+  Persian multiline value matched the source exactly. The Disabled input exposed
+  `enabled=false` and no focus in the accessibility hierarchy.
+- [x] Inspected Light English and Dark Persian RTL screenshots. Label/body
+  alignment and the counter followed logical start/end. Checked the localized
+  labels and editable/disabled nodes in the accessibility hierarchy. TalkBack's
+  spoken output and physical pointer hover were not tested.
+- [x] Set the emulator to 320 dp width and 180% font scale. The editable surface
+  grew from 180 dp to approximately 249 dp; Persian text, helpers, and the long
+  Read Only label wrapped without overlap. Restored font scale, display size,
+  app locale, and Light appearance, then stopped the emulator started for this task.
+- [x] Reread all scoped changes, checked XML resource names/duplicates and new
+  Kotlin whitespace/final newlines, and ran `git diff --check`. No formatter is
+  configured in this baseline. No commits, pushes, or Merge Requests were created.
+
+Source comparison is based on live Light Properties and the Error export Preview,
+not a pixel-identical audit of all variants. Default/error geometry and theme
+roles have direct evidence; Read Only/Disabled content and uninspected interaction
+combinations use documented Android behavior. Independent Dark source parity,
+exact glyph/raster identity, and every optional icon configuration remain outside
+that evidence.
+
+
+### Dark color audit completion · 2026-12-13
+
+Closed the Text Area Dark color verification gap through the semantic-token chain,
+without requiring an independent Dark component master. Inspected the active
+[Design System Colors section](https://www.figma.com/design/dpnhAM5aPuylRBfMqQ1p2c/Central--Design-System?node-id=7803-45645)
+and its Design system / Dark A swatches. All 18 consumed roles match the project:
+Layer level2; Text gray3, helperText, disabled, onDisabled, primary, error, success;
+Border gray1, gray2, disabled, primary, error, success; Icon gray1, disabled, error,
+success. Performed 36 targeted Text Area binding checks and 86 rendered color-region
+checks across 11 Dark specimens. All passed. Font identity remains a separate item.
+
+### Structure and recomposition review · 2026-12-13
+
+Reviewed Text Area against the existing Button/FAB entry point, appearance,
+content, debug specimen, and Preview conventions. Kept the public signature and
+caller-owned value, status, localized labels, and counter policy unchanged.
+
+- Extracted header/editor decoration, supporting text, typography, and the public
+  validation enum into focused files. The entry point now coordinates interaction
+  observation, the controlled Compose editor, and accessibility semantics.
+- Centralized state precedence before resolving colors. Disabled precedes Read Only,
+  validation precedes focus/hover, and focus precedes hover. No business rules or
+  additional observable state were introduced.
+- Remembered appearance by theme/availability/validation/interaction inputs, without
+  keying it to the typed value. Remembered styles by their actual typography and
+  color inputs; absent placeholders/counters do not allocate their styles.
+- Passed only the colors required by the header, label, body, and helper. Kept each
+  sample's editable value inside its own composable to limit invalidation scope.
+  No derivedStateOf, state holder, generic factory, new dependency, or build pin was
+  needed. The existing public parameter order is retained for caller compatibility.
+- Separated Activity hosting from the debug specimen. Synthetic focus/hover events
+  now have matching exit events when the effect is cancelled or its state changes.
+- Added eight static empty/populated specimen Preview cases in Light LTR, Light RTL,
+  and Dark RTL, plus library-only previews without icons, with a long localized
+  label and narrow/large-font RTL. Usage previews explicitly select the dark UI
+  configuration. Focus/hover are verified in the runtime specimen.
+- Added eight independent AAA regression tests for inactive-state precedence and
+  verified Dark roles. TextAreaAppearanceTest now has 16 cases; all 66 library unit
+  tests pass. Expectations use inspected color values, not the resolver itself.
+
+Verification: both Debug assemblies and both Debug lint tasks passed; lint reported
+zero errors (six library warnings and four sample warnings). A temporary Gradle
+init script generated Compose compiler reports without changing build files.
+TextAreaAppearance is stable, and the public renderer, header, label, body, helper,
+and sample entry points are restartable/skippable. Painter parameters retain their
+compiler-reported instability; no false stability annotation or wrapper was added.
+This establishes skipping eligibility, not measured frame-time or recomposition counts.
+
+Installed the final Debug APK and compared all 11 Light and 11 Dark specimens with
+the pre-refactor captures. Nineteen field/helper crops were pixel-identical; three
+Dark differences were restricted to the native cursor rectangle from the baseline's
+real-focus state. No layout, text, icon, or role-color regression was observed.
+Real focus and multiline editing passed with one exposed editor. Temporary emulator
+font/display settings were restored. Preview sources compiled; the IDE Preview
+renderer and runtime profiling were not exercised. No UI/screenshot test suite or
+benchmark infrastructure was added. Reread the scoped changes and passed
+`git diff --check`. No commits, pushes, or branch changes were made.
+
+
+### Text Area documentation · 2026-12-13
+
+Added [the standalone Text Area guide](docs/TEXT_AREA.md) using the component
+usage/visual-guide pattern: controlled input and validation examples, the public
+parameter contract, state and accessibility rules, geometry, semantic Dark color
+provenance, Preview entry points, debug intent extras, source responsibilities,
+and verification commands. Shortened the README section to guide links and added
+the Text Area files to its sample source guide. Restored the package-layout
+section targeted by the existing architecture reference.
+
+Added native-size component/helper crops for English LTR and Persian RTL in Light
+and Dark. Each screenshot stacks empty Default above populated Error. English
+captures came from the installed final Debug APK; Persian captures reuse the
+verified final-refactor runtime images from the same date and configuration.
+Display settings were restored after capture. Checked screenshot content,
+Markdown file/anchor/image references, API and intent names against source, and
+`git diff --check`. This follow-up changed documentation/images only; build/test
+results remain those recorded in the structure review above.
+
+## Text Area worktree integration · 2026-12-14
+
+Transferred the uncommitted Text Area work from `feature/mj/text-area` at
+`0e6aad8` into the existing `feature/mj/button` checkout at `6f18499`.
+The source worktree remains unchanged. Resolved shared-file conflicts while
+retaining Text/Number/Plate fields, their resources and gallery entry points.
+Adapted the transferred theme/button references to the current renamed APIs;
+the Text Area component API and behavior remain those from its source worktree.
+Preserved its guide, screenshots, previews, tests and dated verification history.
+The condensed README retains its current structure and links to the Text Area
+guide, with the source package inventory integrated alongside existing components.
+
+Verification: Debug assembly and lint for both modules passed, all 96 library
+unit tests passed, and `git diff --check` passed. Checked that pre-existing string
+resource entries were retained and the source worktree's diff was unchanged.
+No emulator was running during this transfer, so no new runtime/Figma parity
+claim is made. Existing runtime evidence above belongs to the source iteration.
+No branch change, commit, push or source-worktree cleanup was performed.
+
+## Text Area API naming · 2026-12-14
+
+Renamed `AyanTextArea`, `AyanTextAreaValidation` and the library preview to
+`TextArea`, `TextAreaValidation` and `TextAreaPreview`. Updated matching filenames,
+imports, sample calls, existing tests and the usage guide. The change only removes
+the component prefix; theme hosting, rendering and interaction logic are retained.
+
+Verification: both Debug assemblies and lint tasks passed; all 96 library unit
+tests passed. Prefix-normalized source comparison confirmed unchanged component
+logic. `git diff --check` passed. No commit or push was performed.
+
+## Text Area gallery controls · 2026-12-14
+
+Added interactive Light/Dark and English LTR/Persian RTL controls to the Debug
+Text Area Activity. Added host widths of 320 dp, 383 dp and full available width;
+these are constrained sample widths, not new component size variants. Text Area
+retains its existing minimum 180 dp surface and font-scaling behavior. Intent
+extras remain initial values. Selections and specimen edits use saveable state;
+changing appearance, language or width retains edited text. Static previews
+retain their prior layout without controls.
+
+Verification: sample Debug assembly/lint and all 96 library unit tests passed.
+On the API 37 emulator, changing all appearance/direction/width options retained
+`RetainedText`. Measured editor widths were 954 px for the constrained design
+sample, 840 px for 320 dp, and 954 px for available full width. Inspected Light
+LTR and Dark RTL captures. `git diff --check` passed. No commit or push was made.
+
+## Text Area preview coverage · 2026-12-14
+
+Expanded the app usage and state previews to all four Light/Dark and LTR/RTL
+combinations. The static state provider now includes empty and populated Default,
+Error, Success, Read Only and Disabled cases. Added constrained host previews
+showing actual 320 dp and 383 dp content widths, full width, and Dark RTL at
+180% font scale. Library previews also cover both appearances in both directions.
+Hover/focus remain runtime interaction checks rather than static state claims.
+
+Verification: Debug assembly and lint for both modules passed, and
+`git diff --check` passed. Preview declarations compile; the Android Studio
+Preview renderer was not exercised. Production component behavior was unchanged;
+no unit tests were added or rerun for these preview-only changes.
+
+## Component-local Text Area previews · 2026-12-14
+
+Moved the five library previews into the main `TextArea.kt` file beside the
+component. Moved their localized strings from Debug-only resources into the
+main strings resources so Release also resolves the preview declarations.
+Removed the separate library preview file and updated the guide link. Sample
+usage/state/width previews remain supplemental. Recorded the user's convention
+in AGENTS.md: every component keeps its previews in its own main Kotlin file.
+
+Verification: library Debug/Release assembly, sample Debug assembly, both Debug
+lint tasks, and `git diff --check` passed. The IDE Preview renderer was not used.
+
+## Text Area preview layout direction · 2026-12-14
+
+The Persian preview translated resources but retained an LTR Compose layout in
+the user's IDE capture. The component-local preview now explicitly provides
+`LocalLayoutDirection` from its localized Android configuration. This scopes
+RTL/LTR to the preview host and preserves the component's caller-owned direction.
+Library Debug/Release and sample Debug assembly, library Debug lint, and
+`git diff --check` passed. The IDE Preview renderer was not exercised here.
+
+## Input minimum-height contract · 2026-12-14
+
+Recorded the user's rule that input heights such as 40/48/56 dp are minimums,
+not fixed heights. Applies to text, number, plate and multiline inputs, including
+labels, values and supporting text at larger system font scales. Hosts must allow
+the measured component to grow. Decorative icons may retain their geometry.
+
+Source inspection confirms Text/Number fields use `heightIn(min = size.height)`
+and a floating-label layout that includes measured text height. Plate rows use a
+content-based minimum plus intrinsic measurement. Text Area uses a 180 dp surface
+minimum and a font-aware scrollable editor viewport. No production code change
+was needed for this contract clarification. Documentation and `git diff --check`
+were checked; no new runtime verification was performed.
+
+## Single-line Text Area title · 2026-12-14
+
+The Text Area title now stays on one line and ellipsizes when its available width
+is exceeded, as requested. The accessible name retains the full label. Body and
+helper text remain multiline. Updated the API/layout documentation and marked
+the earlier wrapping-title scaling capture as historical.
+
+Verification: Debug sample assembly, both Debug lint tasks, all 100 library unit
+tests, and `git diff --check` passed. On the API 37 emulator, inspected long titles
+at 320 dp content width and 200% system font in English LTR and Persian RTL:
+titles stayed single-line without colliding with the counter or body. Restored
+the font scale and removed the temporary runtime host afterward.
+
+### Text Area length limit — 2026-12-14
+
+- Replace the caller-formatted `counter` argument with nullable `maxLength`.
+- Generate the counter internally and reject oversized typing/paste edits; retain caller-owned validation.
+- Cover unlimited input, exact limits, paste, replacement, deletion, zero, invalid limits, Unicode and recovery from externally supplied over-limit values with unit tests.
+- Verification: 114 unit tests passed; emulator typing stopped at 100, additional input was rejected, deletion/retyping worked, and the counter showed 100/100. Oversized paste is covered by a unit test.
+
+### Text Area status naming — 2026-12-14
+
+- Rename `TextAreaValidation` to `TextAreaStatus`, including its file, consumers, tests and API documentation.
+- Preserve the `validation` parameter, enum entries and behavior.
+
+### Text Area status parameter — 2026-12-14
+
+- Rename the Text Area `validation` parameter to `status` across the component, internal helpers, sample calls, tests and API documentation.
+- Preserve status defaults, appearance precedence and accessibility behavior.
+
+### Internal Text Area interactions — 2026-12-14
+
+- Remove the public `interactionSource` parameter and remember the shared focus/hover source inside TextArea.
+- Use real focus requests in the Focused gallery specimen; Hovered now requires a pointer over the editor instead of injecting synthetic interactions.
+
+### Text Area color naming — 2026-12-14
+
+- Rename TextAreaAppearance and its file to TextAreaColors, resolveTextAreaAppearance to resolveTextAreaColors, and component/decoration/test variables to colors.
+- Rename the regression suite to TextAreaColorsTest and update the documentation links and test command.
+- Preserve all color tokens, state precedence and rendering behavior.
+
+### Measured Text Area body growth — 2026-12-14
+
+- Replace the fontScale-multiplied fixed editor height with heightIn(min = 116.dp).
+- Let actual value/placeholder layout determine body growth; preserve the 180 dp minimum surface.
+- Verified seven emulator cases at width 320 dp: English short/eight-line text at font scales 1.0 and 2.0, Persian RTL short/eight-line text and multiline placeholder at 2.0.
+- At 2.0, English short/eight-line surfaces measured 526/1061 px and Persian 528/1065 px. All helper and following-content bounds remained below the editor. Inspected both long-text screenshots; all eight lines were visible.
+- Library Debug/Release, app Debug, 114 unit tests, library/app lint and diff checks passed. Removed the temporary audit activity and restored emulator font settings.
+- Live multiline typing at font scale 2.0 also grew the surface from 526 to 1061 px. Reinstalled the final sample without the temporary audit host.

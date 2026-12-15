@@ -1,8 +1,6 @@
 package ir.ayantech.designsystem.compose.component.button
 
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 
@@ -44,9 +42,6 @@ fun ButtonSpecimen(
             trailingIcon = trailingIcon,
         )
     } else {
-        val interactionSource = remember {
-            MutableInteractionSource()
-        }
         ButtonContent(
             label = label,
             onClick = onClick,
@@ -56,7 +51,6 @@ fun ButtonSpecimen(
             size = size,
             status = state.status,
             state = appearance,
-            interactionSource = interactionSource,
             leadingIcon = leadingIcon,
             trailingIcon = trailingIcon,
         )

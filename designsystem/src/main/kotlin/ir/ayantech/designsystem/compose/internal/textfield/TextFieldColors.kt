@@ -3,6 +3,7 @@ package ir.ayantech.designsystem.compose.internal.textfield
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.LayoutDirection
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldMode
+import ir.ayantech.designsystem.compose.component.textfield.TextFieldSize
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStatus
 import ir.ayantech.designsystem.compose.component.textfield.TextFieldStyle
 import ir.ayantech.designsystem.compose.theme.color.Colors
@@ -83,6 +84,54 @@ internal fun resolveTextFieldColors(
 
         else -> {
             defaultColors
+        }
+    }
+}
+
+internal fun resolveHelperTextColor(
+    colors: Colors,
+    mode: TextFieldMode,
+    status: TextFieldStatus,
+): Color {
+    return when {
+        mode != TextFieldMode.Editable || status == TextFieldStatus.None -> {
+            colors.text.helperText
+        }
+
+        status == TextFieldStatus.Error -> {
+            colors.text.error
+        }
+
+        else -> {
+            colors.text.success
+        }
+    }
+}
+
+internal fun resolveHelperIconColor(
+    colors: Colors,
+    style: TextFieldStyle,
+    size: TextFieldSize,
+    mode: TextFieldMode,
+    status: TextFieldStatus,
+): Color {
+    val activeStatus = mode == TextFieldMode.Editable && status != TextFieldStatus.None
+    val subdued = mode != TextFieldMode.Editable && style == TextFieldStyle.Filled && size == TextFieldSize.Small
+    return when {
+        subdued -> {
+            colors.icon.disabled
+        }
+
+        !activeStatus -> {
+            colors.icon.gray1
+        }
+
+        status == TextFieldStatus.Error -> {
+            colors.icon.error
+        }
+
+        else -> {
+            colors.icon.success
         }
     }
 }

@@ -44,18 +44,18 @@ internal fun CarPlateFieldContent(
     val minimumWidths = carPlateMinimumWidths()
     PlateFieldLayout(
         size, style, mode, status, helperText, modifier,
+        minimumContentHeight = if (mode == TextFieldMode.ReadOnly) {
+            0.dp
+        } else {
+            plateRegionMarkMinimumHeight()
+        },
     ) { groupHovered ->
         if (mode == TextFieldMode.ReadOnly) {
-            Row(
+            CarPlateReadOnlyRow(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .padding(horizontal = AyanTheme.space.medium),
-                horizontalArrangement = Arrangement.spacedBy(
-                    AyanTheme.space.x6Large,
-                    Alignment.CenterHorizontally,
-                ),
-                verticalAlignment = Alignment.CenterVertically,
             ) {
                 CarPlateMainSegments(
                     value,

@@ -3,20 +3,24 @@ package ir.ayantech.designsystem.compose.component.textfield
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.R
-import ir.ayantech.designsystem.compose.internal.textfield.TextFieldHelperText
+import ir.ayantech.designsystem.compose.component.helpertext.HelperText
 import ir.ayantech.designsystem.compose.internal.textfield.TextFieldInput
+import ir.ayantech.designsystem.compose.internal.textfield.resolveHelperIconColor
+import ir.ayantech.designsystem.compose.internal.textfield.resolveHelperTextColor
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 
 /** Figma condition scenarios; focus and hover activate through actual input. */
@@ -92,7 +96,20 @@ fun TextFieldSpecimen(
                 },
             )
         }
-        TextFieldHelperText(helperText, style, size, appearance.mode, appearance.status)
+        val helperTextColor = resolveHelperTextColor(AyanTheme.colors, appearance.mode, appearance.status)
+        val helperIconColor = resolveHelperIconColor(AyanTheme.colors, style, size, appearance.mode, appearance.status)
+        val helperModifier = if (appearance.mode == TextFieldMode.Editable && appearance.status != TextFieldStatus.None) {
+            Modifier.clearAndSetSemantics {}
+        } else {
+            Modifier
+        }
+        HelperText(
+            text = helperText,
+            textStyle = AyanTheme.typography.text8Medium.copy(color = helperTextColor),
+            icon = painterResource(R.drawable.ds_text_field_helper),
+            iconColor = helperIconColor,
+            modifier = helperModifier.padding(top = AyanTheme.space.small),
+        )
     }
 }
 

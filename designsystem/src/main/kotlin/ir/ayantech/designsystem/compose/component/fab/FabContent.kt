@@ -42,20 +42,6 @@ internal fun FabInteractiveContent(
     tone: FabTone,
     size: FabSize,
 ) {
-    val interactionSource = remember {
-        MutableInteractionSource()
-    }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val focused by interactionSource.collectIsFocusedAsState()
-    val hovered by interactionSource.collectIsHoveredAsState()
-    val buttonTone = tone.toButtonTone()
-    val state = resolveButtonState(
-        ButtonStatus.Ready,
-        buttonTone,
-        pressed,
-        focused,
-        hovered,
-    )
     FabContent(
         modifier = modifier,
         icon = icon,
@@ -64,9 +50,8 @@ internal fun FabInteractiveContent(
         onClick = onClick,
         tone = tone,
         size = size,
-        state = state,
-        focused = focused,
-        interactionSource = interactionSource,
+        state = null,
+        focused = false,
     )
 }
 
@@ -79,14 +64,21 @@ internal fun FabContent(
     onClick: () -> Unit,
     tone: FabTone,
     size: FabSize,
-    state: ButtonState,
+    state: ButtonState?,
     focused: Boolean,
-    interactionSource: MutableInteractionSource,
 ) {
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val actualFocused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val resolvedFocused = focused || actualFocused
+    val resolvedState = state ?: resolveButtonState(ButtonStatus.Ready, tone.toButtonTone(), pressed, actualFocused, hovered)
     val theme = AyanTheme.current
     val buttonTone = tone.toButtonTone()
-    val appearance = remember(theme, buttonTone, state) {
-        resolveFabAppearance(theme, buttonTone, state)
+    val appearance = remember(theme, buttonTone, resolvedState) {
+        resolveFabAppearance(theme, buttonTone, resolvedState)
     }
     val metrics = remember(theme, size) {
         fabMetrics(theme, size)
@@ -104,10 +96,10 @@ internal fun FabContent(
                 theme = theme,
                 metrics = metrics,
                 appearance = appearance,
-                state = state,
+                state = resolvedState,
                 size = size,
                 extended = label != null,
-                focused = focused,
+                focused = resolvedFocused,
             ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,

@@ -10,4 +10,9 @@
     <string name="ayan_plate_car_region">دو رقم کد منطقهٔ پلاک خودرو</string>
     <string name="ayan_plate_motorcycle_prefix">سه رقم اول پلاک موتور</string>
     <string name="ayan_plate_motorcycle_serial">پنج رقم دوم پلاک موتور</string>
+    <string name="ayan_text_area_error">مقدار واردشده نامعتبر است</string>
+    <string name="ayan_preview_text_area_label">توضیحات درخواست و نتیجهٔ مورد انتظار آن</string>
+    <string name="ayan_preview_text_area_placeholder">توضیحات چندخطی را وارد کنید</string>
+    <string name="ayan_preview_text_area_helper">جزئیات لازم برای بررسی درخواست را بنویسید.</string>
+    <string name="ds_text_area_counter">%1$d/%2$d</string>
 </resources>
