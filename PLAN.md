@@ -1,5 +1,14 @@
 # Android Design System Roadmap
 
+## Modal task · 2026-12-14
+
+The requested `feature/mj/modal` branch is created. Baseline tests and sample
+assembly passed. Design discovery, source-access limitations and the ordered
+implementation checklist are tracked in [the Modal plan](docs/MODAL_PLAN.md).
+Modal implementation, previews, sample controls and device tests are available.
+Build/lint and 16 device cases pass. Exact Figma parity remains pending source access;
+see [Modal usage and verification](docs/MODAL.md).
+
 ## Button branch merge verification · 2026-12-14
 
 Repaired integration defects in merge `eab44a8`: obsolete Ayan-prefixed source

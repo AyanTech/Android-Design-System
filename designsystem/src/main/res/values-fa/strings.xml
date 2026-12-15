@@ -15,4 +15,5 @@
     <string name="ayan_preview_text_area_placeholder">توضیحات چندخطی را وارد کنید</string>
     <string name="ayan_preview_text_area_helper">جزئیات لازم برای بررسی درخواست را بنویسید.</string>
     <string name="ds_text_area_counter">%1$d/%2$d</string>
+    <string name="ds_modal_close">بستن</string>
 </resources>

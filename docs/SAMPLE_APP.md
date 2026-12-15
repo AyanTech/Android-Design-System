@@ -51,3 +51,7 @@ Component screenshots are included with their usage:
 - [FAB and Extended FAB](USAGE.md#floating-action-buttons)
 - [Text and number fields](FIELDS.md#screenshots)
 - [Car and motorcycle plates](PLATE_FIELDS.md#screenshots)
+
+## Modal demo
+
+Open **Modal demo** from Theme foundations. See [Modal controls and usage](MODAL.md#preview-and-sample) for the size, content, footer, theme and direction switches.
