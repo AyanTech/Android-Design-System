@@ -51,7 +51,7 @@ import ir.ayantech.designsystem.compose.theme.AyanTheme
  * Disabled blocks editing and focus; [readOnly] allows selection and copying. Supply [helperText]
  * for Error. The body/surface minimums are 116/180 dp and grow with measured content.
  * Labels ellipsize visually while retaining their full accessible name. Icons are decorative
- * and follow logical start/end in LTR and RTL. See docs/TEXT_AREA.md for the full contract.
+ * and follow logical start/end in LTR and RTL. See doc/TEXT_AREA.md for the full contract.
  */
 @Composable
 fun TextArea(
