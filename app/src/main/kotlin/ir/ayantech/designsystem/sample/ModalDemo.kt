@@ -11,98 +11,36 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.ayantech.designsystem.compose.component.button.Button
 import ir.ayantech.designsystem.compose.component.button.ButtonStatus
-import ir.ayantech.designsystem.compose.component.modal.Modal
 import ir.ayantech.designsystem.compose.component.modal.ModalSize
 import ir.ayantech.designsystem.compose.theme.AyanTheme
 import ir.ayantech.designsystem.compose.theme.Typography
 import java.util.Locale
 
 @Composable
-internal fun ModalDemo(onBack: () -> Unit) {
+internal fun ModalDemo(onBack: () -> Unit, bottomSheet: Boolean = false) {
     val state = remember {
         ModalDemoState()
     }
     ModalDemoEnvironment(state) {
-        ModalDemoControls(state, onBack)
+        ModalDemoControls(state, onBack, bottomSheet)
         if (state.opened) {
-            Modal(
-                onDismissRequest = {
-                    state.opened = false
-                },
-                title = if (state.title) {
-                    stringResource(R.string.modal_demo_title)
-                } else {
-                    null
-                },
-                leadingIcon = if (state.icon) {
-                    painterResource(R.drawable.sample_text_area_info)
-                } else {
-                    null
-                },
-                size = state.size,
-                dismissOnClickOutside = state.outside,
-                footer = if (state.actions) {
-                    {
-                        ModalDemoFooter(state.vertical, state.secondary, state.timer, state.status) {
-                            state.opened = false
-                        }
-                    }
-                } else {
-                    null
-                },
-            ) {
-                ModalDemoBody(state.body)
-            }
+            ModalDemoHost(state, bottomSheet)
         }
     }
 }
 
-@Stable
-private class ModalDemoState {
-    var dark by mutableStateOf(false)
-
-    var rtl by mutableStateOf(false)
-
-    var opened by mutableStateOf(false)
-
-    var body by mutableStateOf(ModalDemoBodyType.ShortText)
-
-    var title by mutableStateOf(true)
-
-    var icon by mutableStateOf(false)
-
-    var secondary by mutableStateOf(true)
-
-    var timer by mutableStateOf(false)
-
-    var actions by mutableStateOf(true)
-
-    var vertical by mutableStateOf(false)
-
-    var outside by mutableStateOf(true)
-
-    var status by mutableStateOf(ButtonStatus.Ready)
-
-    var size by mutableStateOf(ModalSize.ExtraSmall)
-}
-
 @Composable
-private fun ModalDemoControls(state: ModalDemoState, onBack: () -> Unit) {
+private fun ModalDemoControls(state: ModalDemoState, onBack: () -> Unit, bottomSheet: Boolean) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(AyanTheme.current.colors.background.default)
@@ -111,7 +49,12 @@ private fun ModalDemoControls(state: ModalDemoState, onBack: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Button(label = stringResource(R.string.modal_demo_back), onClick = onBack)
-        Button(label = stringResource(R.string.modal_demo_open), onClick = {
+        val openLabel = if (bottomSheet) {
+            R.string.bottom_sheet_demo_open
+        } else {
+            R.string.modal_demo_open
+        }
+        Button(label = stringResource(openLabel), onClick = {
             state.opened = true
         })
         Button(label = stringResource(R.string.modal_demo_dark, state.dark.toString()), onClick = {
@@ -120,15 +63,35 @@ private fun ModalDemoControls(state: ModalDemoState, onBack: () -> Unit) {
         Button(label = stringResource(R.string.modal_demo_rtl, state.rtl.toString()), onClick = {
             state.rtl = !state.rtl
         })
-        Button(label = stringResource(R.string.modal_demo_size, state.size.toString()), onClick = {
-            state.size = ModalSize.entries[(state.size.ordinal + 1) % ModalSize.entries.size]
-        })
+        ModalDemoSizeControls(state, bottomSheet)
         ModalDemoContentControls(state)
-        Button(label = stringResource(R.string.modal_demo_outside, state.outside.toString()), onClick = {
-            state.outside = !state.outside
-        })
+        if (!bottomSheet) {
+            Button(label = stringResource(R.string.modal_demo_outside, state.outside.toString()), onClick = {
+                state.outside = !state.outside
+            })
+        } else {
+            Button(label = stringResource(R.string.bottom_sheet_demo_back, state.backDismiss.toString()), onClick = {
+                state.backDismiss = !state.backDismiss
+            })
+        }
         Button(label = stringResource(R.string.modal_demo_status, state.status.toString()), onClick = {
             state.status = ButtonStatus.entries[(state.status.ordinal + 1) % ButtonStatus.entries.size]
+        })
+    }
+}
+
+@Composable
+private fun ModalDemoSizeControls(state: ModalDemoState, bottomSheet: Boolean) {
+    if (bottomSheet) {
+        Button(label = stringResource(R.string.bottom_sheet_demo_height, state.fullHeight.toString()), onClick = {
+            state.fullHeight = !state.fullHeight
+        })
+        Button(label = stringResource(R.string.bottom_sheet_demo_handle, state.handle.toString()), onClick = {
+            state.handle = !state.handle
+        })
+    } else {
+        Button(label = stringResource(R.string.modal_demo_size, state.size.toString()), onClick = {
+            state.size = ModalSize.entries[(state.size.ordinal + 1) % ModalSize.entries.size]
         })
     }
 }
