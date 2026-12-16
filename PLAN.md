@@ -1,5 +1,9 @@
 # Android Design System Roadmap
 
+## Bottom Sheet task · 2026-12-15
+
+Implementation and verification are tracked in [the Bottom Sheet plan](docs/BOTTOM_SHEET_PLAN.md).
+
 ## Modal task · 2026-12-14
 
 The requested `feature/mj/modal` branch is created. Baseline tests and sample

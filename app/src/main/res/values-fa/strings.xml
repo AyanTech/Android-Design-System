@@ -107,4 +107,10 @@
     <string name="modal_demo_form_second">ورودی دوم</string>
     <string name="modal_demo_card">انتخاب کارت</string>
     <string name="modal_demo_card_description">متن مرتبط با انتخاب کارت در این قسمت نوشته می‌شود.</string>
+    <string name="gallery_bottom_sheet_demo">نمایش باتم‌شیت</string>
+    <string name="bottom_sheet_demo_open">باز کردن باتم‌شیت</string>
+    <string name="bottom_sheet_demo_title">عنوان باتم‌شیت</string>
+    <string name="bottom_sheet_demo_height">ارتفاع کامل: %1$s</string>
+    <string name="bottom_sheet_demo_handle">نشانگر بالا: %1$s</string>
+    <string name="bottom_sheet_demo_back">بستن با بازگشت: %1$s</string>
 </resources>

@@ -28,6 +28,7 @@ AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
 
 | Component                       | Guide                                          |
 | ------------------------------- | ---------------------------------------------- |
+| Bottom Sheet                    | [Usage](docs/BOTTOM_SHEET.md)                  |
 | Modal                           | [Usage](docs/MODAL.md)                         |
 | Text Area                       | [Usage](docs/TEXT_AREA.md)                     |
 | Button                          | [Usage](docs/USAGE.md#buttons)                 |
@@ -45,6 +46,7 @@ See [theme usage](docs/USAGE.md#use-the-library) and [brand colors](docs/USAGE.m
 
 Run the `app` configuration in Android Studio to explore the theme and components.
 The galleries include Light/Dark and English/Persian examples.
+Open **Bottom Sheet demo** for content/full height, gestures and the same appearance controls.
 Open **Modal demo** for sizes, scrolling, actions, Light/Dark and LTR/RTL controls.
 Open **Text Area demo** from **Theme foundations** for multiline input,
 validation, counters, Read Only, and Disabled examples.
@@ -55,6 +57,7 @@ validation, counters, Read Only, and Disabled examples.
 ## Documentation
 
 - [Library usage and customization](docs/USAGE.md)
+- [Bottom Sheet](docs/BOTTOM_SHEET.md)
 - [Modal](docs/MODAL.md)
 - [Multiline Text Area](docs/TEXT_AREA.md)
 - [Text and number fields](docs/FIELDS.md)

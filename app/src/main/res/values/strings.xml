@@ -107,4 +107,10 @@
     <string name="modal_demo_form_second">Second field</string>
     <string name="modal_demo_card">Select card</string>
     <string name="modal_demo_card_description">Content associated with the selected card.</string>
+    <string name="gallery_bottom_sheet_demo">Bottom Sheet demo</string>
+    <string name="bottom_sheet_demo_open">Open bottom sheet</string>
+    <string name="bottom_sheet_demo_title">Bottom sheet title</string>
+    <string name="bottom_sheet_demo_height">Full height: %1$s</string>
+    <string name="bottom_sheet_demo_handle">Drag handle: %1$s</string>
+    <string name="bottom_sheet_demo_back">Back dismissal: %1$s</string>
 </resources>
