@@ -17,4 +17,5 @@
     <string name="ayan_preview_text_area_placeholder">Enter a multiline description</string>
     <string name="ayan_preview_text_area_helper">Include enough detail to help us understand your request.</string>
     <string name="ds_text_area_counter">%1$d/%2$d</string>
+    <string name="ds_modal_close">Close</string>
 </resources>

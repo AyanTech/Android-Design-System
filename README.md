@@ -3,7 +3,7 @@
 Shared Jetpack Compose theme and UI components for Ayan Android apps.
 Supports Light and Dark themes, app-owned fonts, and Persian RTL layouts.
 
-<img src="docs/screenshots/buttons-light.png" alt="Ayan buttons in Light mode, showing enabled and loading states" width="420">
+<img src="doc/screenshots/buttons-light.png" alt="Ayan buttons in Light mode, showing enabled and loading states" width="420">
 
 ## Getting Started
 
@@ -26,38 +26,65 @@ AyanTheme(theme = AyanTheme(darkTheme = isSystemInDarkTheme())) {
 
 ## Components
 
-| Component                       | Guide                                          |
-| ------------------------------- | ---------------------------------------------- |
-| Text Area                       | [Usage](docs/TEXT_AREA.md)                     |
-| Button                          | [Usage](docs/USAGE.md#buttons)                 |
-| Icon Button                     | [Usage](docs/USAGE.md#icon-buttons)            |
-| FAB and Extended FAB            | [Usage](docs/USAGE.md#floating-action-buttons) |
-| Text Field and Number Field     | [Usage](docs/FIELDS.md#text-fields)            |
-| Car and Motorcycle Plate Fields | [Usage](docs/PLATE_FIELDS.md#vehicle-plate-fields)   |
+Each guide contains usage and screenshots.
+
+| Component | Guide |
+| --- | --- |
+| Button | [Usage and screenshots](doc/BUTTON.md) |
+| Icon Button | [Usage and screenshots](doc/ICON_BUTTON.md) |
+| FAB | [Usage and screenshots](doc/FAB.md) |
+| Extended FAB | [Usage and screenshots](doc/EXTENDED_FAB.md) |
+| Text Field | [Usage and screenshots](doc/TEXT_FIELD.md) |
+| Number Field | [Usage and screenshots](doc/NUMBER_FIELD.md) |
+| Car Plate Field | [Usage and screenshots](doc/CAR_PLATE_FIELD.md) |
+| Motorcycle Plate Field | [Usage and screenshots](doc/MOTORCYCLE_PLATE_FIELD.md) |
+| Text Area | [Usage and screenshots](doc/TEXT_AREA.md) |
+| Modal | [Usage and screenshots](doc/MODAL.md) |
+| Bottom Sheet | [Usage and screenshots](doc/BOTTOM_SHEET.md) |
 
 ## Theming
 
-Customize colors, typography, spacing, and corner radii through `AyanTheme`.
-See [theme usage](docs/USAGE.md#use-the-library) and [brand colors](docs/USAGE.md#supply-the-apps-brand-colors).
+The app supplies fonts and optional brand action palettes:
+
+```kotlin
+val theme = AyanTheme(
+    darkTheme = isSystemInDarkTheme(),
+    typography = Typography(appFontFamily),
+    actionPalettes = ActionPalettes(
+        primary = ActionPaletteSet(light = brandLight, dark = brandDark),
+    ),
+)
+AyanTheme(theme = theme) {
+    PrimaryButton(label = saveLabel, onClick = onSave)
+}
+```
+
+Import theme types from `ir.ayantech.designsystem.compose.theme`.
+`brandLight` and `brandDark` are app-owned `ActionPalette` values; omitted
+palettes use defaults. Read tokens through `AyanTheme.colors`,
+`AyanTheme.typography`, `AyanTheme.radius`, and `AyanTheme.space`.
+See [sample theme setup](app/src/main/kotlin/ir/ayantech/designsystem/sample/MainActivity.kt).
+
+| Foundation | Light | Dark |
+| --- | --- | --- |
+| Colors | <img src="doc/screenshots/colors-light.png" alt="Colors, Light" width="240"> | <img src="doc/screenshots/colors-dark.png" alt="Colors, Dark" width="240"> |
+| Typography | <img src="doc/screenshots/typography-light.png" alt="Typography, Light" width="240"> | <img src="doc/screenshots/typography-dark.png" alt="Typography, Dark" width="240"> |
 
 ## Sample App
 
-Run the `app` configuration in Android Studio to explore the theme and components.
-The galleries include Light/Dark and English/Persian examples.
-Open **Text Area demo** from **Theme foundations** for multiline input,
-validation, counters, Read Only, and Disabled examples.
+Run `app` in Android Studio, or install and launch it:
 
-[Run instructions and previews](docs/SAMPLE_APP.md) ·
-[Screenshots](docs/SAMPLE_APP.md#sample-app-screenshots)
+```sh
+./gradlew :app:installDebug
+adb shell am start -n ir.ayantech.designsystem.sample/.MainActivity
+```
 
-## Documentation
+Explore the component demos from **Theme foundations** and use their appearance
+and language controls. Component files include Compose previews; select the Debug
+variant and open **Split/Design** in Android Studio.
 
-- [Library usage and customization](docs/USAGE.md)
-- [Multiline Text Area](docs/TEXT_AREA.md)
-- [Text and number fields](docs/FIELDS.md)
-- [Car and motorcycle plates](docs/PLATE_FIELDS.md)
-- [Button visual guide and accessibility](docs/BUTTONS.md)
-- [Roadmap and verification gaps](PLAN.md)
+`:app` depends on `:designsystem`. The library owns theme tokens and UI behavior;
+apps own content, screen state, navigation, and business rules.
 
 ## Building From Source
 
@@ -73,6 +100,9 @@ See the [signing policy](docs/team/Ayan-Android-Project-Policies.md#signing-conf
 for local APKs.
 
 ## Contributing
+
+Keep one short guide per component in `doc/`, with usage and screenshots in
+`doc/screenshots/`. Keep setup and theme guidance in this README.
 
 Follow the team's [code quality](docs/team/Mobile-team-code-quality.md),
 [Git](docs/team/Ayan-Mobile-team-git-conventions.md), and

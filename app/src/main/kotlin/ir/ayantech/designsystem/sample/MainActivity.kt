@@ -112,6 +112,14 @@ class MainActivity : ComponentActivity() {
                         ButtonDemo(darkTheme = galleryDark, onBack = navigateBack)
                     }
 
+                    SampleScreen.BottomSheetDemo -> {
+                        ModalDemo(onBack = navigateBack, bottomSheet = true)
+                    }
+
+                    SampleScreen.ModalDemo -> {
+                        ModalDemo(onBack = navigateBack)
+                    }
+
                     SampleScreen.TextAreaDemo -> {
                         TextAreaDemo(darkTheme = galleryDark, onBack = navigateBack)
                     }
