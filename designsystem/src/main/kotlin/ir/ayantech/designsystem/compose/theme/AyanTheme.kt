@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import ir.ayantech.designsystem.compose.theme.color.ColorPalette
 import ir.ayantech.designsystem.compose.theme.color.Colors
 
 
@@ -56,16 +57,17 @@ fun AyanTheme(theme: AyanTheme, content: @Composable () -> Unit) {
 /**
  * Immutable design tokens for the appearance selected by [darkTheme].
  *
- * [actionPalettes] supplies overrides for that appearance. Missing palettes use the
- * built-in colors for the selected appearance.
+ * [colorPalette] overrides the built-in shades for the selected appearance.
+ * [actionPalettes] supplies button-state colors that take precedence over those shades.
  */
 @Immutable
 data class AyanTheme(
     val darkTheme: Boolean = false,
     val typography: Typography = Typography(),
     val actionPalettes: ActionPalettes = ActionPalettes(),
+    val colorPalette: ColorPalette? = null,
 ) {
-    val colors: Colors = Colors(darkTheme)
+    val colors: Colors = Colors(darkTheme, colorPalette)
 
     val radius: Radius = Radius
 

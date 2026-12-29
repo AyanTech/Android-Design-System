@@ -59,26 +59,29 @@ Each guide contains usage and screenshots.
 
 ## Theming
 
-The app supplies fonts and optional brand action palettes:
+Copy the palette for the active appearance to override individual shades. By default,
+`darkTheme` selects the built-in palette.
 
 ```kotlin
-val theme = AyanTheme(
-    darkTheme = isSystemInDarkTheme(),
-    typography = Typography(appFontFamily),
-    actionPalettes = ActionPalettes(
-        primary = ActionPaletteSet(light = brandLight, dark = brandDark),
-    ),
-)
-AyanTheme(theme = theme) {
+import androidx.compose.ui.graphics.Color
+import ir.ayantech.designsystem.compose.theme.color.DesignSystemPalettes
+
+val darkTheme = isSystemInDarkTheme()
+val palette = if (darkTheme) {
+    DesignSystemPalettes.Dark.copy(primary08 = Color(0xFF90CAF9))
+} else {
+    DesignSystemPalettes.Light.copy(primary08 = Color(0xFF1565C0))
+}
+
+AyanTheme(theme = AyanTheme(darkTheme = darkTheme, colorPalette = palette)) {
     PrimaryButton(label = saveLabel, onClick = onSave)
 }
 ```
 
-Import theme types from `ir.ayantech.designsystem.compose.theme`.
-`brandLight` and `brandDark` are app-owned `ActionPalette` values; omitted
-palettes use defaults. Read tokens through `AyanTheme.colors`,
-`AyanTheme.typography`, `AyanTheme.radius`, and `AyanTheme.space`.
-See [sample theme setup](app/src/main/kotlin/ir/ayantech/designsystem/sample/MainActivity.kt).
+Set `typography = Typography(appFontFamily)` to use app fonts. Explicit
+`actionPalettes` take precedence for button states. Read tokens through
+`AyanTheme.colors`, `AyanTheme.typography`, `AyanTheme.radius`, and `AyanTheme.space`.
+See the [sample theme gallery](app/src/main/kotlin/ir/ayantech/designsystem/sample/ThemeGallery.kt).
 
 | Foundation | Light | Dark |
 | --- | --- | --- |
