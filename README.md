@@ -7,18 +7,20 @@ Supports Light and Dark themes, app-owned fonts, and Persian RTL layouts.
 
 ## Getting Started
 
-The library supports Android API 21+.
-
-For a [JitPack release](https://jitpack.io/#AyanTech/Android-Design-System), add
-`maven("https://jitpack.io")` to `dependencyResolutionManagement.repositories`
-in `settings.gradle.kts`. Replace `<tag>` with the release tag in your module:
-
-```kotlin
-implementation("com.github.AyanTech:Android-Design-System:<tag>")
-```
-
-For local development, include `:designsystem` in your project
+The library supports Android API 21+. include `:designsystem` in your project
 and add it to the consuming module:
+
+Add JitPack to your dependency repositories:
+```Kotlin
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+        gradlePluginPortal()
+    }
+}
+```
 
 ```kotlin
 dependencies {
