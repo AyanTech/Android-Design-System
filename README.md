@@ -11,6 +11,7 @@ The library supports Android API 21+.
 
 Add JitPack to your dependency repositories:
 ```Kotlin
+// settings.gradle.kts
 pluginManagement {
     repositories {
         google()
