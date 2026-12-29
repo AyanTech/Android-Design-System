@@ -1,3 +1,5 @@
+[![](https://jitpack.io/v/AyanTech/Android-Design-System.svg)](https://jitpack.io/#AyanTech/Android-Design-System)
+
 # Ayan Android Design System
 
 Shared Jetpack Compose theme and UI components for Ayan Android apps.
