@@ -25,7 +25,7 @@ pluginManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.AyanTech:Android-Design-System<AyanDesignSystem-version>")
+    implementation("com.github.AyanTech:Android-Design-System:$TAG")
 }
 ```
 
