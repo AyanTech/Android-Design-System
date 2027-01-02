@@ -23,6 +23,7 @@ import androidx.core.view.WindowCompat
 import ir.ayantech.designsystem.compose.theme.ActionColors
 import ir.ayantech.designsystem.compose.theme.PrimaryActionPalette
 import java.util.Locale
+import ir.ayantech.designsystem.R as DesignSystemResource
 
 class MainActivity : ComponentActivity() {
 
@@ -136,10 +137,10 @@ class MainActivity : ComponentActivity() {
 }
 
 internal val SampleFont = FontFamily(
-    Font(R.font.iran_sans_x_fa_num_light, weight = FontWeight.Light),
-    Font(R.font.iran_sans_x_fa_num_regular, weight = FontWeight.Normal),
-    Font(R.font.iran_sans_x_fa_num_medium, weight = FontWeight.Medium),
-    Font(R.font.iran_sans_x_fa_num_bold, weight = FontWeight.Bold),
+    Font(DesignSystemResource.font.iran_sans_x_fa_num_light, weight = FontWeight.Light),
+    Font(DesignSystemResource.font.iran_sans_x_fa_num_regular, weight = FontWeight.Normal),
+    Font(DesignSystemResource.font.iran_sans_x_fa_num_medium, weight = FontWeight.Medium),
+    Font(DesignSystemResource.font.iran_sans_x_fa_num_bold, weight = FontWeight.Bold),
 )
 
 internal val LightSamplePalette = PrimaryActionPalette(
